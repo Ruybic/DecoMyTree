@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Deco My Tree</title><meta name="theme-color" content="#00a51f">
+<link rel="icon" href="images/ornaments/star.svg">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#00a51f;--blue-light:#e3f4e6;--blue-mid:#b7e2bf;--blue-dark:#007d17;--white:#fff;--bg:#f3f2ee;--border:#dcdad2;--text:#14231a;--text2:#4f5e54;--text3:#8f9a92;--r:20px;--r-sm:12px;--shadow:0 2px 12px rgba(0,165,31,.10);--c1:#2e9d4a;--c2:#0f6b2c}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden}
+body{font-family:'Nunito',sans-serif;background:var(--bg);color:var(--text);max-width:600px;margin:0 auto;position:fixed;inset:0;display:flex;flex-direction:column;user-select:none}
+button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit}
+input{font-family:inherit;font-size:16px}
+.hide{display:none!important}
+img.i{width:22px;height:22px;display:block}
+@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes bob{50%{transform:translateY(-6px)}}
+@keyframes tw{50%{opacity:.35}}
+@keyframes pop{0%{transform:scale(0) rotate(-20deg)}70%{transform:scale(1.2)}100%{transform:scale(1)}}
+@keyframes fall{to{transform:translateY(105vh) translateX(30px)}}
+.btn{background:var(--blue);color:#fff;border-radius:16px;padding:13px 18px;font-weight:800;font-size:15px;box-shadow:0 4px 0 var(--blue-dark);transition:transform .1s}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--blue-dark)}
+.btn.ghost{background:var(--white);color:var(--blue);border:2px solid var(--border);box-shadow:none}
+.card{background:var(--white);border:2px solid var(--border);border-radius:var(--r);padding:14px}
+.inp{width:100%;padding:13px 14px;border:2px solid var(--border);border-radius:14px;background:#fff;color:var(--text);outline:0;margin-bottom:10px}
+.inp:focus{border-color:var(--blue)}
+/* auth */
+#auth{position:absolute;inset:0;z-index:50;background:var(--bg);overflow:auto;padding:28px 20px;animation:up .4s}
+#auth h1{font-size:30px;font-weight:900;color:var(--blue);text-align:center}
+#auth .sub{text-align:center;color:var(--text2);margin:4px 0 18px;font-weight:700}
+.ducks{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:6px 0 14px}
+.ducks button{background:#fff;border:2px solid var(--border);border-radius:16px;padding:6px;transition:.15s}
+.ducks button.on{border-color:var(--blue);background:var(--blue-light);transform:scale(1.06)}
+.ducks img{width:100%;display:block}
+.hint{text-align:center;margin-top:14px;font-weight:700;color:var(--text2)}
+.hint a{color:var(--blue);font-weight:900;text-decoration:underline;cursor:pointer}
+.err{color:#d32f2f;font-weight:800;font-size:13px;min-height:18px;margin-bottom:6px}
+.bounce{animation:bob 2s infinite}
+/* header */
+.top{background:var(--white);border-bottom:2px solid var(--border);padding:10px 12px;padding-top:max(10px,env(safe-area-inset-top));display:flex;align-items:center;gap:10px;z-index:10}
+.me{display:flex;align-items:center;gap:8px;flex:1;min-width:0}
+.me img{width:46px;height:46px;border-radius:14px;background:var(--blue-light);border:2px solid var(--blue-mid);animation:bob 3s infinite}
+.lv{flex:1;min-width:0}.lv b{font-size:13px;font-weight:900}
+.bar{height:11px;background:var(--blue-light);border-radius:9px;overflow:hidden;border:1px solid var(--blue-mid)}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#00a51f,#6be28a);border-radius:9px;transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
+.rt{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.coins{display:flex;align-items:center;gap:5px;background:#fff8dc;border:2px solid #f5d76e;border-radius:12px;padding:3px 9px;font-weight:900;font-size:14px}
+.coins img{width:18px;height:18px}
+.sq{display:flex;gap:6px}
+.sq button{width:36px;height:36px;border:2px solid var(--border);border-radius:11px;background:#fff;display:grid;place-items:center}
+.sq button:active{background:var(--blue-light)}
+.sq img{width:20px;height:20px}
+/* views */
+#views{flex:1;position:relative;overflow:hidden}
+.view{position:absolute;inset:0;display:none;overflow:auto;padding:14px}
+.view.on{display:block;animation:up .25s}
+#v-tree{padding:0;overflow:hidden;background:linear-gradient(#cfe9f6,#eef8ee 60%,#fff 100%)}
+.tname{position:absolute;top:8px;left:0;right:0;text-align:center;font-weight:900;color:var(--blue-dark);z-index:3}
+.tname small{display:block;font-weight:700;color:var(--text2);font-size:12px}
+.stage{position:absolute;inset:34px 0 118px 0;display:flex;align-items:flex-end;justify-content:center}
+.tree{position:relative;width:min(88vw,360px);aspect-ratio:3/4.2;max-height:100%}
+.tier{position:absolute;left:50%;transform:translateX(-50%);background:linear-gradient(var(--c1),var(--c2));clip-path:polygon(50% 0,100% 100%,0 100%);filter:drop-shadow(0 4px 0 #0003)}
+.t1{top:6%;width:44%;height:32%}.t2{top:24%;width:68%;height:34%}.t3{top:44%;width:92%;height:40%}
+.trunk{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:13%;height:16%;background:linear-gradient(90deg,#7a4a24,#a8672f,#7a4a24);border-radius:4px}
+.topstar{position:absolute;left:50%;top:-2%;width:15%;transform:translateX(-50%);animation:tw 1.6s infinite;filter:drop-shadow(0 0 8px #ffd23f)}
+.slot{position:absolute;width:15%;transform:translate(-50%,-50%);border-radius:50%}
+.slot img{width:100%;display:block;animation:bob 3s infinite}
+.slot.empty{aspect-ratio:1;border:2px dashed #ffffff99;animation:tw 2.4s infinite}
+.slot.new img{animation:pop .7s}
+.slot .pend{position:absolute;right:-6px;top:-6px;font-size:14px}
+.pres{position:absolute;bottom:1%;width:15%;aspect-ratio:1;border-radius:4px}
+.pres:before{content:"";position:absolute;left:44%;top:0;bottom:0;width:12%;background:#ffd23f}
+.pres:after{content:"";position:absolute;top:44%;left:0;right:0;height:12%;background:#ffd23f}
+.lights .slot:after{content:"";position:absolute;inset:-4px;border-radius:50%;box-shadow:0 0 14px 4px var(--lg,#ffe27a);animation:tw 1.2s infinite;pointer-events:none}
+.mid-ico{display:grid;place-items:center;height:100%;text-align:center;padding:24px}
+.mid-ico .btn{font-size:17px;padding:16px 26px}
+.dock{position:absolute;left:0;right:0;bottom:0;padding:0 14px 12px;display:flex;align-items:center;justify-content:center;gap:10px;z-index:5}
+.dock .big{flex:1;max-width:260px}
+.nv{width:50px;height:50px;border-radius:16px;background:#fff;border:2px solid var(--border);display:grid;place-items:center;visibility:hidden}
+.nv.show{visibility:visible;animation:pop .4s}
+.weather{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:2}
+.weather i{position:absolute;top:-20px;color:#fff;animation:fall linear infinite;text-shadow:0 0 3px #0005}
+/* nav */
+.nav{display:flex;background:var(--white);border-top:2px solid var(--border);padding:6px 10px max(8px,env(safe-area-inset-bottom));z-index:10}
+.nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px;border-radius:14px;font-weight:800;font-size:11px;color:var(--text3);transition:.2s}
+.nav button img{width:26px;height:26px;filter:grayscale(1);opacity:.55;transition:.2s}
+.nav button.on{color:var(--blue);background:var(--blue-light)}
+.nav button.on img{filter:none;opacity:1;transform:translateY(-3px) scale(1.12)}
+/* lists */
+h3{font-size:17px;font-weight:900;margin:2px 0 10px}
+.spons{display:flex;gap:12px;align-items:center;border-color:#ff2d3f;background:linear-gradient(120deg,#fff,#fff1f2);cursor:pointer;margin-bottom:14px;position:relative;overflow:hidden}
+.spons img{width:84px;height:84px;object-fit:cover;border-radius:14px;border:2px solid var(--border)}
+.spons small{color:#ff2d3f;font-weight:900;letter-spacing:.5px;font-size:11px}
+.spons b{display:block;font-size:15px}.spons span{font-size:13px;color:var(--text2);font-weight:700}
+.spons:after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 40%,#fff9 50%,transparent 60%);transform:translateX(-100%);animation:sh 3.5s infinite}
+@keyframes sh{to{transform:translateX(100%)}}
+.row{display:flex;align-items:center;gap:10px;padding:9px 12px;margin-bottom:8px;cursor:pointer}
+.row .tico{width:38px;height:38px;border-radius:12px;background:linear-gradient(var(--c1),var(--c2));clip-path:polygon(50% 0,100% 100%,0 100%);flex:none}
+.row .nm{flex:1;min-width:0;font-weight:800;font-size:14px}.row .nm small{display:block;color:var(--text3);font-weight:700;font-size:11px}
+.tg{display:flex;align-items:center;gap:5px;background:#e8f6fd;color:#1a7fb0;border-radius:10px;padding:6px 9px;font-weight:800;font-size:11px}
+.tg img{width:16px;height:16px}
+.row>img.i{width:18px;height:18px}
+.coll{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.coll .card{text-align:center;font-weight:800;font-size:13px;padding:10px}
+.q{height:90px;display:grid;place-items:center;font-size:38px;font-weight:900;color:var(--text3)}
+#cv{width:100%;height:230px;border-radius:var(--r);background:radial-gradient(#fff,#d8efdd);border:2px solid var(--border);margin-bottom:12px}
+/* modal */
+.mask{position:absolute;inset:0;background:#0007;z-index:40;display:flex;align-items:flex-end;justify-content:center;animation:fadeIn .2s}
+@keyframes fadeIn{from{opacity:0}}
+.sheet{background:var(--white);width:100%;max-width:600px;border-radius:26px 26px 0 0;padding:18px;max-height:86%;overflow:auto;animation:up .3s}
+.sheet h2{font-weight:900;font-size:20px;margin-bottom:10px}
+.grid5{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:8px 0}
+.grid5 button{background:var(--bg);border:2px solid var(--border);border-radius:14px;padding:6px;aspect-ratio:1;display:grid;place-items:center}
+.grid5 button.on{border-color:var(--blue);background:var(--blue-light)}
+.grid5 img{width:100%}.grid5 .up{font-size:26px;color:var(--blue);font-weight:900}
+.sw{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0 14px}
+.sw button{width:46px;height:46px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px var(--border)}
+.sw button.on{box-shadow:0 0 0 3px var(--blue);transform:scale(1.1)}
+.warn{background:#fff4e5;border:2px solid #ffb74d;border-radius:12px;padding:10px;font-size:12px;font-weight:800;color:#8a5200;margin:8px 0}
+.item{display:flex;align-items:center;gap:10px;margin-bottom:8px}.item b{flex:1;font-size:14px}.item small{color:var(--text2);display:block;font-weight:700}
+.item .btn{padding:8px 12px;font-size:13px;box-shadow:0 3px 0 var(--blue-dark)}
+.wheel{width:230px;height:230px;border-radius:50%;margin:10px auto;border:6px solid #fff;box-shadow:0 0 0 3px var(--border),0 6px 18px #0003;background:conic-gradient(#f5b301 0 60deg,#00a51f 0 120deg,#e53935 0 180deg,#a855f7 0 240deg,#3b82f6 0 300deg,#ff8f00 0 360deg);transition:transform 4s cubic-bezier(.1,.7,.1,1);position:relative}
+.pin{width:0;height:0;margin:0 auto -12px;border:12px solid transparent;border-top:24px solid var(--text);position:relative;z-index:2;top:12px}
+#toast{position:absolute;top:84px;left:50%;transform:translateX(-50%);background:var(--text);color:#fff;border-radius:14px;padding:10px 16px;font-weight:800;font-size:13px;z-index:90;animation:up .3s;white-space:nowrap}
+#store44{position:absolute;inset:0;z-index:70;background:#000;display:flex;flex-direction:column}
+#store44 iframe{flex:1;border:0;width:100%}
+#store44 .x{position:absolute;right:10px;bottom:14px;z-index:2;background:#fff;border-radius:50%;width:44px;height:44px;display:grid;place-items:center;box-shadow:0 2px 10px #0006}
+.recap{text-align:center}.recap .big{font-size:40px;font-weight:900;color:var(--blue)}
+</style></head>
+<body>
+<div id="auth"></div>
+<div class="top hide" id="top">
+ <div class="me"><img id="myDuck"><div class="lv"><b id="lvTxt"></b><div class="bar"><i id="xpBar"></i></div></div></div>
+ <div class="rt"><div class="coins"><img src="images/icons/coin.svg"><span id="coinN">0</span></div>
+ <div class="sq"><button onclick="spinUI()" title="Spin"><img src="images/icons/spin.svg"></button><button onclick="storeUI()" title="Store"><img src="images/icons/store.svg"></button><button onclick="settingsUI()" title="Settings"><img src="images/icons/settings.svg"></button></div></div>
+</div>
+<div id="views" class="hide">
+ <div class="view" id="v-coll"></div>
+ <div class="view on" id="v-tree"></div>
+ <div class="view" id="v-others"></div>
+</div>
+<div class="nav hide" id="nav">
+ <button data-v="coll"><img src="images/icons/gift.svg">Collectibles</button>
+ <button data-v="tree" class="on"><img src="images/icons/tree.svg">My Tree</button>
+ <button data-v="others"><img src="images/icons/users.svg">Trees</button>
+</div>
+<div id="toast" class="hide"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+/* ===== data layer (PHASE 1: localStorage demo; swap these few functions for /api calls in phase 2) ===== */
+const KEY='dmt_v1',MAXO=7,XPL=20;
+const ORN=[['sock','Santa Sock'],['candy-cane','Candy Cane'],['cookie','Choco Cookie'],['star','Golden Star'],['bell','Jingle Bell'],['gingerbread','Gingerbread Man'],['snowflake','Snowflake'],['mitten','Warm Mitten'],['bauble','Red Bauble'],['wreath','Mini Wreath']];
+const COLS={Green:['#2e9d4a','#0f6b2c'],Emerald:['#3ddc84','#00a51f'],Red:['#ef5350','#b71c1c'],Pink:['#ff8fc7','#d81b78'],Blue:['#5aa9ff','#1d4ed8'],Purple:['#b57bff','#6b21a8'],Gold:['#ffd54f','#c98a00']};
+const POS=[[50,17],[38,36],[62,36],[28,58],[50,54],[72,58],[50,76]];
+const SHOP=[['l-warm','Warm lights','light',150,'#ffe27a'],['l-rgb','Candy lights','light',250,'#ff6fb5'],['w-snow','Winter snow','weather',200,'❄'],['w-spring','Spring petals','weather',200,'🌸'],['g-pack','Gift pile','gift',120,''],['bg','Custom background','bg',1000,'']];
+const PROD=['Fluffy-star-1','aesthetic-cool-ring-set-1','cute-black-cat-1','dog-keychain-1','red-heart-necklace-1','gothic-necklace-1','headphone-keychain-1','butterfly-red-ring-set-1'];
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let DB=JSON.parse(localStorage.getItem(KEY)||'null')||{users:{},session:null};
+if(!DB.bots){DB.bots=1;[['Mimi',1,'Green','Mimi’s Study Group','https://t.me/telegram'],['Ziad',4,'Red','Class of 2027',''],['Noor',6,'Pink','Nursing Squad','https://t.me/telegram'],['Omar',3,'Blue','Omar',''],['Lina',7,'Purple','Secret Club','',1]].forEach(([n,d,c,tn,tg,l],i)=>{DB.users[n.toLowerCase()]={name:n,duck:d,bot:1,coins:0,xp:0,owned:[],trees:[{id:'b'+i,name:tn,col:c,tg,pw:l?'locked-pass-1':'',orn:[{o:'star',by:'Ziad'}],ts:i}]}})}
+const save=()=>localStorage.setItem(KEY,JSON.stringify(DB));
+const me=()=>DB.users[DB.session];
+const sha=async s=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)))].map(b=>b.toString(16).padStart(2,'0')).join('');
+const lvl=x=>({l:Math.floor(x/XPL)+1,p:(x%XPL)/XPL});
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.remove('hide');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.add('hide'),2400)}
+function modal(h,cb){const m=document.createElement('div');m.className='mask';m.innerHTML='<div class="sheet">'+h+'</div>';m.onclick=e=>{if(e.target===m)m.remove()};document.body.appendChild(m);cb&&cb(m);return m}
+
+/* ===== auth ===== */
+let mode='login',pick=1;
+function authUI(){
+ $('#top').classList.add('hide');$('#views').classList.add('hide');$('#nav').classList.add('hide');
+ const a=$('#auth');a.classList.remove('hide');const su=mode==='signup';
+ a.innerHTML=`<img src="images/ducks/duck${pick}.svg" class="bounce" style="width:96px;display:block;margin:0 auto 6px"><h1>Deco My Tree</h1><div class="sub">${su?'Create your account':'Welcome back!'}</div>
+ ${su?'<b style="font-size:13px">Pick your duck</b><div class="ducks">'+[1,2,3,4,5,6,7,8].map(i=>`<button class="${i==pick?'on':''}" onclick="pick=${i};authUI()"><img src="images/ducks/duck${i}.svg"></button>`).join('')+'</div>':''}
+ <input class="inp" id="u" placeholder="Username" autocomplete="username" maxlength="16"><input class="inp" id="p" type="password" placeholder="Password" autocomplete="${su?'new-password':'current-password'}">
+ <div class="err" id="err"></div><button class="btn" style="width:100%" onclick="doAuth()">${su?'Create account':'Log in'}</button>
+ <div class="hint">${su?'Already have an account? <a onclick="mode=\'login\';authUI()">Log in</a>':'New here? <a onclick="mode=\'signup\';authUI()">Create a new account</a>'}</div>`}
+async function doAuth(){
+ const n=$('#u').value.trim(),p=$('#p').value,k=n.toLowerCase(),e=$('#err');
+ if(!/^[\w]{3,16}$/.test(n))return e.textContent='Username: 3-16 letters, numbers or _';
+ if(p.length<6)return e.textContent='Password needs 6+ characters';
+ const h=await sha(p);
+ if(mode==='signup'){if(DB.users[k])return e.textContent='That username is taken';DB.users[k]={name:n,duck:pick,pass:h,coins:100,xp:0,owned:[],trees:[],seen:Date.now()};}
+ else{const u=DB.users[k];if(!u||u.pass!==h)return e.textContent='Wrong username or password'}
+ DB.session=k;save();boot();
+}
+function logout(){DB.session=null;save();location.reload()}
+
+/* ===== app ===== */
+let V='tree',cur={owner:null,idx:0};
+function boot(){
+ $('#auth').classList.add('hide');['#top','#views','#nav'].forEach(s=>$(s).classList.remove('hide'));
+ const u=me();cur={owner:DB.session,idx:0};
+ $('#myDuck').src=`images/ducks/duck${u.duck}.svg`;paintTop(u.xp);
+ // simulate "while you were away": bots decorate your tree (phase 2: computed from the server)
+ const t=u.trees[0];let gain=0;
+ if(t&&Date.now()-(u.seen||0)>20000){const bots=Object.values(DB.users).filter(x=>x.bot);
+  const n=Math.min(3,MAXO*u.trees.length-u.trees.reduce((a,t)=>a+t.orn.length,0),1+Math.floor(Math.random()*3));
+  for(let i=0;i<n;i++){const tr=u.trees.find(t=>t.orn.length<MAXO);if(!tr)break;tr.orn.push({o:ORN[Math.floor(Math.random()*10)][0],by:bots[Math.floor(Math.random()*bots.length)].name,fresh:1});gain++}}
+ u.seen=Date.now();save();setView('tree');
+ if(gain)setTimeout(()=>recap(gain),700);
+}
+function paintTop(x){const u=me(),L=lvl(x);$('#lvTxt').textContent=`${u.name} · Lv ${L.l}`;$('#xpBar').style.width=L.p*100+'%';$('#coinN').textContent=u.coins}
+function recap(n){const u=me(),old=u.xp;
+ modal(`<div class="recap"><div style="font-size:42px">🎁</div><h2>While you were away…</h2><p style="font-weight:700">${n} new ornament${n>1?'s':''} landed on your tree!</p><div class="big" id="xpc">+0 XP</div><button class="btn" style="margin-top:12px" onclick="this.closest('.mask').remove()">Awesome</button></div>`,()=>{
+  let k=0;const iv=setInterval(()=>{k++;$('#xpc').textContent='+'+k+' XP';$('#xpc').style.transform='scale(1.25)';setTimeout(()=>$('#xpc')&&($('#xpc').style.transform=''),120);if(k>=n){clearInterval(iv);u.xp=old+n;save();paintTop(u.xp);}},550)})}
+document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>setView(b.dataset.v));
+function setView(v){V=v;document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));document.querySelectorAll('.view').forEach(e=>e.classList.toggle('on',e.id==='v-'+v));({tree:treeUI,coll:collUI,others:othersUI})[v]()}
+
+/* ===== tree ===== */
+const owner=()=>DB.users[cur.owner];
+const mine=()=>cur.owner===DB.session;
+const filled=t=>t&&t.orn.length>=MAXO;
+function autoForward(){const o=owner();let i=0;while(o.trees[i]&&filled(o.trees[i]))i++;return i}
+function treeUI(){
+ const el=$('#v-tree'),o=owner(),t=o.trees[cur.idx],col=COLS[t?t.col:'Green'];
+ if(mine()&&!o.trees.length){el.innerHTML=`<div class="mid-ico"><div><img src="images/ornaments/star.svg" class="bounce" style="width:90px"><h3 style="font-size:22px;margin-top:10px">No tree yet</h3><p style="color:var(--text2);font-weight:700;margin-bottom:16px">Grow your own and let friends decorate it.</p><button class="btn" onclick="makeTreeUI()">＋ Make your own tree</button></div></div>`;return}
+ const owned=me().owned||[],lights=owned.find(x=>x.startsWith('l-')),wx=owned.find(x=>x.startsWith('w-'));
+ const sl=POS.map((p,i)=>{const x=t&&t.orn[i];const st=`left:${p[0]}%;top:${p[1]}%`;
+  if(!x)return `<div class="slot empty" style="${st}"></div>`;
+  const src=x.img||`images/ornaments/${x.o}.svg`,vis=!x.img||x.ok||mine()&&x.by===DB.session||x.by===DB.session;
+  return `<div class="slot ${x.fresh?'new':''}" style="${st}" title="from ${esc(x.by)}"><img src="${vis?src:'images/icons/lock.svg'}">${x.img&&!x.ok?'<span class="pend">⏳</span>':''}</div>`}).join('');
+ const gifts=['#e53935','#3b82f6','#a855f7','#f5b301'].slice(0,owned.includes('g-pack')?4:2).map((c,i)=>`<div class="pres" style="background:${c};${i%2?'right':'left'}:${4+i*8}%;transform:rotate(${i%2?6:-5}deg)"></div>`).join('');
+ const snow=wx?Array.from({length:22},(_,i)=>`<i style="left:${Math.random()*100}%;animation-duration:${5+Math.random()*6}s;animation-delay:-${Math.random()*8}s;font-size:${10+Math.random()*12}px">${SHOP.find(s=>s[0]===wx)[4]}</i>`).join(''):'';
+ const next=filled(t),prev=cur.idx>0;
+ el.innerHTML=`<div class="tname">${esc(t?t.name:'Your tree')}<small>${mine()?'Your tree':'by '+esc(o.name)} · #${cur.idx+1}${t&&t.pw?' 🔒':''}</small></div><div class="weather">${snow}</div>
+ <div class="stage"><div class="tree ${lights?'lights':''}" style="--c1:${col[0]};--c2:${col[1]};${lights?'--lg:'+SHOP.find(s=>s[0]===lights)[4]:''}"><div class="tier t1"></div><div class="tier t2"></div><div class="tier t3"></div><div class="trunk"></div><img class="topstar" src="images/ornaments/star.svg">${sl}${gifts}</div></div>
+ <div class="dock"><button class="nv ${prev?'show':''}" onclick="go(-1)"><img class="i" src="images/icons/arrow-left.svg"></button>
+ ${mine()?'<button class="btn big ghost" disabled style="opacity:1">🌲 This is your tree</button>':`<button class="btn big" onclick="addUI()" ${filled(t)?'disabled':''}>${filled(t)?'Tree is full':'＋ Add ornament'}</button>`}
+ <button class="nv ${next?'show':''}" onclick="go(1)"><img class="i" src="images/icons/arrow-right.svg"></button></div>`;
+ if(t)t.orn.forEach(x=>delete x.fresh);
+}
+function go(d){const o=owner();if(d>0&&!filled(o.trees[cur.idx]))return;cur.idx+=d;treeUI()}
+function makeTreeUI(){let c='Green';
+ modal(`<h2>Make your tree 🌲</h2><input class="inp" id="tn" maxlength="24" placeholder="Tree / community name"><b style="font-size:13px">Colour</b><div class="sw">${Object.entries(COLS).map(([k,v])=>`<button data-c="${k}" class="${k==='Green'?'on':''}" style="background:linear-gradient(${v[0]},${v[1]})" title="${k}"></button>`).join('')}</div>
+ <input class="inp" id="tt" placeholder="Telegram channel link (optional)"><input class="inp" id="tp" placeholder="Private password, 8+ chars (optional)"><button class="btn" style="width:100%" id="mk">Plant it</button>`,m=>{
+ m.querySelectorAll('.sw button').forEach(b=>b.onclick=()=>{c=b.dataset.c;m.querySelectorAll('.sw button').forEach(x=>x.classList.toggle('on',x===b))});
+ m.querySelector('#mk').onclick=()=>{const pw=m.querySelector('#tp').value,tg=m.querySelector('#tt').value.trim();
+  if(pw&&pw.length<8)return toast('Password must be 8+ characters');if(tg&&!/^https:\/\/t\.me\//.test(tg))return toast('Use a https://t.me/ link');
+  me().trees.push({id:'t'+Date.now(),name:m.querySelector('#tn').value.trim()||me().name+'’s tree',col:c,tg,pw,orn:[],ts:Date.now()});save();m.remove();treeUI()}})}
+function addUI(){let sel=null,img=null;const t=owner().trees[cur.idx];
+ modal(`<h2>Hang something 🎄</h2><div class="grid5">${ORN.map((x,i)=>`<button data-i="${i}" title="${x[1]}"><img src="images/ornaments/${x[0]}.svg"></button>`).join('')}<button data-i="up"><span class="up">＋</span></button></div><div id="nm" style="font-weight:800;text-align:center;min-height:22px">Choose one</div>
+ <div id="upz" class="hide"><div class="warn">⚠ Your image will be reviewed by a moderator before it shows. Explicit or NSFW content leads to a <b>permanent ban</b>.</div><input type="file" accept="image/*" id="f" class="inp"><label style="font-size:13px;font-weight:700"><input type="checkbox" id="ag"> I agree to the review &amp; the rules</label></div>
+ <button class="btn" style="width:100%;margin-top:12px" id="go">Hang it (+5 XP)</button>`,m=>{
+ m.querySelectorAll('.grid5 button').forEach(b=>b.onclick=()=>{m.querySelectorAll('.grid5 button').forEach(x=>x.classList.toggle('on',x===b));sel=b.dataset.i;m.querySelector('#upz').classList.toggle('hide',sel!=='up');m.querySelector('#nm').textContent=sel==='up'?'Upload your own':ORN[sel][1]});
+ m.querySelector('#f').onchange=e=>{const f=e.target.files[0];if(!f)return;const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=c.height=128;const g=c.getContext('2d');g.beginPath();g.arc(64,64,64,0,7);g.clip();const s=Math.max(128/im.width,128/im.height);g.drawImage(im,64-im.width*s/2,64-im.height*s/2,im.width*s,im.height*s);img=c.toDataURL('image/webp',.7)};im.src=URL.createObjectURL(f)};
+ m.querySelector('#go').onclick=()=>{if(sel===null)return toast('Pick an ornament');
+  const x={by:DB.session};if(sel==='up'){if(!m.querySelector('#ag').checked||!img)return toast('Choose an image and accept the rules');x.img=img;x.ok=0}else x.o=ORN[sel][0];
+  t.orn.push(x);const u=me();u.xp+=5;u.coins+=10;u.given=(u.given||0)+1;const o=owner();if(!o.bot&&o!==u)o.xp+=1;save();m.remove();paintTop(u.xp);treeUI();toast('+5 XP · +10 coins');
+  if(filled(t)){setTimeout(()=>{cur.idx=autoForward();treeUI()},1200)}}})}
+
+/* ===== others ===== */
+function othersUI(){
+ const p=PROD[Math.floor(Math.random()*PROD.length)],nm=p.replace(/-\d+$/,'').replace(/-/g,' ');
+ const all=[];Object.values(DB.users).forEach(u=>u.trees.forEach((t,i)=>all.push({u,t,i})));all.sort((a,b)=>a.t.ts-b.t.ts);
+ $('#v-others').innerHTML=`<div class="card spons" onclick="open44()"><img src="images/${p}.jpg" onerror="this.style.visibility='hidden'"><div><small>SPONSORED · 44 STORE</small><b style="text-transform:capitalize">${nm}</b><span>This product is for you · 20% discount</span></div></div>
+ <h3>Community trees</h3>${all.map((x,k)=>`<div class="card row" style="--c1:${COLS[x.t.col][0]};--c2:${COLS[x.t.col][1]}" onclick="openTree('${Object.keys(DB.users).find(q=>DB.users[q]===x.u)}',${x.i})"><div class="tico"></div><div class="nm">${esc(x.t.name)}<small>${esc(x.u.name)} · ${x.t.orn.length}/${MAXO}</small></div>${x.t.tg?`<a class="tg" href="${esc(x.t.tg)}" target="_blank" rel="noopener" onclick="event.stopPropagation()"><img src="images/icons/telegram.svg">View on Telegram</a>`:''}${x.t.pw?'<img class="i" src="images/icons/lock.svg">':''}</div>`).join('')||'<p>No trees yet.</p>'}`}
+function openTree(k,i){const u=DB.users[k],t=u.trees[i];
+ const go=()=>{cur={owner:k,idx:i};setView('tree')};
+ if(!t.pw||k===DB.session)return go();
+ modal(`<h2>🔒 Private tree</h2><input class="inp" id="pp" placeholder="Password"><button class="btn" style="width:100%" id="ok">Unlock</button>`,m=>m.querySelector('#ok').onclick=()=>{if(m.querySelector('#pp').value===t.pw){m.remove();go()}else toast('Wrong password')})}
+function open44(){const d=document.createElement('div');d.id='store44';d.innerHTML='<iframe src="44.html" title="44 Store"></iframe><button class="x" onclick="this.parentNode.remove()"><img class="i" src="images/icons/close.svg"></button>';document.body.appendChild(d)}
+
+/* ===== collectibles (three.js) ===== */
+let raf;
+function collUI(){
+ $('#v-coll').innerHTML=`<h3>Your collectibles</h3><div id="cv"></div><div class="coll">${me().owned.includes('c-star')?'':''}<div class="card"><div class="q">✦</div>Gold Star<br><small>Unlocked</small></div><div class="card" onclick="taskGo()" style="cursor:pointer"><div class="q">?</div>Task: decorate 3 friends’ trees<br><small>${Math.min(3,me().given||0)}/3</small></div><div class="card" onclick="taskGo()" style="cursor:pointer"><div class="q">?</div>Task: decorate 10 trees<br><small>${Math.min(10,me().given||0)}/10</small></div><div class="card" onclick="spinUI()" style="cursor:pointer"><div class="q">✨</div>Golden version<br><small>Win from the spin wheel</small></div></div>`;
+ const c=$('#cv');if(!window.THREE)return;const W=c.clientWidth,H=230,r=new THREE.WebGLRenderer({antialias:true,alpha:true});r.setSize(W,H);c.appendChild(r.domElement);
+ const s=new THREE.Scene(),cam=new THREE.PerspectiveCamera(45,W/H,.1,50);cam.position.z=4.2;
+ s.add(new THREE.AmbientLight(0xffffff,.7));const dl=new THREE.DirectionalLight(0xffffff,1);dl.position.set(3,4,5);s.add(dl);
+ const m=new THREE.Mesh(new THREE.OctahedronGeometry(1.3,0),new THREE.MeshStandardMaterial({color:0xf5b301,metalness:.7,roughness:.25}));s.add(m);
+ cancelAnimationFrame(raf);(function a(){m.rotation.y+=.015;m.rotation.x=Math.sin(Date.now()/900)*.2;r.render(s,cam);raf=requestAnimationFrame(a)})()}
+function taskGo(){setView('others');toast('Decorate other trees to progress')}
+
+/* ===== store / spin / settings ===== */
+function storeUI(){const u=me();
+ modal(`<h2>🛍 Store</h2>${SHOP.map(s=>`<div class="item"><b>${s[1]}<small>${s[2]==='bg'?'Needs moderator approval':s[2]==='light'?'Lights for all your trees':s[2]==='weather'?'Weather on all your trees':'Extra presents under the tree'}</small></b><button class="btn" data-id="${s[0]}">${u.owned.includes(s[0])?'Owned':s[3]+' 🪙'}</button></div>`).join('')}`,m=>m.querySelectorAll('[data-id]').forEach(b=>b.onclick=()=>{
+ const s=SHOP.find(x=>x[0]===b.dataset.id);if(u.owned.includes(s[0]))return;if(u.coins<s[3])return toast('Not enough coins');
+ u.coins-=s[3];if(s[2]==='bg')toast('Upload form coming in phase 2 (moderated)');else{u.owned.push(s[0]);toast(s[1]+' unlocked!')}save();paintTop(u.xp);b.textContent='Owned';if(V==='tree')treeUI()}))}
+function spinUI(){const u=me();
+ modal(`<h2 style="text-align:center">🎡 Spin the wheel</h2><div class="pin"></div><div class="wheel" id="wh"></div><p style="text-align:center;font-weight:700">Costs 50 🪙 · win coins or a golden collectible</p><button class="btn" style="width:100%" id="sp">Spin</button>`,m=>{let rot=0;m.querySelector('#sp').onclick=function(){
+  if(u.coins<50)return toast('Need 50 coins');u.coins-=50;paintTop(u.xp);this.disabled=true;const seg=Math.floor(Math.random()*6);rot+=1800+(360-seg*60-30)-(rot%360);$('#wh').style.transform=`rotate(${rot}deg)`;
+  setTimeout(()=>{const w=[100,20,0,200,40,'gold'][seg];if(w==='gold'){u.owned.push('gold-'+Date.now());toast('✨ Golden collectible!')}else{u.coins+=w;toast(w?`+${w} coins!`:'So close! Try again');}save();paintTop(u.xp);this.disabled=false},4200)}})}
+function settingsUI(){modal(`<h2>⚙ Settings</h2><p style="font-weight:700;margin-bottom:12px">Signed in as <b>${esc(me().name)}</b></p><button class="btn ghost" style="width:100%;margin-bottom:8px" onclick="if(confirm('Reset all demo data?')){localStorage.removeItem('${KEY}');location.reload()}">Reset demo data</button><button class="btn" style="width:100%" onclick="logout()">Log out</button>`)}
+
+if(DB.session&&me())boot();else authUI();
+</script></body></html>
