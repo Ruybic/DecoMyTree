@@ -1,18 +1,18 @@
 # Deco My Tree — phase 1
+Files: index.html (app), 44.html (store), vercel.json, images/.
+- The app has all its icons, ducks and ornaments built into index.html, so it never depends on image paths.
+- Product photos go in images/44store/ (44.html and the sponsored card both read from there, lower-case folder name).
+- images/ducks, ornaments, icons contain the same artwork as standalone SVG files, if you want to reuse them.
 
-Static app: index.html + 44.html (store) + images/. Data is in localStorage for now (demo mode).
-
-## Deploy (new Vercel project)
+## Deploy
     npm i -g vercel
-    git init && git add . && git commit -m "deco my tree"
-    git remote add origin <your-repo-url> && git push -u origin main
     vercel login
-    vercel            # link/create the project, answer the prompts
-    vercel --prod     # production deploy
-(Or just import the GitHub repo at vercel.com/new — every push to main redeploys.)
+    vercel          # create/link the project
+    vercel --prod
+(Or import the GitHub repo at vercel.com/new; every push to main redeploys.)
 
-## Phase 2 (database + admin), when you're ready
+## Phase 2
     vercel link
-    # Storage tab in the dashboard -> add Neon Postgres + Blob, then:
+    # dashboard > Storage: add Neon Postgres + Blob
     vercel env pull .env.local
     npm i @neondatabase/serverless @vercel/blob

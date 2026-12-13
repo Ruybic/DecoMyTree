@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>44 Store</title>
 <meta name="theme-color" content="#f3f2ee">
-<link rel="icon" href="images/44store.jpg">
+<link rel="icon" href="images/44store/44store.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#000;--tx:#fff;--tx2:#a3a3a3;--red:#ff2d3f;--red2:#b80f20;--green:#12a85a;--line:#ffffff2e}
@@ -215,7 +215,7 @@ header{background:#fff;border-bottom:2px solid var(--line)}
 
 <header>
   <div class="hin">
-    <img class="logo" src="images/44store.jpg" alt="44 Store" onerror="this.outerHTML='<span class=lfb>44</span>'">
+    <img class="logo" src="images/44store/44store.jpg" alt="44 Store" onerror="this.outerHTML='<span class=lfb>44</span>'">
     <label class="sch">
       <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
       <input id="q" type="search" placeholder="Search products" autocomplete="off" enterkeyhint="search">
@@ -270,7 +270,7 @@ header{background:#fff;border-bottom:2px solid var(--line)}
      cat       category id from CATEGORIES (rings / necklaces / keychains / plush)
                several categories: cat:"plush, keychains"
                more than one category? separate with a comma:  cat: "plush, keychains"
-     images    files in images/  (first one = cover picture)
+     images    files in images/44store/  (first one = cover picture)
      desc      text shown when the product is opened (the Instagram caption)
    ========================================================================== */
 const STORE = {
@@ -291,67 +291,67 @@ const PRODUCTS = [
     price: 5000,                       // <- placeholder price (IQD), set your real one
     discount: 20,
     badge: "",                         // TEMPLATE: example of a limited tag => badge: "Limited x3"  (rule: fewer than 3 in stock = limited)
-    images: ["images/Fluffy-star-1.jpg","images/Fluffy-star-2.jpg"],
+    images: ["images/44store/Fluffy-star-1.jpg","images/44store/Fluffy-star-2.jpg"],
     desc: "⭐️ STAR 🌟 \nميدالية النجمة الي متكدر تلكاها بالفضاء 🤯\n\nالسعر 5.000\n\n🚚 يوجد توصيل لجميع محافظات العراق📢\n📥 للطلب مراسلة الصفحة 🙏"
   },
   { id:"dog-keychain", name:"Doggy Keychain", cat:"plush, keychains", price:10000, discount:0, badge:"",
-    images:["images/dog-keychain-1.jpg", "images/dog-keychain-2.jpg", "images/dog-keychain-3.jpg", "images/dog-keychain-4.jpg"],
+    images:["images/44store/dog-keychain-1.jpg", "images/44store/dog-keychain-2.jpg", "images/44store/dog-keychain-3.jpg", "images/44store/dog-keychain-4.jpg"],
     desc:"🐶 Doggy Keychain 🐶\n\nارقى جلب ممكن تشتروه بحياتكم ☝️🔥\nومن اهم مميزاته انه راح يجلب بيكم ويكون وياكم وين ما تروحون 🙏❤️\n\nالسعر 10.000 دينار عراقي\n\n🚚 يوجد توصيل لجميع محافظات العراق📢\n📥 للطلب مراسلة الصفحة 🙏" },
   { id:"angry-and-sad", name:"Angry & Sad", cat:"plush", price:5000, badge:"Limited x2",
-    images:["images/angry-and-sad-1.jpg", "images/angry-and-sad-2.jpg", "images/angry-and-sad-3.jpg", "images/angry-and-sad-4.jpg"],
+    images:["images/44store/angry-and-sad-1.jpg", "images/44store/angry-and-sad-2.jpg", "images/44store/angry-and-sad-3.jpg", "images/44store/angry-and-sad-4.jpg"],
     desc:"Angry 😡 & Sad 😭\n\nالسعر 5.000 دينار عراقي\n\nيتوفر توصيل الى جميع محافظات العراق 🚚\nللطلب مراسلة الصفحة 📩" },
   { id:"aesthetic-rings-set", name:"Aesthetic Rings Set", cat:"rings", price:10000, badge:"",
-    images:["images/aesthetic-rings-set-1.jpg", "images/aesthetic-rings-set-2.jpg", "images/aesthetic-rings-set-3.jpg", "images/aesthetic-rings-set-4.jpg"],
+    images:["images/44store/aesthetic-rings-set-1.jpg", "images/44store/aesthetic-rings-set-2.jpg", "images/44store/aesthetic-rings-set-3.jpg", "images/44store/aesthetic-rings-set-4.jpg"],
     desc:"Aesthetic rings set 🔥✨\n\nسعر السيت 10.000 دينار عراقي\n\nيتوفر توصيل الى جميع محافظات العراق 🚚\nللطلب مراسلة الصفحة 📩" },
   { id:"aesthetic-cool-ring-set", name:"Aesthetic & Cool Ring Set", cat:"rings", price:10000, badge:"",
-    images:["images/aesthetic-cool-ring-set-1.jpg", "images/aesthetic-cool-ring-set-2.jpg", "images/aesthetic-cool-ring-set-3.jpg", "images/aesthetic-cool-ring-set-4.jpg"],
+    images:["images/44store/aesthetic-cool-ring-set-1.jpg", "images/44store/aesthetic-cool-ring-set-2.jpg", "images/44store/aesthetic-cool-ring-set-3.jpg", "images/44store/aesthetic-cool-ring-set-4.jpg"],
     desc:"Aesthetic & Cool ring set 🔥🔥☝️\n\nسعر السيت 10.000 دينار عراقي\n\nيتوفر توصيل الى جميع محافظات العراق 🚚\nللطلب مراسلة الصفحة 📩" },
   { id:"ring-set", name:"Ring Set", cat:"rings", price:10000, badge:"",
-    images:["images/ring-set-1.jpg", "images/ring-set-2.jpg", "images/ring-set-3.jpg", "images/ring-set-4.jpg"],
+    images:["images/44store/ring-set-1.jpg", "images/44store/ring-set-2.jpg", "images/44store/ring-set-3.jpg", "images/44store/ring-set-4.jpg"],
     desc:"Ring set 🥶🥶\n\nسعر السيت 10.000 دينار عراقي\n\nيتوفر توصيل الى جميع محافظات العراق 🚚\nللطلب مراسلة الصفحة 📩" },
   { id:"flower-rings-set", name:"Flower Rings Set", cat:"rings", price:10000, discount:50, badge:"",
-    images:["images/flower-rings-set-1.jpg", "images/flower-rings-set-2.jpg", "images/flower-rings-set-3.jpg", "images/flower-rings-set-4.jpg"],
+    images:["images/44store/flower-rings-set-1.jpg", "images/44store/flower-rings-set-2.jpg", "images/44store/flower-rings-set-3.jpg", "images/44store/flower-rings-set-4.jpg"],
     desc:"Flower rings set 🌼 🌺\n\nسعر السيت 10.000 دينار عراقي\n\nيتوفر توصيل الى جميع محافظات العراق 🚚\nللطلب مراسلة الصفحة 📩" },
   { id:"headphone-keychain", name:"Headphone Keychain", cat:"keychains", price:5000, badge:"Limited x1",
-    images:["images/headphone-keychain-1.jpg", "images/headphone-keychain-2.jpg", "images/headphone-keychain-3.jpg"],
+    images:["images/44store/headphone-keychain-1.jpg", "images/44store/headphone-keychain-2.jpg", "images/44store/headphone-keychain-3.jpg"],
     desc:"Headphone keychain 🎧\nميدليات السماعات\nبالالوان (الاسود/الفضي)\n\nسعر الميدالية الواحدة 5.000 دينار عراقي\n\nيتوفر توصيل الى جميع محافظات العراق 🚚\nللطلب مراسلة الصفحة 📩" },
   { id:"heart-sword-necklace", name:"Heart & Sword Necklace", cat:"necklaces", price:5000, badge:"",
-    images:["images/heart-sword-necklace-1.jpg", "images/heart-sword-necklace-2.jpg", "images/heart-sword-necklace-3.jpg"],
+    images:["images/44store/heart-sword-necklace-1.jpg", "images/44store/heart-sword-necklace-2.jpg", "images/44store/heart-sword-necklace-3.jpg"],
     desc:"Heart & Sword Necklace ❤️🗡️\n\nقلادة القلب والسيف\n\nالسعر 5.000 دينار عراقي\n\nيتوفر توصيل الى جميع محافظات العراق 🚚\nللطلب مراسلة الصفحة 📩" },
   { id:"cute-black-cat", name:"Cute Black Cat", cat:"plush", price:5000, badge:"Limited x1",
-    images:["images/cute-black-cat-1.jpg", "images/cute-black-cat-2.jpg", "images/cute-black-cat-3.jpg", "images/cute-black-cat-4.jpg"],
+    images:["images/44store/cute-black-cat-1.jpg", "images/44store/cute-black-cat-2.jpg", "images/44store/cute-black-cat-3.jpg", "images/44store/cute-black-cat-4.jpg"],
     desc:"Cute black cat 🐈‍⬛ 😸\n\nالسعر 5.000 دينار عراقي\n\nيتوفر توصيل الى جميع محافظات العراق 🚚\nللطلب مراسلة الصفحة 📩" },
   { id:"black-ring-set", name:"Black Ring Set", cat:"rings", price:9000, badge:"",
-    images:["images/black-ring-set-1.jpg", "images/black-ring-set-2.jpg", "images/black-ring-set-3.jpg"],
+    images:["images/44store/black-ring-set-1.jpg", "images/44store/black-ring-set-2.jpg", "images/44store/black-ring-set-3.jpg"],
     desc:"Black ring set 🖤\n\nسيت خواتم سوداء☝️🔥\n\nسعر السيت 9.000 دينار عراقي\n\nيتوفر توصيل الى جميع محافظات العراق 🚚\nللطلب مراسلة الصفحة 📩" },
   { id:"berserk-necklace", name:"BERSERK Necklace", cat:"necklaces", price:5000, badge:"Limited x2",
-    images:["images/berserk-necklace-2.jpg", "images/berserk-necklace-3.jpg", "images/berserk-necklace-4.jpg"],
+    images:["images/44store/berserk-necklace-2.jpg", "images/44store/berserk-necklace-3.jpg", "images/44store/berserk-necklace-4.jpg"],
     desc:"BERSERK Necklace 💀🗡️\n\nالقلادة من انمي بيرزيرك 🔥\n\nالسعر 5.000 دينار عراقي\n\nيتوفر توصيل الى جميع محافظات العراق 🚚\nللطلب مراسلة الصفحة 📩" },
   { id:"butterfly-red-ring-set", name:"Butterfly Red Ring Set", cat:"rings", price:9000, badge:"",
-    images:["images/butterfly-red-ring-set-1.jpg", "images/butterfly-red-ring-set-2.jpg", "images/butterfly-red-ring-set-3.jpg", "images/butterfly-red-ring-set-4.jpg"],
+    images:["images/44store/butterfly-red-ring-set-1.jpg", "images/44store/butterfly-red-ring-set-2.jpg", "images/44store/butterfly-red-ring-set-3.jpg", "images/44store/butterfly-red-ring-set-4.jpg"],
     desc:"Butterfly red ring Set 🥀🦋\n\nسعر السيت 9.000 دينار عراقي\n\nيتوفر توصيل الى جميع محافظات العراق 🚚\nللطلب مراسلة الصفحة 📩" },
   { id:"red-rings-set", name:"Red Rings Set", cat:"rings", price:12000, badge:"Limited x2",
-    images:["images/red-rings-set-1.jpg", "images/red-rings-set-2.jpg", "images/red-rings-set-3.jpg"],
+    images:["images/44store/red-rings-set-1.jpg", "images/44store/red-rings-set-2.jpg", "images/44store/red-rings-set-3.jpg"],
     desc:"Red Rings set 🌹♦️\n\nسيت خواتم حمراء\n\nسعر السيت 12.000 دينار عراقي\n\nيتوفر توصيل الى جميع محافظات العراق 🚚\nللطلب مراسلة الصفحة 📩" },
   { id:"red-heart-necklace", name:"Red Heart Necklace", cat:"necklaces", price:5000, sold:true, badge:"",
-    images:["images/red-heart-necklace-1.jpg", "images/red-heart-necklace-2.jpg"],
+    images:["images/44store/red-heart-necklace-1.jpg", "images/44store/red-heart-necklace-2.jpg"],
     desc:"Red Heart Necklace ❤️🥀\nقلادة القلب الاحمر\n\nالسعر 5.000 دينار عراقي\n\nيتوفر توصيل الى جميع محافظات العراق 🚚\nللطلب مراسلة الصفحة 📩" },
   { id:"gothic-necklace", name:"Gothic Necklace", cat:"necklaces", price:5000, badge:"",
-    images:["images/gothic-necklace-1.jpg", "images/gothic-necklace-2.jpg", "images/gothic-necklace-3.jpg"],
+    images:["images/44store/gothic-necklace-1.jpg", "images/44store/gothic-necklace-2.jpg", "images/44store/gothic-necklace-3.jpg"],
     desc:"Gothic necklace ☝️💀\nقلادة غوثك\n\nالسعر 5.000\n\nيتوفر توصيل الى جميع محافظات العراق 🚚\nللطلب مراسلة الصفحة 📩" },
   { id:"card-keychain", name:"Card Keychain", cat:"keychains", price:4000, badge:"Limited x2",
-    images:["images/card-keychain-1.jpg", "images/card-keychain-2.jpg"],
+    images:["images/44store/card-keychain-1.jpg", "images/44store/card-keychain-2.jpg"],
     desc:"Card keychain 🃏\nميدالية ورق مرصعة بكرستال باللون الاحمر ✨\n\nالسعر 4.000\n\nللطلب مراسلة الصفحة 📩" },
   { id:"squeezy-chicken", name:"Cute Squeezy Chicken", cat:"plush", price:5000, badge:"",
-    images:["images/squeezy-chicken-1.jpg", "images/squeezy-chicken-2.jpg", "images/squeezy-chicken-3.jpg"],
+    images:["images/44store/squeezy-chicken-1.jpg", "images/44store/squeezy-chicken-2.jpg", "images/44store/squeezy-chicken-3.jpg"],
     desc:"Cute Squeezy chicken 🐓\nدجاجة لتقليل الضغط من الامتحانات والتوتر\nمفيدة جدا لطب المجتمع.\n\nالسعر 5.000IQD\n\nللطلب مراسلة الصفحة 📩" },
   // SOLD OUT: shown at the end of the list, greyed out, with a SOLD stamp. Delete sold:true to put it back on sale.
   { id:"dice-keychain", name:"Dice Keychain", cat:"keychains", price:6000, discount:20, sold:true, badge:"",
-    images:["images/dice-keychain-1.jpg", "images/dice-keychain-2.jpg"],
+    images:["images/44store/dice-keychain-1.jpg", "images/44store/dice-keychain-2.jpg"],
     desc:"Dice keychain 🎲\n\nميدالية النرد 🎲\n\nالسعر 6.000 دينار عراقي\n\nيتوفر توصيل الى جميع محافظات العراق 🚚\nللطلب مراسلة الصفحة 📩" },
   // SOLD OUT: shown at the end of the list, greyed out, with a SOLD stamp. Delete sold:true to put it back on sale.
   { id:"black-ring-set-plain", name:"Black Ring Set (Plain)", cat:"rings", price:10000, discount:20, sold:true, badge:"",
-    images:["images/black-ring-set-plain-1.jpg", "images/black-ring-set-plain-2.jpg"],
+    images:["images/44store/black-ring-set-plain-1.jpg", "images/44store/black-ring-set-plain-2.jpg"],
     desc:"Black ring set 🏴‍☠️🐜\n\nسيت خواتم سوداء 🔥\n\nسعر السيت 10.000 دينار عراقي\n\nيتوفر توصيل الى جميع محافظات العراق 🚚\nللطلب مراسلة الصفحة 📩" }
 ];
 
@@ -368,7 +368,7 @@ const CATEGORIES = [
    items      product ids from PRODUCTS above
    extraOff   OPTIONAL extra % off the whole pack, on top of each item's own discount (default 0)
    price      OPTIONAL fixed pack price in IQD (beats everything)
-   image      OPTIONAL picture of the whole pack, e.g. "images/pack-cuteness.jpg"
+   image      OPTIONAL picture of the whole pack, e.g. "images/44store/pack-cuteness.jpg"
               (empty = a collage of the items' photos is shown)
    Pack price = every item's CURRENT price (its own discount applied) added together.
    ========================================================================== */
