@@ -1,45 +1,36 @@
 # Deco My Tree
 
 ```
-public/index.html   production app        public/sim.html   full test mode (no server)
-public/app.js       shared UI             public/core.js    shared game logic (server + sim)
-public/api.js       prod backend client   public/api-sim.js simulation backend
-public/style.css    api/index.js          Vercel function (Upstash Redis)
-public/images/...   YOUR images (see below)
+public/index.html   the app (HTML+CSS+JS in one file)
+public/sim.html     test mode, no server: open it directly (tap 🧪 to switch users)
+public/admin.html   admin page (3 passwords) -> yourapp.vercel.app/admin
+public/images/      your images (file names are case-sensitive)
+api/index.js        app backend (one file)      api/admin.js   admin backend (one file)
+package.json  vercel.json
 ```
+No build step. Edit the files directly. (If you change game rules, change them in BOTH api/index.js and public/index.html + sim.html, they share the same logic block at the top.)
 
-## Test locally (no setup)
-Open `public/sim.html` (or `npx serve public` then `/sim.html`). Tap 🧪 to switch user, add users
-(registered / unregistered channel, locked tree), +coins, approve images, reset.
-Sim users: Mimi, Ziad, Noor, Omar, Lina (password `test1234`; Lina's tree lock = `secret123`).
-
-## Deploy on Vercel
+## Deploy (copy & paste inside the project folder)
 ```bash
 npm i -g vercel
 npm install
 vercel login
 vercel link
-# Database: Dashboard -> your project -> Storage -> Create -> Upstash Redis (free). Or:
-vercel integration add upstash
-vercel env pull .env.local          # pulls KV_REST_API_URL / KV_REST_API_TOKEN
-vercel env add HASH_SALT            # any long random string (set once, never change)
-vercel env add ADMIN_KEY            # secret for approving uploaded images
-vercel dev                          # local test with the real API
+vercel env add ADMIN_PASS_1 production
+vercel env add ADMIN_PASS_2 production
+vercel env add ADMIN_PASS_3 production
+vercel env rm ADMIN_KEY production
 vercel --prod
 ```
-Approve a user's uploaded ornament images:
-```bash
-curl -X POST https://YOURAPP.vercel.app/api -H 'content-type: application/json' \
- -d '{"a":"approve","d":{"owner":"USERNAME","key":"YOUR_ADMIN_KEY"}}'
-```
-Users / sessions / trees live in Redis as `u:<name>` and `s:<token>` (view them in the Upstash data browser).
+- Redis is already connected from before. New project? Dashboard -> Storage -> Create -> Upstash Redis, then `vercel --prod` again.
+- Do NOT add HASH_SALT if you never set it before (it would invalidate existing passwords).
+- Local test with the real API: `vercel env pull .env.local` then `vercel dev`.
 
-## Registered channels
-Edit `K.REG` at the top of `public/core.js`: `t.me/<name>` -> collectible name. Redeploy.
+## Admin (/admin)
+All 3 passwords needed. 8 wrong tries = 15 min lockout per IP.
+Images (approve/reject/ban) · Users (coins, XP, collectibles, gold edges, reset password/spin, ban, delete) · Trees (ornaments, hide, remove lock/image, message reveal date, delete) · Channels (registered Telegram channels, no redeploy).
 
-## Images (all optional; emoji show until you add them)
-- `images/duck.png` (included) · `images/icons/` settings, shop, spin, gift, tree, users, telegram `.png`
-- `images/ornaments/` sock, candy-cane, cookie, star, bell, gingerbread, snowflake, mitten, bauble, wreath `.png`
-- `images/shop/` l-warm, l-rgb, w-snow, w-spring, g-pack `.jpg`
-- `images/collectibles/<channel>.jpg` e.g. mimi_study.jpg, class2027.jpg
-- `images/44store/` your product jpgs, plus `public/44.html` for the sponsored store
+## Images in public/images/
+duck.png (included) · icons/ settings, shop, spin, gift, tree, users .png (telegram.png included) · trees/Green.png ... or tree.png ·
+ornaments/ sock, candy-cane, cookie, star, bell, gingerbread, snowflake, mitten, bauble, wreath .png · shop/ w-snow, l-warm, l-rgb, g-pack .jpg ·
+collectibles/<channel>.jpg (portrait 3:4, fills the card; locked = blacked out with ?) · 44store/ + public/44.html for the sponsored store
