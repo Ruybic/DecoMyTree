@@ -1,377 +1,336 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Deco My Tree</title><meta name="theme-color" content="#00a51f"><link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Deco My Tree</title><meta name="theme-color" content="#00a51f">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
 <style>
-:root{--g:#00a51f;--gl:#e3f4e6;--gm:#b7e2bf;--gd:#007d17;--bg:#f3f2ee;--bd:#dcdad2;--tx:#14231a;--t2:#4f5e54;--t3:#8f9a92;--c1:#2e9d4a;--c2:#0f6b2c}
+:root{--blue:#00a51f;--blue-light:#e3f4e6;--blue-mid:#b7e2bf;--blue-dark:#007d17;--white:#fff;--bg:#f3f2ee;--border:#dcdad2;--text:#14231a;--text2:#4f5e54;--text3:#8f9a92;--r:20px;--c1:#2e9d4a;--c2:#0f6b2c}
+@property --ang{syntax:'<angle>';initial-value:0deg;inherits:false}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-html,body{height:100%;overflow:hidden;background:var(--bg)}
-body{font-family:'Nunito',system-ui,sans-serif;color:var(--tx);user-select:none}
-#app{position:fixed;inset:0;max-width:600px;margin:0 auto;display:flex;flex-direction:column}
-button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
-input{font:inherit;font-size:16px}
+html,body{height:100%;overflow:hidden}
+body{font-family:'Nunito',sans-serif;background:var(--bg);color:var(--text);max-width:600px;margin:0 auto;position:fixed;inset:0;display:flex;flex-direction:column;user-select:none}
+button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit}
+input{font-family:inherit;font-size:16px}
 .hide{display:none!important}
 img{display:block;-webkit-user-drag:none}
-.em{display:inline-grid;place-items:center;font-style:normal;line-height:1}
-@keyframes up{from{opacity:0;transform:translateY(16px)}}
-@keyframes bob{50%{transform:translateY(-5px)}}
+@keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes inL{from{opacity:0;transform:translateX(-26px)}to{opacity:1;transform:none}}
+@keyframes bob{50%{transform:translateY(-6px)}}
+@keyframes sway{50%{transform:rotate(6deg)}}
 @keyframes tw{50%{opacity:.35}}
-@keyframes pop{0%{transform:scale(0)}70%{transform:scale(1.2)}}
+@keyframes pop{0%{transform:scale(0) rotate(-20deg)}70%{transform:scale(1.2)}100%{transform:scale(1)}}
 @keyframes fall{to{transform:translateY(105vh) translateX(30px)}}
-@keyframes fade{from{opacity:0}}
-.btn{background:var(--g);color:#fff;border-radius:16px;padding:13px 18px;font-weight:800;font-size:15px;box-shadow:0 4px 0 var(--gd);transition:transform .1s}
-.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--gd)}
-.btn.ghost{background:#fff;color:var(--g);border:2px solid var(--bd);box-shadow:none}
-.btn.sm{padding:7px 12px;font-size:13px;box-shadow:none}
-.btn:disabled{opacity:.6}
-.inp{width:100%;padding:13px 14px;border:2px solid var(--bd);border-radius:14px;background:#fff;color:var(--tx);outline:0;margin-bottom:10px;user-select:text}.inp:focus{border-color:var(--g)}
-.h2{font-size:17px;font-weight:900}.note{font-size:12px;font-weight:700;color:var(--t3)}
-.chk{display:block;font-size:13px;font-weight:700;margin:6px 0}
+@keyframes pulse{0%,100%{opacity:.75;transform:scale(1)}50%{opacity:1;transform:scale(1.04)}}
+@keyframes ang{to{--ang:360deg}}
+@keyframes sh{to{transform:translateX(100%)}}
+@keyframes fadeIn{from{opacity:0}}
+@keyframes blink{from{opacity:.3}to{opacity:1}}
+.btn{background:var(--blue);color:#fff;border-radius:16px;padding:13px 18px;font-weight:800;font-size:15px;box-shadow:0 4px 0 var(--blue-dark);transition:transform .1s}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--blue-dark)}
+.btn.ghost{background:#fff;color:var(--blue);border:2px solid var(--border);box-shadow:none}
+.btn:disabled{opacity:.55}
+.inp{width:100%;padding:13px 14px;border:2px solid var(--border);border-radius:14px;background:#fff;color:var(--text);outline:0;margin-bottom:10px}
+.inp:focus{border-color:var(--blue)}
+/* auth */
 #auth{position:absolute;inset:0;z-index:50;background:var(--bg);overflow:auto;padding:28px 20px;animation:up .4s}
-#auth h1{font-size:30px;font-weight:900;color:var(--g);text-align:center;margin-top:8px}
-.sub{text-align:center;color:var(--t2);margin:4px 0 18px;font-weight:700}
-.hint{text-align:center;margin-top:14px;font-weight:700;color:var(--t2)}.hint a{color:var(--g);font-weight:900;text-decoration:underline;cursor:pointer}
-.av{border-radius:30%;padding:4px;flex:none;border:2px solid #0002;overflow:hidden;display:grid;place-items:center}.av img,.av .em{width:100%;height:100%;object-fit:contain}
-/* header */
-.top{background:#fff;border-bottom:2px solid var(--bd);padding:10px 14px;padding-top:max(10px,env(safe-area-inset-top));display:flex;align-items:center;gap:10px;z-index:10}
-.me{display:flex;align-items:center;gap:10px;flex:1;min-width:0}.lv{flex:1;min-width:0}
-.lv b{font-size:15px;font-weight:900;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.bar{height:12px;background:var(--gl);border-radius:9px;overflow:hidden;border:1px solid var(--gm);margin-top:4px}
-.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#00a51f,#6be28a);transition:width 1s}
-.coin{background:linear-gradient(135deg,#fff3c4,#ffd54a);color:#4a3200;border-radius:20px;padding:5px 13px;font-weight:900;border:2px solid #f0b429;transition:transform .2s}.coin.bump{transform:scale(1.2)}
-/* views + vertical side stack (settings / shop / spin) */
+#auth h1{font-size:30px;font-weight:900;color:var(--blue);text-align:center}
+#auth .sub{text-align:center;color:var(--text2);margin:4px 0 18px;font-weight:700}
+.ducks{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:6px 0 14px}
+.ducks button{background:#fff;border:2px solid var(--border);border-radius:16px;padding:6px;transition:.15s}
+.ducks button.on{border-color:var(--blue);background:var(--blue-light);transform:scale(1.07)}
+.hint{text-align:center;margin-top:14px;font-weight:700;color:var(--text2)}.hint a{color:var(--blue);font-weight:900;text-decoration:underline;cursor:pointer}
+.err{color:#d32f2f;font-weight:800;font-size:13px;min-height:18px;margin-bottom:6px}
+/* header (game.html style) */
+.top{background:#fff;border-bottom:2px solid var(--border);padding:8px 14px;padding-top:max(8px,env(safe-area-inset-top));display:flex;align-items:center;gap:10px;z-index:10}
+.me{display:flex;align-items:center;gap:9px;flex:1;min-width:0}
+.me .av{width:48px;height:48px;border-radius:16px;background:var(--blue-light);border:2px solid var(--blue-mid);padding:3px;animation:bob 3s infinite;flex:none}
+.lv{flex:1;min-width:0}.lv b{font-size:14px;font-weight:900;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar{height:12px;background:var(--blue-light);border-radius:9px;overflow:hidden;border:1px solid var(--blue-mid);margin-top:3px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#00a51f,#6be28a);border-radius:9px;transition:width 1.2s cubic-bezier(.2,.8,.2,1);position:relative;overflow:hidden}
+.bar i:after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,#fff8 50%,transparent 70%);transform:translateX(-100%);animation:sh 2.2s infinite}
+.rt{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.coin-pill{display:flex;align-items:center;gap:6px;background:linear-gradient(135deg,#fff3c4,#ffd54a);color:#4a3200;border-radius:20px;padding:4px 12px;font-weight:900;font-size:15px;border:2px solid #f0b429;font-variant-numeric:tabular-nums;transition:transform .2s}
+.coin-pill.bump{transform:scale(1.2)}
+.sq{display:flex;gap:6px}
+.sq button{width:36px;height:36px;border:2px solid var(--border);border-radius:11px;background:#fff;display:grid;place-items:center;font-size:18px;transition:.15s}
+.sq button:active{background:var(--blue-light);transform:scale(.9)}
+/* views */
 #views{flex:1;position:relative;overflow:hidden;min-height:0}
-#side{position:absolute;right:10px;top:10px;z-index:20;display:flex;flex-direction:column;gap:8px}
-#side button{width:48px;height:48px;border-radius:15px;background:#fff;border:2px solid var(--bd);display:grid;place-items:center;box-shadow:0 2px 6px #0002}#side button:active{transform:scale(.92)}
-.view{position:absolute;inset:0;display:none;overflow:auto;padding:16px 16px 90px;overscroll-behavior:contain}
+.view{position:absolute;inset:0;display:none;overflow:auto;padding:16px 16px 24px;overscroll-behavior:contain}
 .view.on{display:block;animation:up .28s}
 #v-tree{padding:0;overflow:hidden;background:linear-gradient(#cfe9f6,#eef8ee 60%,#fff 100%)}
-.mid{display:grid;place-items:center;height:100%;text-align:center;padding:24px}.mid h3{font-size:24px;font-weight:900;margin:10px 0 4px}.mid p{color:var(--t2);font-weight:700;margin-bottom:16px}
-#fab{position:absolute;right:12px;bottom:12px;z-index:15;box-shadow:0 4px 0 var(--gd),0 6px 14px #0004}
-/* tree (kept CSS-drawn) */
-.tname{position:absolute;top:8px;left:0;right:0;padding:0 70px;text-align:center;font-weight:900;color:var(--gd);z-index:3}
-.tname small{display:block;font-weight:700;color:var(--t2);font-size:12px}
-.stage{position:absolute;inset:64px 0 84px 0;display:flex;align-items:flex-end;justify-content:center}
+.tname{position:absolute;top:8px;left:0;right:0;text-align:center;font-weight:900;color:var(--blue-dark);z-index:3}
+.tname small{display:block;font-weight:700;color:var(--text2);font-size:12px}
+.stage{position:absolute;inset:40px 0 84px 0;display:flex;align-items:flex-end;justify-content:center}
 .tree{position:relative;height:100%;max-width:92vw;aspect-ratio:3/4.1}
 .tier{position:absolute;left:50%;transform:translateX(-50%);background:linear-gradient(var(--c1),var(--c2));clip-path:polygon(50% 0,100% 100%,0 100%);filter:drop-shadow(0 4px 0 #0003)}
 .t1{top:6%;width:44%;height:32%}.t2{top:24%;width:68%;height:34%}.t3{top:44%;width:92%;height:40%}
 .trunk{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:13%;height:16%;background:linear-gradient(90deg,#7a4a24,#a8672f,#7a4a24);border-radius:4px}
 .topstar{position:absolute;left:50%;top:-2%;width:15%;transform:translateX(-50%);animation:tw 1.6s infinite;filter:drop-shadow(0 0 8px #ffd23f)}
-.topstar img,.topstar .em,.slot img,.slot .em{width:100%}.slot .em,.topstar .em{font-size:clamp(18px,7vw,38px)}
-.slot{position:absolute;width:13%;aspect-ratio:1;transform:translate(-50%,-50%);cursor:pointer;display:grid;place-items:center}
-.slot>img,.slot>.em{transform-origin:50% 0;animation:swing 3.2s ease-in-out infinite;animation-delay:var(--sd,0s)}.circ{border-radius:10px;object-fit:cover;aspect-ratio:4/3;height:auto!important}
-.slot.empty{border:2px dashed #ffffffaa;border-radius:14px;animation:tw 2.4s infinite;cursor:default}
-.cm{position:absolute;right:-6px;top:-6px;font-size:11px;font-style:normal}
+.slot{position:absolute;width:16%;transform:translate(-50%,-50%);border-radius:50%}
+.slot img{width:100%;animation:bob 3s infinite}
+.slot.empty{aspect-ratio:1;border:2px dashed #ffffffaa;animation:tw 2.4s infinite}
+.slot.new img{animation:pop .7s}
+.slot .pend{position:absolute;right:-6px;top:-6px;font-size:14px}
 .pres{position:absolute;bottom:1%;width:15%;aspect-ratio:1;border-radius:4px}
-.pres:before{content:"";position:absolute;left:44%;top:0;bottom:0;width:12%;background:#ffd23f}.pres:after{content:"";position:absolute;top:44%;left:0;right:0;height:12%;background:#ffd23f}
-.weather{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:2}
-.dock{position:absolute;left:0;right:0;bottom:0;padding:0 14px 12px 14px;display:flex;align-items:center;justify-content:center;gap:10px;z-index:5}
+.pres:before{content:"";position:absolute;left:44%;top:0;bottom:0;width:12%;background:#ffd23f}
+.pres:after{content:"";position:absolute;top:44%;left:0;right:0;height:12%;background:#ffd23f}
+.lights .slot:not(.empty):after{content:"";position:absolute;inset:-4px;border-radius:50%;box-shadow:0 0 14px 4px var(--lg,#ffe27a);animation:tw 1.2s infinite;pointer-events:none}
+.mid-ico{display:grid;place-items:center;height:100%;text-align:center;padding:24px}
+.dock{position:absolute;left:0;right:0;bottom:0;padding:0 14px 12px;display:flex;align-items:center;justify-content:center;gap:10px;z-index:5}
 .dock .big{flex:1;max-width:260px}
-.nv{width:50px;height:50px;border-radius:16px;background:#fff;border:2px solid var(--bd);font-size:24px;font-weight:900;color:var(--g)}
-/* nav */
-.nav{flex-shrink:0;background:#fff;border-top:2px solid var(--bd);z-index:30}
+.nv{width:50px;height:50px;border-radius:16px;background:#fff;border:2px solid var(--border);display:grid;place-items:center;font-size:22px;font-weight:900;color:var(--blue);visibility:hidden}
+.nv.show{visibility:visible;animation:pop .4s}
+.weather{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:2}
+.weather i{position:absolute;top:-20px;font-style:normal;animation:fall linear infinite;text-shadow:0 0 3px #0005}
+/* nav (game.html style, raised middle) */
+.nav{flex-shrink:0;background:#fff;border-top:2px solid var(--border);z-index:300}
 .nav-in{display:grid;grid-template-columns:1fr 1.25fr 1fr;align-items:end;padding:6px 8px calc(8px + env(safe-area-inset-bottom))}
-.nav button{display:flex;flex-direction:column;align-items:center;gap:3px;font-weight:800;font-size:11.5px;color:var(--t3);padding:6px 0}
-.nav .nico{width:30px;height:30px;display:grid;place-items:center;transition:.25s}.nav button.on{color:var(--g)}.nav button.on .nico{transform:translateY(-3px) scale(1.15)}
-.nav .mid-b .nico{width:64px;height:64px;margin-top:-30px;border-radius:50%;background:var(--t3);border:4px solid #fff;color:#fff}
-.nav .mid-b.on .nico{background:var(--g);box-shadow:0 4px 16px rgba(0,165,31,.45)}
-/* trees list: roomy rows */
-.row{display:flex;align-items:center;gap:12px;background:#fff;border:2px solid var(--bd);border-radius:22px;padding:12px 14px 12px 12px;margin-bottom:10px;cursor:pointer;transition:transform .15s}.row:active{transform:scale(.97)}
-.rav{width:62px;height:62px;border-radius:18px;flex:none;padding:3px;background:linear-gradient(135deg,var(--c1),var(--c2));display:grid;place-items:center;overflow:hidden}
-.rav>img,.rav>.em{width:100%;height:100%;border-radius:14px;background:#fff;object-fit:cover}.rav>.em{font-size:30px}
-.row .nm{flex:1;min-width:0;font-weight:900;font-size:16px}.row .nm div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.row .nm small{display:flex;align-items:center;gap:5px;color:var(--t3);font-weight:800;font-size:12px;margin-top:3px}
-/* sponsored 44 store */
-.spons{display:flex;gap:12px;background:#fff;border:2px solid #ff2d3f;border-radius:22px;padding:10px;cursor:pointer;margin-bottom:18px}
-.spons .pic{width:96px;height:96px;border-radius:16px;overflow:hidden;position:relative;flex:none;background:var(--bg);border:2px solid var(--bd);display:grid;place-items:center;font-size:38px}
-.spons .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.tag{position:absolute;left:0;top:8px;background:#ff2d3f;color:#fff;font-weight:900;font-size:9px;padding:3px 8px 3px 6px;border-radius:0 8px 8px 0;z-index:2}
-.spons .inf{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:3px}.spons .nm{font-weight:900;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.adtag{font-size:10px;font-weight:900;color:#ff2d3f}.old{color:var(--t2);font-weight:800;font-size:13px;text-decoration:line-through;text-decoration-color:#ff2d3f}.pct{color:#ff2d3f;font-weight:900;font-size:12px}
-.sale{display:inline-block;background:#ff2d3f;color:#fff;font-weight:900;font-size:16px;padding:3px 10px;border-radius:8px}
-#store44{position:absolute;inset:0;z-index:700;background:#000;display:flex;flex-direction:column}#store44 iframe{flex:1;border:0;width:100%}
-#store44 .x{position:absolute;right:10px;bottom:14px;background:#fff;border-radius:50%;width:44px;height:44px;font-weight:900}
-/* collectibles (2D images) */
-.ctop{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}.cbig{font-size:38px;font-weight:900;color:var(--g)}.cbig span{font-size:18px;color:var(--t3)}
-.cgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px 12px}.cc{position:relative;cursor:pointer;transition:transform .15s}.cc:active{transform:scale(.96)}
-.task{background:var(--gl);border-radius:14px;padding:12px;font-weight:800;margin:10px 0}
+.nav button{display:flex;flex-direction:column;align-items:center;gap:3px;font-weight:800;font-size:11.5px;color:var(--text3);padding:6px 0}
+.nav .nico{font-size:24px;line-height:1;width:28px;height:28px;display:grid;place-items:center;transition:.25s}
+.nav button.on{color:var(--blue)}.nav button.on .nico{transform:translateY(-3px) scale(1.15)}
+.nav .mid .nico{width:64px;height:64px;margin-top:-30px;font-size:32px;border-radius:50%;background:var(--blue);border:4px solid #fff;box-shadow:0 4px 16px rgba(0,165,31,.45);color:#fff}
+.nav .mid:not(.on) .nico{background:var(--text3);box-shadow:none}
+.nav .mid.on .nico{animation:pulse 2.4s infinite}
+/* section titles */
+.h2{font-size:17px;font-weight:900}
+.note{font-size:12px;font-weight:700;color:var(--text3)}
+/* sponsored (44 store look) */
+.spons{display:flex;gap:12px;align-items:stretch;background:#fff;border:2px solid #ff2d3f;border-radius:22px;padding:10px;cursor:pointer;margin-bottom:18px;position:relative;overflow:hidden;box-shadow:0 0 0 0 #ff2d3f55;animation:glow 2.4s infinite;transition:transform .12s}
+.spons:active{transform:scale(.98)}
+@keyframes glow{50%{box-shadow:0 0 0 6px #ff2d3f22}}
+.spons:after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 40%,#fff9 50%,transparent 60%);transform:translateX(-100%);animation:sh 3.2s infinite;pointer-events:none}
+.spons .pic{width:104px;height:104px;border-radius:16px;overflow:hidden;position:relative;flex:none;background:var(--bg);border:2px solid var(--border)}
+.spons .pic img{width:100%;height:100%;object-fit:cover}
+.spons .ph{display:grid;place-items:center;height:100%;font-size:40px}
+.tag{position:absolute;left:0;top:8px;background:#ff2d3f;color:#fff;font-weight:900;font-size:9px;letter-spacing:.6px;padding:3px 8px 3px 6px;border-radius:0 8px 8px 0;box-shadow:2px 2px 0 #000}
+.spons .inf{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:3px}
+.spons .nm{font-weight:900;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.spons .for{font-size:12px;font-weight:800;color:var(--text2)}
+.line{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.old{color:var(--text2);font-weight:800;font-size:13px;text-decoration:line-through;text-decoration-color:#ff2d3f;text-decoration-thickness:2.5px}
+.pct{color:#ff2d3f;font-weight:900;font-size:12px}
+.sale{display:inline-block;background:#ff2d3f;color:#fff;font-weight:900;font-size:16px;padding:3px 10px;border-radius:8px;outline:1.5px dashed #ff2d3f;outline-offset:2px;margin-left:2px}
+.spons .adtag{align-self:flex-start;font-size:10px;font-weight:900;color:#ff2d3f;letter-spacing:.8px}
+/* compact tree rows */
+.row{display:flex;align-items:center;gap:10px;background:#fff;border:2px solid var(--border);border-radius:18px;padding:6px 10px 6px 7px;margin-bottom:7px;cursor:pointer;animation:inL .45s both;animation-delay:calc(var(--d)*60ms);transition:transform .15s,border-color .15s}
+.row:active{transform:scale(.97);border-color:var(--blue)}
+.row .av{width:42px;height:42px;border-radius:50%;flex:none;display:grid;place-items:center;font-size:22px;background:radial-gradient(circle at 30% 25%,#fff,var(--bg));border:3px solid transparent;background-clip:padding-box;position:relative}
+.row .av:before{content:"";position:absolute;inset:-3px;border-radius:50%;background:linear-gradient(135deg,var(--c1),var(--c2));z-index:-1}
+.row .av span{display:block;animation:sway 3s infinite;transform-origin:50% 90%}
+.row .nm{flex:1;min-width:0;font-weight:900;font-size:14px;line-height:1.15}
+.row .nm div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .nm small{display:flex;align-items:center;gap:4px;color:var(--text3);font-weight:800;font-size:11px;margin-top:1px}
+.row .nm small img{width:14px;height:14px}
+.tg{display:flex;align-items:center;gap:4px;background:#e8f6fd;color:#1a7fb0;border-radius:20px;padding:5px 9px 5px 5px;font-weight:800;font-size:10.5px;white-space:nowrap;text-decoration:none}
+.tg img{width:16px;height:16px}
+.lk{font-size:15px}
+/* collectibles (game.html style) */
+.coll-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.coll-big{font-size:38px;font-weight:900;color:var(--blue);line-height:1}
+.cgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px 12px;padding:6px 4px}
+.cc{position:relative;cursor:pointer;animation:up .4s both;animation-delay:calc(var(--d)*70ms);transition:transform .15s}
+.cc:active{transform:scale(.95)}
+.cf{border-radius:16px;padding:3px;aspect-ratio:3/4;background:conic-gradient(from var(--ang),var(--rc),var(--rg),var(--rc2),var(--rc));animation:ang 4s linear infinite;box-shadow:0 4px 14px color-mix(in srgb,var(--rc) 45%,transparent)}
+.ci{height:100%;border-radius:13px;background:linear-gradient(160deg,#fff,var(--bg));display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:6px 4px;overflow:hidden}
+.ci img{width:100%;flex:1;min-height:0;object-fit:contain}
+.ci b{font-size:11px;font-weight:900;text-align:center;line-height:1.1}
+.cc.lock .cf{background:var(--border);animation:none;box-shadow:none}
+.cc.lock .ci{background:#e9e8e3}.cc.lock img{filter:brightness(0) opacity(.25)}
+.cc.lock .q{position:absolute;top:34%;left:0;right:0;text-align:center;font-size:34px;font-weight:900;color:var(--text3)}
+.cc.lock b{color:var(--text3)}
+.badge{position:absolute;right:-4px;top:-8px;z-index:5;background:var(--text);color:var(--bg);font-weight:900;font-size:10px;border-radius:12px;padding:2px 7px;border:2px solid var(--bg)}
+.badge.g{background:linear-gradient(135deg,#ffe58a,#f5b301);color:#4a3200}
+.r-uncommon{--rc:#22c55e;--rc2:#14803c;--rg:#a7f3c0}.r-rare{--rc:#3b82f6;--rc2:#1d4ed8;--rg:#a5c8ff}.r-epic{--rc:#a855f7;--rc2:#6b21a8;--rg:#e0b8ff}.r-legendary{--rc:#f5b301;--rc2:#a16207;--rg:#ffe58a}
+.rar{font-size:10px;font-weight:900;letter-spacing:.6px;text-transform:uppercase;color:var(--rc2)}
 /* modal */
-.mask{position:absolute;inset:0;background:#0007;z-index:400;display:flex;align-items:flex-end;justify-content:center;animation:fade .2s}
-.sheet{background:#fff;width:100%;border-radius:26px 26px 0 0;padding:18px;max-height:90%;overflow:auto;animation:up .3s;user-select:text}.sheet h2{font-weight:900;font-size:20px;margin-bottom:10px}
+.mask{position:absolute;inset:0;background:#0007;z-index:400;display:flex;align-items:flex-end;justify-content:center;animation:fadeIn .2s}
+.sheet{background:#fff;width:100%;max-width:600px;border-radius:26px 26px 0 0;padding:18px;max-height:88%;overflow:auto;animation:up .3s}
+.sheet h2{font-weight:900;font-size:20px;margin-bottom:10px}
 .grid5{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:8px 0}
-.grid5 button{background:var(--bg);border:2px solid var(--bd);border-radius:14px;padding:6px;aspect-ratio:1;display:grid;place-items:center}.grid5 button.on{border-color:var(--g);background:var(--gl);transform:scale(1.08)}
-.grid5 img{width:100%}.grid5 .em{font-size:28px}.up{font-size:26px;color:var(--g);font-weight:900}.nm2{font-weight:800;text-align:center;min-height:24px}
-.sw{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0 14px}.sw button{width:44px;height:44px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px var(--bd)}.sw button.on{box-shadow:0 0 0 3px var(--g);transform:scale(1.12)}
+.grid5 button{background:var(--bg);border:2px solid var(--border);border-radius:14px;padding:6px;aspect-ratio:1;display:grid;place-items:center;transition:.15s}
+.grid5 button.on{border-color:var(--blue);background:var(--blue-light);transform:scale(1.08)}
+.grid5 .up{font-size:26px;color:var(--blue);font-weight:900}
+.sw{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0 14px}
+.sw button{width:46px;height:46px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px var(--border);transition:.15s}
+.sw button.on{box-shadow:0 0 0 3px var(--blue);transform:scale(1.12)}
 .warn{background:#fff4e5;border:2px solid #ffb74d;border-radius:12px;padding:10px;font-size:12px;font-weight:800;color:#8a5200;margin:8px 0}
-.item{display:flex;align-items:center;gap:12px;margin-bottom:12px}.item b{flex:1;font-size:14px}.item small{color:var(--t2);display:block;font-weight:700}
-.item .sq{width:56px;height:56px;border-radius:14px;object-fit:cover;background:var(--bg);font-size:30px}.item .btn{padding:8px 12px;font-size:13px;box-shadow:0 3px 0 var(--gd)}
-.cprev{display:flex;align-items:center;gap:14px;margin-bottom:12px}.cprev .rav{width:84px;height:84px}.cprev>div:last-child{display:flex;flex-direction:column;gap:8px}
-.ww{--R:calc(min(280px,76vw)*.34);position:relative;width:min(280px,76vw);aspect-ratio:1;margin:22px auto}
-.ptr{position:absolute;left:50%;top:-18px;transform:translateX(-50%);z-index:3;font-size:30px}
-.wheel{position:absolute;inset:0;border-radius:50%;border:6px solid #fff;box-shadow:0 6px 16px #0004;transition:transform 5s cubic-bezier(.1,.62,.08,1)}
-.wheel span{position:absolute;left:50%;top:50%;font-weight:900;color:#fff;text-shadow:0 1px 3px #000a;font-size:14px;white-space:nowrap}
-#toast{position:absolute;top:84px;left:50%;transform:translateX(-50%);background:var(--tx);color:#fff;border-radius:14px;padding:10px 16px;font-weight:800;font-size:13px;z-index:900;animation:up .3s;max-width:90%;text-align:center}
+.item{display:flex;align-items:center;gap:10px;margin-bottom:10px}.item b{flex:1;font-size:14px}.item small{color:var(--text2);display:block;font-weight:700}
+.item .btn{padding:8px 12px;font-size:13px;box-shadow:0 3px 0 var(--blue-dark)}
+.wheel-wrap{position:relative;width:min(300px,78vw);aspect-ratio:1;margin:14px auto}
+.wheel-wrap:before{content:'';position:absolute;inset:-6%;border-radius:50%;background:radial-gradient(circle,rgba(0,200,40,.5),transparent 68%);filter:blur(14px);animation:pulse 2.6s infinite}
+.wheel{position:absolute;inset:0;transition:transform 5s cubic-bezier(.1,.62,.08,1);filter:drop-shadow(0 6px 12px #0004)}
+.wheel svg{width:100%;height:100%}
+.wl{font:900 7px Nunito,sans-serif;fill:#fff;stroke:#0006;stroke-width:.9px;paint-order:stroke}
+.bulb{animation:blink 1s infinite alternate}.bulb.b1{animation-delay:.5s}
+.ptr{position:absolute;left:50%;top:-5%;transform:translateX(-50%);z-index:5;font-size:30px;filter:drop-shadow(0 3px 3px #0006)}
+#toast{position:absolute;top:84px;left:50%;transform:translateX(-50%);background:var(--text);color:#fff;border-radius:14px;padding:10px 16px;font-weight:800;font-size:13px;z-index:900;animation:up .3s;white-space:nowrap}
+#store44{position:absolute;inset:0;z-index:700;background:#000;display:flex;flex-direction:column;animation:up .3s}
+#store44 iframe{flex:1;border:0;width:100%}
+#store44 .x{position:absolute;right:10px;bottom:14px;z-index:2;background:#fff;border-radius:50%;width:44px;height:44px;font-size:18px;font-weight:900;box-shadow:0 2px 10px #0006}
+.recap{text-align:center}.recap .big{font-size:40px;font-weight:900;color:var(--blue);transition:transform .15s}
+#cv3{width:100%;height:260px;border-radius:18px;background:radial-gradient(#fff,#d8efdd);touch-action:none}
+</style></head>
+<body>
+<div id="auth"></div>
+<div class="top hide" id="top"></div>
+<div id="views" class="hide"><div class="view" id="v-coll"></div><div class="view on" id="v-tree"></div><div class="view" id="v-others"></div></div>
+<div class="nav hide" id="nav"><div class="nav-in">
+ <button data-v="coll"><span class="nico">🎁</span>Collectibles</button>
+ <button data-v="tree" class="mid on"><span class="nico">🎄</span>My Tree</button>
+ <button data-v="others"><span class="nico">👥</span>Trees</button></div></div>
+<div id="toast" class="hide"></div>
 
-/* ===== v2 ===== */
-@keyframes swing{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
-@keyframes snowfall{0%{transform:translate3d(0,-5vh,0)}25%{transform:translate3d(var(--dx),25vh,0)}50%{transform:translate3d(calc(var(--dx)*-1),52vh,0)}75%{transform:translate3d(var(--dx),80vh,0)}100%{transform:translate3d(0,108vh,0)}}
-@keyframes twk{0%,100%{opacity:.35;transform:translate(-50%,-50%) scale(.75)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.2)}}
-@keyframes giftIn{0%{transform:translateY(-70px) scale(.3);opacity:0}70%{transform:translateY(5px) scale(1.1)}}
-@keyframes slideIn{from{transform:translateY(70px) scale(.6) rotate(-8deg);opacity:0}}
-@keyframes gp{50%{box-shadow:0 0 18px 4px #f5b30199}}
-#v-tree.night{background:linear-gradient(#10294a,#245a80 55%,#8fc3dd 100%)}.night .tname{color:#fff}.night .tname small{color:#d4ecf7}
-.fl{position:absolute;top:-12px;width:var(--s);height:var(--s);border-radius:50%;background:radial-gradient(#fff,#fffc 60%,#fff0);animation:snowfall var(--dur) linear infinite;filter:drop-shadow(0 0 3px #fff)}
-.lights{position:absolute;inset:0;pointer-events:none}
-.bulb{position:absolute;width:9px;height:9px;border-radius:50%;background:var(--bc);box-shadow:0 0 8px 3px var(--bc);transform:translate(-50%,-50%);animation:twk 2.4s ease-in-out infinite}
-.pres{animation:giftIn .7s cubic-bezier(.3,1.6,.5,1) backwards}
-.tpic{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}.tree.pic .tier,.tree.pic .trunk,.tree.pic .topstar{display:none}
-.tgp,.tg{display:inline-flex;align-items:center;gap:8px;background:#229ED9;color:#fff;border-radius:22px;font-weight:800;text-decoration:none;white-space:nowrap;box-shadow:0 3px 0 #1a7fb0;user-select:auto}
-.tgp{padding:5px 14px 5px 5px;font-size:13px;margin-top:6px}.tg{padding:4px 11px 4px 4px;font-size:11.5px;gap:6px}
-.tgp img,.tgp .em,.tg img,.tg .em{border-radius:50%}
-.cf{border:6px solid;border-color:var(--e0) var(--e1) var(--e2) var(--e3);border-radius:20px;aspect-ratio:3/4;background:linear-gradient(160deg,#fff,var(--bg));overflow:hidden;transition:border-color .8s;box-shadow:0 4px 14px #0002}
-.cf.full{animation:gp 2s ease-in-out infinite}
-.ci{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:8px}.ci b{font-size:12px;font-weight:900;text-align:center;padding-top:4px}
-.cw{position:relative;flex:1;min-height:0;width:100%;display:grid;place-items:center}.cw img,.cw .em{max-width:100%;max-height:100%;object-fit:contain;font-size:56px}
-.q{position:absolute;font-size:46px;font-weight:900;color:var(--t3)}.cc.lock .cf{border-color:var(--bd);box-shadow:none}
-.badge{position:absolute;right:-4px;top:-8px;background:linear-gradient(135deg,#ffe58a,#f5b301);color:#4a3200;font-weight:900;font-size:10px;border-radius:12px;padding:2px 8px;border:2px solid var(--bg)}
-.gw{animation:slideIn .6s cubic-bezier(.2,1.2,.4,1)}
-.agree{display:flex;align-items:center;gap:12px;margin-top:10px;background:#fff;border:2px solid #ffb74d;border-radius:12px;padding:10px 12px;font-weight:800;font-size:14px;color:var(--tx);cursor:pointer}
-.agree input{width:24px;height:24px;accent-color:var(--g);flex:none}
-.off{opacity:.4;pointer-events:none}
-.cbox{position:relative;border-radius:18px;overflow:hidden;background:var(--bg);border:2px dashed var(--g);margin:10px auto 0;touch-action:none;cursor:pointer}.cbox.has{border-style:solid;cursor:grab}
-.cbox canvas{width:100%;height:100%;display:block}.cplus{position:absolute;inset:0;display:grid;place-items:center;font-size:52px;color:var(--g);font-weight:900;pointer-events:none}
-.zoom{display:block;margin:10px auto;accent-color:var(--g)}
-.thumb{width:150px;aspect-ratio:4/3;border-radius:16px;object-fit:cover}.ph{display:grid;place-items:center;font-size:54px;width:150px;aspect-ratio:4/3;border-radius:16px;background:var(--bg);margin:auto}
-.chips{display:flex;gap:8px;margin:8px 0 14px}.chips button{flex:1;padding:10px 6px;border-radius:14px;border:2px solid var(--bd);background:#fff;font-weight:800;font-size:13px}.chips button.on{border-color:var(--g);background:var(--gl);color:var(--gd)}
-.cdn{font-size:22px;font-weight:900;color:var(--gd);margin-top:6px}
-/* ===== v3: collectibles = full-bleed image; locked = total gray-out + big ? ===== */
-.cf{padding:0;background:#111}
-.ci{position:relative;display:block;padding:0}
-.cw{position:absolute;inset:0;display:block}
-.cw img,.cw .em{width:100%;height:100%;max-width:none;max-height:none;object-fit:cover;font-size:72px}
-.cw .em{display:grid;place-items:center;background:linear-gradient(160deg,#fff,var(--bg))}
-.ci b{position:absolute;left:0;right:0;bottom:0;padding:24px 8px 9px;background:linear-gradient(transparent,#000b);color:#fff;text-shadow:0 1px 3px #000;z-index:2}
-.q{position:absolute;inset:0;display:grid;place-items:center;font-size:76px;color:#fff;text-shadow:0 2px 12px #000;z-index:3}
-.cc.lock .cw img,.cc.lock .cw .em{filter:grayscale(1) brightness(.28) contrast(1.1)}
-.cc.lock .cf{border-color:#6b7280;box-shadow:none}.cc.lock .ci b{color:#cbd5e1}
-
-</style></head><body><div id="app"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
-/* Shared game logic. Runs on the Vercel server (api/index.js) AND in the browser (sim.html). */
-(function(g){
-const K={
- REG:{mimi_study:'Mimi’s Study Group',class2027:'Class of 2027',nursing_squad:'Nursing Squad',telegram:'Telegram Demo'}, // REGISTERED channels: t.me/<key> -> collectible name. Edit me.
- ORN:['sock','candy-cane','cookie','star','bell','gingerbread','snowflake','mitten','bauble','wreath'],
- COLS:{Green:['#2e9d4a','#0f6b2c'],Emerald:['#3ddc84','#00a51f'],Red:['#ef5350','#b71c1c'],Pink:['#ff8fc7','#d81b78'],Blue:['#5aa9ff','#1d4ed8'],Purple:['#b57bff','#6b21a8'],Gold:['#ffd54f','#c98a00']},
- SHOP:{'w-snow':200,'l-warm':150,'l-rgb':250,'g-pack':120},
- WHEEL:[10,50,'G',20,100,'G',30,200],XPL:20,SHOW:12,SPIN_MS:6*36e5};
-let R=K.REG; // live registry: Redis key cfg:reg (editable in the admin page) or the defaults above
-const slug=s=>{const m=/^https:\/\/t\.me\/(\w{3,32})\/?$/i.exec(s||'');return m?m[1].toLowerCase():''};
-function Core(E){
- const getReg=async()=>(await E.get('cfg:reg'))||K.REG;
- const err=m=>{throw{m}},lc=s=>String(s||'').toLowerCase();
- const U=n=>E.get('u:'+lc(n)),put=u=>E.set('u:'+lc(u.name),u);
- const pub=u=>({name:u.name,bg:u.bg,coins:u.coins,xp:u.xp,owned:u.owned,gold:u.gold,coll:u.coll,given:u.given,tree:!!u.tree,spunAt:u.spunAt||0});
- const who=async t=>{const n=t&&await E.get('s:'+t),u=n&&await U(n);if(!u)err('Please log in again');if(u.banned)err('This account is banned');if(Array.isArray(u.gold))u.gold={};return u};
- const login=async u=>{const t=E.rand();await E.set('s:'+t,lc(u.name));return{token:t,me:pub(u)}};
- const canSee=async(o,t,me,pw)=>!t.pw||o.name===me.name||(!!pw&&await E.hash(pw)===t.pw);
- const view=(o,t,me,open)=>{const hid=Date.now()<(t.reveal||0);return{owner:o.name,name:t.name,col:t.col,img:t.img,locked:!!t.pw,hide:!!t.hide,reveal:t.reveal||0,...(open?{tg:t.tg,reg:R[slug(t.tg)]||null,
-  orn:t.orn.slice(-K.SHOW).map(x=>({by:x.by,o:x.o,hasMsg:x.msg?1:0,msg:(!hid||x.by===me.name)?x.msg:undefined,img:x.img&&(x.ok||x.by===me.name)?x.img:undefined,pend:x.img&&!x.ok?1:0}))}:{})}};
- const A={
- async signup(d){const n=String(d.name||'').trim();if(!/^\w{3,16}$/.test(n))err('Username: 3-16 letters, numbers or _');
-  if(String(d.pass||'').length<6)err('Password needs 6+ characters');if(await U(n))err('That username is taken');
-  const u={name:n,pass:await E.hash(d.pass),bg:/^#[0-9a-f]{6}$/i.test(d.bg)?d.bg:'#b7e2bf',coins:100,xp:0,given:0,owned:[],gold:{},coll:{},tree:null,ts:Date.now()};
-  await put(u);return login(u)},
- async login(d){const u=await U(d.name);if(!u||u.pass!==await E.hash(d.pass))err('Wrong username or password');if(u.banned)err('This account is banned');return login(u)},
- async me(d,me){return{me:pub(me)}},
- async profile(d,me){if(/^#[0-9a-f]{6}$/i.test(d.bg))me.bg=d.bg;await put(me);return{me:pub(me)}},
- async list(d,me){const us=await E.list('u:');return{trees:us.filter(u=>u.tree&&(!u.tree.hide||u.name===me.name)).sort((a,b)=>a.tree.ts-b.tree.ts).map(u=>{const t=u.tree;
-  return{owner:u.name,bg:u.bg,name:t.name,col:t.col,img:t.img,locked:!!t.pw,hidden:!!t.hide,tg:(!t.pw||u.name===me.name)?t.tg:''}})}},
- async tree(d,me){const o=await U(d.owner),t=o&&o.tree;if(!t)err('No tree yet');
-  if(!await canSee(o,t,me,d.pw)){if(d.pw)err('Wrong password');return view(o,t,me,false)}return view(o,t,me,true)},
- async saveTree(d,me){const t=me.tree||(me.tree={orn:[],ts:Date.now()});
-  t.name=(String(d.name||'').trim()||me.name+'’s tree').slice(0,24);t.col=K.COLS[d.col]?d.col:'Green';
-  const s=slug(d.tg);if(d.tg&&!s)err('Use a https://t.me/name link');t.tg=s?'https://t.me/'+s:'';
-  if(d.img!==undefined){if(!d.img)delete t.img;else if(/^data:image\//.test(d.img)&&d.img.length<120000)t.img=d.img;else err('Image too big')}
-  if(d.reveal!==undefined){const r=+d.reveal;t.reveal=r>0?Math.min(r,Date.now()+400*864e5):0} // when ornament messages unlock
-  if(d.pw){if(String(d.pw).length<8)err('Password must be 8+ characters');t.pw=await E.hash(d.pw)}else if(d.unlock)t.pw='';
-  t.hide=!!d.hide;const reg=R[s]||null;if(reg)me.coll[s]=1; // own channel collectible
-  await put(me);return{me:pub(me),reg}},
- async addOrn(d,me){const o=await U(d.owner),t=o&&o.tree;if(!t)err('No tree yet');if(o.name===me.name)err('Decorate your friends’ trees!');
-  if(!await canSee(o,t,me,d.pw))err('This tree is locked');
-  const msg=String(d.msg||'').trim().slice(0,140);if(!msg)err('Write a message first (even one letter)');
-  const x={by:me.name,ts:Date.now(),msg};
-  if(d.img){if(!/^data:image\//.test(d.img)||d.img.length>60000)err('Bad image');x.img=d.img;x.ok=0}else if(K.ORN.includes(d.o))x.o=d.o;else err('Pick an ornament');
-  t.orn.push(x);me.xp+=5;me.coins+=10;me.given++;o.xp+=1;
-  const s=slug(t.tg);let got=null;if(s&&R[s]&&!me.coll[s]){me.coll[s]=1;got=R[s]} // first message on a registered tree = collectible
-  await put(o);await put(me);return{me:pub(me),got}},
- async colls(d,me){const us=(await E.list('u:')).filter(u=>u.tree&&(!u.tree.hide||u.name===me.name)).sort((a,b)=>a.tree.ts-b.tree.ts),seen={},colls=[];
-  for(const u of us){const s=slug(u.tree.tg);if(!R[s]||seen[s])continue;seen[s]=1;
-   colls.push({slug:s,name:R[s],owner:u.name,col:u.tree.col,locked:!!u.tree.pw,got:!!me.coll[s],gold:me.gold[s]||0,mine:u.name===me.name})}
-  return{colls}},
- async buy(d,me){const c=K.SHOP[d.id];if(!c)err('Unknown item');if(me.owned.includes(d.id))err('Already owned');if(me.coins<c)err('Not enough coins');
-  me.coins-=c;me.owned.push(d.id);await put(me);return{me:pub(me)}},
- async spin(d,me){const left=(me.spunAt||0)+K.SPIN_MS-Date.now();if(left>0)err('Next free spin in '+Math.ceil(left/6e4)+' min');
-  me.spunAt=Date.now();const seg=Math.floor(Math.random()*8),w=K.WHEEL[seg];let msg,sl=null,n=0;
-  if(w==='G'){const p=Object.keys(me.coll).filter(s=>R[s]&&(me.gold[s]||0)<4); // only collectibles you own; new ones count automatically
-   if(p.length){sl=p[Math.floor(Math.random()*p.length)];n=me.gold[sl]=(me.gold[sl]||0)+1;msg='✨ Golden edge for '+R[sl]+' ('+n+'/4)'}
-   else{me.coins+=100;msg='+100 coins (own a collectible to win gold edges!)'}}
-  else{me.coins+=w;msg='+'+w+' coins!'}
-  await put(me);return{seg,msg,slug:sl,name:sl?R[sl]:null,n,me:pub(me)}}};
- return async(a,d,t)=>{d=d||{};R=await getReg();if(a==='signup'||a==='login')return A[a](d);const f=A[a];if(!f)err('Unknown action');return f(d,await who(t))}}
-Core.K=K;Core.slug=slug;g.Core=Core;if(typeof module!=='undefined')module.exports=Core})(typeof window!=='undefined'?window:globalThis);
+const ASSET={"ducks/duck8": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PGVsbGlwc2UgY3g9IjMyIiBjeT0iNDIiIHJ4PSIyMCIgcnk9IjE2IiBmaWxsPSIjZjRmN2Y1Ii8+PGNpcmNsZSBjeD0iMzIiIGN5PSIyNiIgcj0iMTUiIGZpbGw9IiNmNGY3ZjUiLz48ZWxsaXBzZSBjeD0iMzIiIGN5PSIzMiIgcng9IjgiIHJ5PSI0LjUiIGZpbGw9IiNmZjcwNDMiLz48Y2lyY2xlIGN4PSIyNiIgY3k9IjIzIiByPSIyLjQiIGZpbGw9IiMxNDIzMWEiLz48Y2lyY2xlIGN4PSIzOCIgY3k9IjIzIiByPSIyLjQiIGZpbGw9IiMxNDIzMWEiLz48ZWxsaXBzZSBjeD0iMjAiIGN5PSI0MyIgcng9IjYiIHJ5PSI5IiBmaWxsPSIjMDAwMDAwMTIiLz48cGF0aCBkPSJNMjIgMTRsNSA2IDUtOCA1IDggNS02djhIMjJ6IiBmaWxsPSIjZjViMzAxIi8+PC9zdmc+", "ducks/duck6": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PGVsbGlwc2UgY3g9IjMyIiBjeT0iNDIiIHJ4PSIyMCIgcnk9IjE2IiBmaWxsPSIjZTc5YmQ2Ii8+PGNpcmNsZSBjeD0iMzIiIGN5PSIyNiIgcj0iMTUiIGZpbGw9IiNlNzliZDYiLz48ZWxsaXBzZSBjeD0iMzIiIGN5PSIzMiIgcng9IjgiIHJ5PSI0LjUiIGZpbGw9IiNmZjlmMWMiLz48Y2lyY2xlIGN4PSIyNiIgY3k9IjIzIiByPSIyLjQiIGZpbGw9IiMxNDIzMWEiLz48Y2lyY2xlIGN4PSIzOCIgY3k9IjIzIiByPSIyLjQiIGZpbGw9IiMxNDIzMWEiLz48ZWxsaXBzZSBjeD0iMjAiIGN5PSI0MyIgcng9IjYiIHJ5PSI5IiBmaWxsPSIjMDAwMDAwMTIiLz48Y2lyY2xlIGN4PSIyNiIgY3k9IjMxIiByPSI1IiBmaWxsPSJub25lIiBzdHJva2U9IiMxNDIzMWEiIHN0cm9rZS13aWR0aD0iMiIvPjxjaXJjbGUgY3g9IjQwIiBjeT0iMzEiIHI9IjUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzE0MjMxYSIgc3Ryb2tlLXdpZHRoPSIyIi8+PC9zdmc+", "ducks/duck3": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PGVsbGlwc2UgY3g9IjMyIiBjeT0iNDIiIHJ4PSIyMCIgcnk9IjE2IiBmaWxsPSIjZmZiODhjIi8+PGNpcmNsZSBjeD0iMzIiIGN5PSIyNiIgcj0iMTUiIGZpbGw9IiNmZmI4OGMiLz48ZWxsaXBzZSBjeD0iMzIiIGN5PSIzMiIgcng9IjgiIHJ5PSI0LjUiIGZpbGw9IiNmZjcwNDMiLz48Y2lyY2xlIGN4PSIyNiIgY3k9IjIzIiByPSIyLjQiIGZpbGw9IiMxNDIzMWEiLz48Y2lyY2xlIGN4PSIzOCIgY3k9IjIzIiByPSIyLjQiIGZpbGw9IiMxNDIzMWEiLz48ZWxsaXBzZSBjeD0iMjAiIGN5PSI0MyIgcng9IjYiIHJ5PSI5IiBmaWxsPSIjMDAwMDAwMTIiLz48cmVjdCB4PSIyMCIgeT0iMTQiIHdpZHRoPSIyNCIgaGVpZ2h0PSI4IiByeD0iMyIgZmlsbD0iIzJlN2QzMiIvPjwvc3ZnPg==", "ducks/duck1": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PGVsbGlwc2UgY3g9IjMyIiBjeT0iNDIiIHJ4PSIyMCIgcnk9IjE2IiBmaWxsPSIjZmZkMjNmIi8+PGNpcmNsZSBjeD0iMzIiIGN5PSIyNiIgcj0iMTUiIGZpbGw9IiNmZmQyM2YiLz48ZWxsaXBzZSBjeD0iMzIiIGN5PSIzMiIgcng9IjgiIHJ5PSI0LjUiIGZpbGw9IiNmZjlmMWMiLz48Y2lyY2xlIGN4PSIyNiIgY3k9IjIzIiByPSIyLjQiIGZpbGw9IiMxNDIzMWEiLz48Y2lyY2xlIGN4PSIzOCIgY3k9IjIzIiByPSIyLjQiIGZpbGw9IiMxNDIzMWEiLz48ZWxsaXBzZSBjeD0iMjAiIGN5PSI0MyIgcng9IjYiIHJ5PSI5IiBmaWxsPSIjMDAwMDAwMTIiLz48L3N2Zz4=", "ducks/duck7": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PGVsbGlwc2UgY3g9IjMyIiBjeT0iNDIiIHJ4PSIyMCIgcnk9IjE2IiBmaWxsPSIjYzNhNmY1Ii8+PGNpcmNsZSBjeD0iMzIiIGN5PSIyNiIgcj0iMTUiIGZpbGw9IiNjM2E2ZjUiLz48ZWxsaXBzZSBjeD0iMzIiIGN5PSIzMiIgcng9IjgiIHJ5PSI0LjUiIGZpbGw9IiNmZjlmMWMiLz48Y2lyY2xlIGN4PSIyNiIgY3k9IjIzIiByPSIyLjQiIGZpbGw9IiMxNDIzMWEiLz48Y2lyY2xlIGN4PSIzOCIgY3k9IjIzIiByPSIyLjQiIGZpbGw9IiMxNDIzMWEiLz48ZWxsaXBzZSBjeD0iMjAiIGN5PSI0MyIgcng9IjYiIHJ5PSI5IiBmaWxsPSIjMDAwMDAwMTIiLz48cGF0aCBkPSJNMjAgMjBjNC04IDIwLTggMjQgMHoiIGZpbGw9IiM4ZDZlNjMiLz48L3N2Zz4=", "ducks/duck2": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PGVsbGlwc2UgY3g9IjMyIiBjeT0iNDIiIHJ4PSIyMCIgcnk9IjE2IiBmaWxsPSIjZmZmMTc2Ii8+PGNpcmNsZSBjeD0iMzIiIGN5PSIyNiIgcj0iMTUiIGZpbGw9IiNmZmYxNzYiLz48ZWxsaXBzZSBjeD0iMzIiIGN5PSIzMiIgcng9IjgiIHJ5PSI0LjUiIGZpbGw9IiNmZmIzMDAiLz48Y2lyY2xlIGN4PSIyNiIgY3k9IjIzIiByPSIyLjQiIGZpbGw9IiMxNDIzMWEiLz48Y2lyY2xlIGN4PSIzOCIgY3k9IjIzIiByPSIyLjQiIGZpbGw9IiMxNDIzMWEiLz48ZWxsaXBzZSBjeD0iMjAiIGN5PSI0MyIgcng9IjYiIHJ5PSI5IiBmaWxsPSIjMDAwMDAwMTIiLz48cGF0aCBkPSJNMTggMjIgTDMyIDYgTDQ2IDIyWiIgZmlsbD0iI2U1MzkzNSIvPjxjaXJjbGUgY3g9IjMyIiBjeT0iNiIgcj0iNCIgZmlsbD0iI2ZmZiIvPjwvc3ZnPg==", "ducks/duck5": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PGVsbGlwc2UgY3g9IjMyIiBjeT0iNDIiIHJ4PSIyMCIgcnk9IjE2IiBmaWxsPSIjOGVjZGY3Ii8+PGNpcmNsZSBjeD0iMzIiIGN5PSIyNiIgcj0iMTUiIGZpbGw9IiM4ZWNkZjciLz48ZWxsaXBzZSBjeD0iMzIiIGN5PSIzMiIgcng9IjgiIHJ5PSI0LjUiIGZpbGw9IiNmZjlmMWMiLz48Y2lyY2xlIGN4PSIyNiIgY3k9IjIzIiByPSIyLjQiIGZpbGw9IiMxNDIzMWEiLz48Y2lyY2xlIGN4PSIzOCIgY3k9IjIzIiByPSIyLjQiIGZpbGw9IiMxNDIzMWEiLz48ZWxsaXBzZSBjeD0iMjAiIGN5PSI0MyIgcng9IjYiIHJ5PSI5IiBmaWxsPSIjMDAwMDAwMTIiLz48L3N2Zz4=", "ducks/duck4": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PGVsbGlwc2UgY3g9IjMyIiBjeT0iNDIiIHJ4PSIyMCIgcnk9IjE2IiBmaWxsPSIjOWJlN2M0Ii8+PGNpcmNsZSBjeD0iMzIiIGN5PSIyNiIgcj0iMTUiIGZpbGw9IiM5YmU3YzQiLz48ZWxsaXBzZSBjeD0iMzIiIGN5PSIzMiIgcng9IjgiIHJ5PSI0LjUiIGZpbGw9IiNmZjlmMWMiLz48Y2lyY2xlIGN4PSIyNiIgY3k9IjIzIiByPSIyLjQiIGZpbGw9IiMxNDIzMWEiLz48Y2lyY2xlIGN4PSIzOCIgY3k9IjIzIiByPSIyLjQiIGZpbGw9IiMxNDIzMWEiLz48ZWxsaXBzZSBjeD0iMjAiIGN5PSI0MyIgcng9IjYiIHJ5PSI5IiBmaWxsPSIjMDAwMDAwMTIiLz48cGF0aCBkPSJNMjIgNDBoMjB2NkgyMnoiIGZpbGw9IiNlNTM5MzUiLz48L3N2Zz4=", "ornaments/bauble": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3QgeD0iMjgiIHk9IjQiIHdpZHRoPSI4IiBoZWlnaHQ9IjgiIHJ4PSIyIiBmaWxsPSIjYzk4YTAwIi8+PGNpcmNsZSBjeD0iMzIiIGN5PSIzNiIgcj0iMjIiIGZpbGw9IiNlNTM5MzUiLz48cGF0aCBkPSJNMTIgMzZhMjIgMjIgMCAwIDAgNDAgMHoiIGZpbGw9IiNiNzFjMWMiIG9wYWNpdHk9Ii41Ii8+PHBhdGggZD0iTTE2IDM0aDMyIiBzdHJva2U9IiNmZmQyM2YiIHN0cm9rZS13aWR0aD0iNCIvPjxjaXJjbGUgY3g9IjI0IiBjeT0iMjYiIHI9IjQiIGZpbGw9IiNmZmYiIG9wYWNpdHk9Ii42Ii8+PC9zdmc+", "ornaments/sock": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHBhdGggZD0iTTIyIDhoMjB2MjZsMTIgMTBjNCA0IDAgMTItNiAxMEwyMiA0MnoiIGZpbGw9IiNlNTM5MzUiLz48cmVjdCB4PSIyMCIgeT0iNiIgd2lkdGg9IjI0IiBoZWlnaHQ9IjkiIHJ4PSIzIiBmaWxsPSIjZmZmIi8+PHBhdGggZD0iTTQ2IDUyYzQgMiA4LTQgNi04eiIgZmlsbD0iI2ZmZiIvPjwvc3ZnPg==", "ornaments/snowflake": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PGcgc3Ryb2tlPSIjNWJiOGYwIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCI+PHBhdGggZD0iTTMyIDZ2NTJNOS41IDE5bDQ1IDI2TTkuNSA0NWw0NS0yNiIvPjxwYXRoIGQ9Ik0yNiAxMGw2IDUgNi01TTI2IDU0bDYtNSA2IDUiIGZpbGw9Im5vbmUiIHN0cm9rZS13aWR0aD0iMyIvPjwvZz48L3N2Zz4=", "ornaments/cookie": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PGNpcmNsZSBjeD0iMzIiIGN5PSIzNCIgcj0iMjIiIGZpbGw9IiNkOTlhNWIiLz48Y2lyY2xlIGN4PSIyNCIgY3k9IjI2IiByPSIzIiBmaWxsPSIjNWQzYTFhIi8+PGNpcmNsZSBjeD0iMzgiIGN5PSIzMCIgcj0iMyIgZmlsbD0iIzVkM2ExYSIvPjxjaXJjbGUgY3g9IjI4IiBjeT0iNDIiIHI9IjMiIGZpbGw9IiM1ZDNhMWEiLz48Y2lyY2xlIGN4PSI0MSIgY3k9IjQzIiByPSIyLjUiIGZpbGw9IiM1ZDNhMWEiLz48cmVjdCB4PSIzMCIgeT0iNCIgd2lkdGg9IjQiIGhlaWdodD0iOCIgZmlsbD0iI2E5ZDZiMiIvPjwvc3ZnPg==", "ornaments/mitten": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHBhdGggZD0iTTIwIDI4Yy00LTEwIDItMjAgMTAtMTggNiAxIDYgOCA2IDE0aDZjNC0yIDggMiA2IDZsLTQgMjBjLTEgNC00IDYtOCA2SDI2Yy02IDAtOC02LTYtMTJ6IiBmaWxsPSIjMmU5ZDRhIi8+PHJlY3QgeD0iMjAiIHk9IjQ2IiB3aWR0aD0iMjYiIGhlaWdodD0iMTAiIHJ4PSIzIiBmaWxsPSIjZmZmIi8+PC9zdmc+", "ornaments/candy-cane": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHBhdGggZD0iTTQwIDEwYy0xMC04LTIyIDAtMTggMTB2MzYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIxMCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PHBhdGggZD0iTTIyIDIwdjM2TTI0IDE0bC04IDRNMjIgMzBsLTYgMk0yMiA0MmwtNiAyTTMyIDhsLTIgNiIgc3Ryb2tlPSIjZTUzOTM1IiBzdHJva2Utd2lkdGg9IjQiIGZpbGw9Im5vbmUiLz48L3N2Zz4=", "ornaments/gingerbread": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PGNpcmNsZSBjeD0iMzIiIGN5PSIxNCIgcj0iOSIgZmlsbD0iI2I5NzMzYiIvPjxwYXRoIGQ9Ik0xNCAyOGwxNCAyVjI2aDh2NGwxNC0yYzQgMCA1IDYgMSA3bC0xMyAzIDYgMTZjMSA0LTYgNi04IDJsLTUtOS01IDljLTIgNC05IDItOC0ybDYtMTYtMTMtM2MtNC0xLTMtNyAxLTd6IiBmaWxsPSIjYjk3MzNiIi8+PGNpcmNsZSBjeD0iMjkiIGN5PSIxMiIgcj0iMS42IiBmaWxsPSIjZmZmIi8+PGNpcmNsZSBjeD0iMzUiIGN5PSIxMiIgcj0iMS42IiBmaWxsPSIjZmZmIi8+PGNpcmNsZSBjeD0iMzIiIGN5PSIzMiIgcj0iMiIgZmlsbD0iI2U1MzkzNSIvPjxjaXJjbGUgY3g9IjMyIiBjeT0iMzkiIHI9IjIiIGZpbGw9IiNlNTM5MzUiLz48L3N2Zz4=", "ornaments/star": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHBhdGggZD0iTTMyIDZsNyAxNyAxOCAyLTE0IDEyIDUgMTgtMTYtMTAtMTYgMTAgNS0xOEw3IDI1bDE4LTJ6IiBmaWxsPSIjZjViMzAxIiBzdHJva2U9IiNjOThhMDAiIHN0cm9rZS13aWR0aD0iMiIvPjwvc3ZnPg==", "ornaments/bell": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHBhdGggZD0iTTMyIDhjLTEwIDAtMTQgOC0xNCAxOCAwIDgtNCAxMC02IDE0aDQwYy0yLTQtNi02LTYtMTQgMC0xMC00LTE4LTE0LTE4eiIgZmlsbD0iI2Y1YjMwMSIvPjxjaXJjbGUgY3g9IjMyIiBjeT0iNDgiIHI9IjUiIGZpbGw9IiNjOThhMDAiLz48Y2lyY2xlIGN4PSIzMiIgY3k9IjgiIHI9IjMiIGZpbGw9IiNjOThhMDAiLz48L3N2Zz4=", "ornaments/wreath": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PGNpcmNsZSBjeD0iMzIiIGN5PSIzMiIgcj0iMjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzJlOWQ0YSIgc3Ryb2tlLXdpZHRoPSIxMiIvPjxjaXJjbGUgY3g9IjMyIiBjeT0iMzIiIHI9IjIwIiBmaWxsPSJub25lIiBzdHJva2U9IiMxNDgwM2MiIHN0cm9rZS13aWR0aD0iMTIiIHN0cm9rZS1kYXNoYXJyYXk9IjQgMTAiLz48Y2lyY2xlIGN4PSIyMCIgY3k9IjE4IiByPSIzIiBmaWxsPSIjZTUzOTM1Ii8+PGNpcmNsZSBjeD0iNDYiIGN5PSIyMiIgcj0iMyIgZmlsbD0iI2U1MzkzNSIvPjxwYXRoIGQ9Ik0zMiA1MGwtOCAxMCA4LTQgOCA0eiIgZmlsbD0iI2U1MzkzNSIvPjwvc3ZnPg==", "icons/spin": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMDBhNTFmIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PGNpcmNsZSBjeD0iMTIiIGN5PSIxMiIgcj0iOSIvPjxwYXRoIGQ9Ik0xMiAzdjE4TTMgMTJoMThNNS42MDAgNS42MDBsMTIuODAwIDEyLjgwME0xOC40MDAgNS42MDBMNS42MDAgMTguNDAwIi8+PGNpcmNsZSBjeD0iMTIiIGN5PSIxMiIgcj0iMiIvPjwvZz48L3N2Zz4=", "icons/settings": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMDBhNTFmIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PGNpcmNsZSBjeD0iMTIiIGN5PSIxMiIgcj0iMyIvPjxwYXRoIGQ9Ik0xMiAydjNNMTIgMTl2M00yIDEyaDNNMTkgMTJoM001IDVsMiAyTTE3IDE3bDIgMk0xOSA1bC0yIDJNNyAxN2wtMiAyIi8+PC9nPjwvc3ZnPg==", "icons/gift": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMDBhNTFmIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHJlY3QgeD0iMyIgeT0iOSIgd2lkdGg9IjE4IiBoZWlnaHQ9IjEyIiByeD0iMiIvPjxwYXRoIGQ9Ik0xMiA5djEyTTMgMTNoMThNMTIgOUM5IDkgNyA0IDEwIDRzMiA1IDIgNXptMCAwYzMgMCA1LTUgMi01cy0yIDUtMiA1eiIvPjwvZz48L3N2Zz4=", "icons/store": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMDBhNTFmIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBhdGggZD0iTTMgOWwyLTVoMTRsMiA1TTMgOXYxMWgxOFY5TTMgOWMwIDMgNCAzIDQuNTAwIDAgLjUgMyA0IDMgNC41MDAgMCAuNSAzIDQgMyA0LjUwMCAwIC41IDMgNC41MDAgMyA0LjUwMCAwIi8+PHBhdGggZD0iTTkgMjB2LTZoNnY2Ii8+PC9nPjwvc3ZnPg==", "icons/lock": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMDBhNTFmIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHJlY3QgeD0iNSIgeT0iMTEiIHdpZHRoPSIxNCIgaGVpZ2h0PSIxMCIgcng9IjIiLz48cGF0aCBkPSJNOCAxMVY4YTQgNCAwIDAgMSA4IDB2MyIvPjwvZz48L3N2Zz4=", "icons/plus": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMDBhNTFmIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBhdGggZD0iTTEyIDV2MTRNNSAxMmgxNCIvPjwvZz48L3N2Zz4=", "icons/tree": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMDBhNTFmIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBhdGggZD0iTTEyIDNsNiA4aC0zbDUgN0g0bDUtN0g2eiIvPjxwYXRoIGQ9Ik0xMiAxOHYzIi8+PC9nPjwvc3ZnPg==", "icons/close": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMDBhNTFmIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBhdGggZD0iTTYgNmwxMiAxMk0xOCA2TDYgMTgiLz48L2c+PC9zdmc+", "icons/arrow-right": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMDBhNTFmIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBhdGggZD0iTTUgMTJoMTRNMTMgNmw2IDYtNiA2Ii8+PC9nPjwvc3ZnPg==", "icons/arrow-left": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMDBhNTFmIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBhdGggZD0iTTE5IDEySDVNMTEgNmwtNiA2IDYgNiIvPjwvZz48L3N2Zz4=", "icons/users": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMDBhNTFmIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PGNpcmNsZSBjeD0iOSIgY3k9IjgiIHI9IjMuNSIvPjxwYXRoIGQ9Ik0yLjUgMjBjMC00IDMtNiA2LjUwMC02czYuNTAwIDIgNi41MDAgNiIvPjxjaXJjbGUgY3g9IjE3LjUwMCIgY3k9IjkiIHI9IjIuNTAwIi8+PHBhdGggZD0iTTE3IDE0YzMgMCA1IDIgNSA1Ii8+PC9nPjwvc3ZnPg==", "icons/telegram": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PGNpcmNsZSBjeD0iMTIiIGN5PSIxMiIgcj0iMTEiIGZpbGw9IiMyMjllZDkiLz48cGF0aCBkPSJNNS41MDAgMTJsMTEtNC41MDAtMiAxMC0zLjUwMC0yLjUwMC0yIDJ2LTMuNTAwbDYtNS03LjUwMCA0LjUwMHoiIGZpbGw9IiNmZmYiLz48L3N2Zz4=", "icons/coin": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMDBhNTFmIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PGNpcmNsZSBjeD0iMTIiIGN5PSIxMiIgcj0iOSIvPjxwYXRoIGQ9Ik0xMiA3djEwTTkuNTAwIDkuNTAwYzAtMS41MDAgNS0xLjUwMCA1IDBzLTUgMy01IDQuNTAwIDUgMS41MDAgNSAwIi8+PC9nPjwvc3ZnPg=="};
+const PRODS=[{"n":"Fluffy Star Keychain","p":5000,"i":"Fluffy-star-1.jpg"},{"n":"Doggy Keychain","p":10000,"i":"dog-keychain-1.jpg"},{"n":"Angry & Sad","p":5000,"i":"angry-and-sad-1.jpg"},{"n":"Aesthetic Rings Set","p":10000,"i":"aesthetic-rings-set-1.jpg"},{"n":"Aesthetic & Cool Ring Set","p":10000,"i":"aesthetic-cool-ring-set-1.jpg"},{"n":"Ring Set","p":10000,"i":"ring-set-1.jpg"},{"n":"Flower Rings Set","p":10000,"i":"flower-rings-set-1.jpg"},{"n":"Headphone Keychain","p":5000,"i":"headphone-keychain-1.jpg"},{"n":"Heart & Sword Necklace","p":5000,"i":"heart-sword-necklace-1.jpg"},{"n":"Cute Black Cat","p":5000,"i":"cute-black-cat-1.jpg"},{"n":"Black Ring Set","p":9000,"i":"black-ring-set-1.jpg"},{"n":"BERSERK Necklace","p":5000,"i":"berserk-necklace-2.jpg"},{"n":"Butterfly Red Ring Set","p":9000,"i":"butterfly-red-ring-set-1.jpg"},{"n":"Red Rings Set","p":12000,"i":"red-rings-set-1.jpg"},{"n":"Red Heart Necklace","p":5000,"i":"red-heart-necklace-1.jpg"},{"n":"Gothic Necklace","p":5000,"i":"gothic-necklace-1.jpg"},{"n":"Card Keychain","p":4000,"i":"card-keychain-1.jpg"},{"n":"Cute Squeezy Chicken","p":5000,"i":"squeezy-chicken-1.jpg"},{"n":"Dice Keychain","p":6000,"i":"dice-keychain-1.jpg"},{"n":"Black Ring Set (Plain)","p":10000,"i":"black-ring-set-plain-1.jpg"}];
+const IMG=p=>ASSET[p]||'';
+const KEY='dmt_v2',MAXO=7,XPL=20;
+const ORN=[['sock','Santa Sock'],['candy-cane','Candy Cane'],['cookie','Choco Cookie'],['star','Golden Star'],['bell','Jingle Bell'],['gingerbread','Gingerbread Man'],['snowflake','Snowflake'],['mitten','Warm Mitten'],['bauble','Red Bauble'],['wreath','Mini Wreath']];
+const COLS={Green:['#2e9d4a','#0f6b2c'],Emerald:['#3ddc84','#00a51f'],Red:['#ef5350','#b71c1c'],Pink:['#ff8fc7','#d81b78'],Blue:['#5aa9ff','#1d4ed8'],Purple:['#b57bff','#6b21a8'],Gold:['#ffd54f','#c98a00']};
+const POS=[[50,17],[38,36],[62,36],[28,58],[50,54],[72,58],[50,76]];
+const SHOP=[['l-warm','Warm lights','light',150,'#ffe27a'],['l-rgb','Candy lights','light',250,'#ff6fb5'],['w-snow','Winter snow','weather',200,'❄'],['w-spring','Spring petals','weather',200,'🌸'],['g-pack','Gift pile','gift',120,''],['bg','Custom background','bg',1000,'']];
+const COLL=[{id:'star',n:'Gold Star',r:'uncommon',need:0,g:'oct',c:0xf5b301},{id:'gift',n:'Gift Box',r:'uncommon',need:1,g:'box',c:0xe53935},{id:'bell',n:'Jingle Bell',r:'rare',need:3,g:'sph',c:0xf5b301},{id:'candy',n:'Candy Knot',r:'rare',need:6,g:'knot',c:0xe53935},{id:'snow',n:'Ice Crystal',r:'epic',need:10,g:'ico',c:0x5bb8f0},{id:'crown',n:'Royal Ring',r:'legendary',need:20,g:'tor',c:0xa855f7}];
+const WHEEL=[['10',10],['50',50],['20',20],['200',200],['30',30],['GOLD','g'],['100',100],['0',0]];
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let DB=JSON.parse(localStorage.getItem(KEY)||'null')||{users:{},session:null};
+if(!DB.bots){DB.bots=1;[['Mimi',1,'Green','Mimi’s Study Group','https://t.me/telegram'],['Ziad',4,'Red','Class of 2027',''],['Noor',6,'Pink','Nursing Squad','https://t.me/telegram'],['Omar',3,'Blue','Omar',''],['Lina',7,'Purple','Secret Club','',1]].forEach(([n,d,c,tn,tg,l],i)=>{DB.users[n.toLowerCase()]={name:n,duck:d,bot:1,coins:0,xp:0,owned:[],gold:[],given:0,trees:[{id:'b'+i,name:tn,col:c,tg,pw:l?'locked-pass-1':'',orn:[{o:'star',by:'Ziad'}],ts:i}]}})}
+const save=()=>localStorage.setItem(KEY,JSON.stringify(DB));
+const me=()=>DB.users[DB.session];
+const sha=async s=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)))].map(b=>b.toString(16).padStart(2,'0')).join('');
+const lvl=x=>({l:Math.floor(x/XPL)+1,p:(x%XPL)/XPL});
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.remove('hide');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.add('hide'),2400)}
+function modal(h,cb){const m=document.createElement('div');m.className='mask';m.innerHTML='<div class="sheet">'+h+'</div>';m.onclick=e=>{if(e.target===m){m.remove();m.onclose&&m.onclose()}};document.body.appendChild(m);cb&&cb(m);return m}
 
-/* PRODUCTION backend: talks to /api (Vercel function + Upstash Redis) */
-const TOKKEY='dmt_tok';
-const API=async(a,d,t)=>{const r=await fetch('/api',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({a,d,t})});
- const j=await r.json().catch(()=>({err:'Server error'}));if(!r.ok)throw j.err;return j};
+/* ===== auth ===== */
+let mode='login',pick=1;
+function authUI(){
+ ['#top','#views','#nav'].forEach(s=>$(s).classList.add('hide'));
+ const a=$('#auth');a.classList.remove('hide');const su=mode==='signup';
+ a.innerHTML=`<img src="${IMG('ducks/duck'+pick)}" style="width:96px;margin:0 auto 6px;animation:bob 2s infinite"><h1>Deco My Tree</h1><div class="sub">${su?'Create your account':'Welcome back!'}</div>
+ ${su?'<b style="font-size:13px">Pick your duck</b><div class="ducks">'+[1,2,3,4,5,6,7,8].map(i=>`<button class="${i==pick?'on':''}" onclick="pick=${i};authUI()"><img src="${IMG('ducks/duck'+i)}"></button>`).join('')+'</div>':''}
+ <input class="inp" id="u" placeholder="Username" autocomplete="username" maxlength="16"><input class="inp" id="p" type="password" placeholder="Password" autocomplete="${su?'new-password':'current-password'}">
+ <div class="err" id="err"></div><button class="btn" style="width:100%" onclick="doAuth()">${su?'Create account':'Log in'}</button>
+ <div class="hint">${su?'Already have an account? <a onclick="mode=\'login\';authUI()">Log in</a>':'New here? <a onclick="mode=\'signup\';authUI()">Create a new account</a>'}</div>`}
+async function doAuth(){
+ const n=$('#u').value.trim(),p=$('#p').value,k=n.toLowerCase(),e=$('#err');
+ if(!/^\w{3,16}$/.test(n))return e.textContent='Username: 3-16 letters, numbers or _';
+ if(p.length<6)return e.textContent='Password needs 6+ characters';
+ const h=await sha(p);
+ if(mode==='signup'){if(DB.users[k])return e.textContent='That username is taken';DB.users[k]={name:n,duck:pick,pass:h,coins:100,xp:0,owned:[],gold:[],given:0,trees:[],seen:Date.now()}}
+ else{const u=DB.users[k];if(!u||u.pass!==h)return e.textContent='Wrong username or password'}
+ DB.session=k;save();boot()}
+function logout(){DB.session=null;save();location.reload()}
 
-const K=Core.K,$=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const S={tok:localStorage.getItem(TOKKEY),me:null,cur:null,v:'tree',t:null,colls:[]};
-const BGS=['#b7e2bf','#ffd54f','#8ecdf7','#ffb88c','#e79bd6','#c3a6f5','#9be7c4','#f4f7f5'],GOLD='#f5b301';
-const EMO={sock:'🧦','candy-cane':'🍬',cookie:'🍪',star:'⭐',bell:'🔔',gingerbread:'🧸',snowflake:'❄️',mitten:'🧤',bauble:'🔴',wreath:'🎀'};
-const POS=[[50,15],[42,29],[58,29],[34,43],[50,41],[66,43],[26,58],[41,56],[59,56],[74,58],[38,74],[62,74]];
-const SH=[['w-snow','Snowfall','Soft snow drifting over your scene','🌨️'],['l-warm','Warm lights','Twinkling golden bulbs on the tree','💡'],['l-rgb','Party lights','Colourful twinkling bulbs','🌈'],['g-pack','Gift pile','Four bouncy presents under the tree','🎁']];
-const WC=['#f5b301','#22c55e','#e53935','#a855f7','#3b82f6','#ff8f00','#14b8a6','#64748b'];
-const P=[["Fluffy Star Keychain",5000,"Fluffy-star-1.jpg"],["Doggy Keychain",10000,"dog-keychain-1.jpg"],["Angry & Sad",5000,"angry-and-sad-1.jpg"],["Aesthetic Rings Set",10000,"aesthetic-rings-set-1.jpg"],["Ring Set",10000,"ring-set-1.jpg"],["Flower Rings Set",10000,"flower-rings-set-1.jpg"],["Headphone Keychain",5000,"headphone-keychain-1.jpg"],["Heart & Sword Necklace",5000,"heart-sword-necklace-1.jpg"],["Cute Black Cat",5000,"cute-black-cat-1.jpg"],["Black Ring Set",9000,"black-ring-set-1.jpg"],["BERSERK Necklace",5000,"berserk-necklace-2.jpg"],["Red Rings Set",12000,"red-rings-set-1.jpg"],["Red Heart Necklace",5000,"red-heart-necklace-1.jpg"],["Gothic Necklace",5000,"gothic-necklace-1.jpg"],["Card Keychain",4000,"card-keychain-1.jpg"],["Cute Squeezy Chicken",5000,"squeezy-chicken-1.jpg"],["Dice Keychain",6000,"dice-keychain-1.jpg"]];
-/* images with emoji fallback (the app never looks broken while you add files) */
-const fb=i=>{const s=document.createElement('span');s.className='em '+i.className;s.textContent=i.dataset.e;const z=+i.dataset.s;if(z)s.style.cssText=`width:${z}px;height:${z}px;font-size:${z*.78}px`;i.replaceWith(s)};
-const IM=(p,e,s,x='')=>`<img src="images/${p}" data-e="${e}" data-s="${s}" class="${x}" ${s?`style="width:${s}px;height:${s}px"`:''} onerror="fb(this)">`;
-const AV=(bg,s)=>`<div class="av" style="background:${bg};width:${s}px;height:${s}px">${IM('duck.png','🐥',0)}</div>`;
-const lvl=x=>({l:Math.floor(x/K.XPL)+1,p:(x%K.XPL)/K.XPL}),fmt=n=>Math.round(n).toLocaleString('en-US')+' IQD';
-const pad=n=>String(n).padStart(2,'0'),hms=ms=>{const s=Math.max(0,Math.ceil(ms/1e3));return pad(s/3600|0)+':'+pad(s%3600/60|0)+':'+pad(s%60)};
-const dhms=ms=>{const s=Math.max(0,Math.floor(ms/1e3)),d=s/86400|0;return(d?d+'d ':'')+pad(s%86400/3600|0)+'h '+pad(s%3600/60|0)+'m '+pad(s%60)+'s'};
-const nextDate=(m,d)=>{const y=new Date().getFullYear();let t=new Date(y,m,d);if(t<=Date.now())t=new Date(y+1,m,d);return+t};
-const RV={now:()=>0,dec25:()=>nextDate(11,25),jan1:()=>nextDate(0,1)},rvKey=ms=>!ms?'now':new Date(ms).getMonth()===11?'dec25':'jan1';
-function toast(t){const e=$('#toast');e.textContent=t;e.classList.remove('hide');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.add('hide'),2600)}
-function modal(h,cb){const m=document.createElement('div');m.className='mask';m.innerHTML='<div class="sheet">'+h+'</div>';m.onclick=e=>{if(e.target===m)m.remove()};$('#app').appendChild(m);cb&&cb(m);return m}
-async function call(a,d,hold){try{const r=await API(a,d||{},S.tok);if(r.me&&!hold){S.me=r.me;paintTop()}return r}catch(e){toast(typeof e==='string'?e:'Network error');return null}}
-const swatches=(list,sel)=>list.map(c=>`<button data-c="${c}" class="${c==sel?'on':''}" style="background:${c.startsWith('#')?c:`linear-gradient(${K.COLS[c][0]},${K.COLS[c][1]})`}"></button>`).join('');
-const pickSw=(m,cb)=>m.querySelectorAll('.sw button').forEach(b=>b.onclick=()=>{m.querySelectorAll('.sw button').forEach(x=>x.classList.toggle('on',x===b));cb(b.dataset.c)});
-
-/* ===== image picker: ONE fixed-size box, tap +, drag to move, slider to zoom, live preview ===== */
-function cropper(root,ratio,outW,cb){const W=Math.min(240,innerWidth*.62),H=W/ratio;let im,z=1,ox=0,oy=0,d=null;
- root.innerHTML=`<div class="cbox" style="width:${W}px;height:${H}px"><canvas width="${W}" height="${H}"></canvas><span class="cplus">＋</span></div><p class="note" style="text-align:center;margin-top:6px">Tap the box to add a picture · this is exactly how it will look</p><input type="range" class="zoom" min="1" max="3" step=".01" value="1" disabled style="width:${W}px"><input type="file" accept="image/*" class="hide">`;
- const box=root.querySelector('.cbox'),cv=box.querySelector('canvas'),zm=root.querySelector('.zoom'),fi=root.querySelector('input[type=file]');
- const geo=(w,h)=>{const s=Math.max(w/im.width,h/im.height)*z,dw=im.width*s,dh=im.height*s;return{dw,dh,mx:(dw-w)/2,my:(dh-h)/2}};
- const paint=(c,w,h)=>{const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,w,h);if(!im)return;const q=geo(w,h),cl=(v,m)=>Math.max(-m,Math.min(m,v));g.drawImage(im,(w-q.dw)/2+cl(ox*w,q.mx),(h-q.dh)/2+cl(oy*h,q.my),q.dw,q.dh)};
- const out=()=>{const o=document.createElement('canvas');o.width=outW;o.height=Math.round(outW/ratio);paint(o,o.width,o.height);cb(o.toDataURL('image/jpeg',.82))},draw=()=>paint(cv,W,H);
- box.onclick=()=>{if(!im)fi.click()};
- fi.onchange=e=>{const f=e.target.files[0];if(!f)return;const i=new Image();i.onload=()=>{im=i;z=1;ox=oy=0;zm.value=1;zm.disabled=false;box.classList.add('has');root.querySelector('.cplus').classList.add('hide');draw();out()};i.src=URL.createObjectURL(f)};
- box.onpointerdown=e=>{if(im){d=[e.clientX,e.clientY,ox,oy];box.setPointerCapture(e.pointerId)}};
- box.onpointermove=e=>{if(!d)return;const q=geo(W,H);ox=Math.max(-q.mx/W,Math.min(q.mx/W,d[2]+(e.clientX-d[0])/W));oy=Math.max(-q.my/H,Math.min(q.my/H,d[3]+(e.clientY-d[1])/H));draw()};
- box.onpointerup=()=>{if(d){d=null;out()}};
- zm.oninput=()=>{z=+zm.value;draw()};zm.onchange=out;
- return{change:()=>fi.click()}}
-
-/* ===== shell ===== */
-const SHELL=`<div id="auth" class="hide"></div>
-<div class="top hide" id="top"><div class="me"><div id="avw"></div><div class="lv"><b id="lvTxt"></b><div class="bar"><i id="xpBar"></i></div></div></div><div class="coin">🪙 <span id="coinN"></span></div></div>
-<div id="views" class="hide"><div class="view" id="v-coll"></div><div class="view on" id="v-tree"></div><div class="view" id="v-others"></div>
-<div id="side">${[['settings','⚙️','settingsUI()'],['shop','🛍️','storeUI()'],['spin','🎡','spinUI()']].map(([i,e,f])=>`<button onclick="${f}">${IM('icons/'+i+'.png',e,30)}</button>`).join('')}</div>
-<button id="fab" class="btn hide" onclick="communityUI()">⚙ My community</button></div>
-<div class="nav hide" id="nav"><div class="nav-in">${[['coll','gift','🎁','Collectibles',''],['tree','tree','🎄','My Tree','mid-b'],['others','users','👥','Trees','']].map(([v,i,e,l,c])=>`<button data-v="${v}" class="${c}"><span class="nico">${IM('icons/'+i+'.png',e,c?40:30)}</span>${l}</button>`).join('')}</div></div>
-<div id="toast" class="hide"></div>`;
-async function init(){$('#app').innerHTML=SHELL;
- document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>b.dataset.v==='tree'?setView('tree',{owner:S.me.name}):setView(b.dataset.v));
- if(S.tok){if(await call('me'))return boot();S.tok=null;localStorage.removeItem(TOKKEY)}authUI()}
-function paintTop(){const u=S.me;if(!u||!$('#lvTxt'))return;const L=lvl(u.xp),a=$('#avw');if(a.dataset.b!==u.bg){a.dataset.b=u.bg;a.innerHTML=AV(u.bg,56)}
- $('#lvTxt').textContent=`${u.name} · Lv ${L.l}`;$('#xpBar').style.width=L.p*100+'%';const c=$('#coinN');if(c.textContent!=u.coins){c.textContent=u.coins;c.parentNode.classList.add('bump');setTimeout(()=>c.parentNode.classList.remove('bump'),250)}}
-function boot(){$('#auth').classList.add('hide');['#top','#views','#nav'].forEach(s=>$(s).classList.remove('hide'));paintTop();setView('tree',{owner:S.me.name})}
-function logout(){localStorage.removeItem(TOKKEY);S.tok=S.me=null;authUI()}
-function setView(v,o){S.v=v;if(o)S.cur=o;$('#fab').classList.toggle('hide',v!=='others');$('#side').classList.toggle('hide',v!=='tree'); // settings/shop/spin only on the tree
- document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));document.querySelectorAll('.view').forEach(e=>e.classList.toggle('on',e.id==='v-'+v));
- ({tree:treeUI,coll:collUI,others:othersUI})[v]()}
-const refresh=()=>setView(S.v);
-
-/* ===== auth: everyone is the duck, you only pick the BACKGROUND ===== */
-let mode='login',abg=BGS[0];
-function authUI(){const su=mode==='signup',a=$('#auth'),u0=$('#u')?.value||'',p0=$('#p')?.value||'';['#top','#views','#nav'].forEach(s=>$(s).classList.add('hide'));a.classList.remove('hide');
- a.innerHTML=`<div style="display:grid;place-items:center">${AV(su?abg:BGS[0],110)}</div><h1>Deco My Tree</h1><div class="sub">${su?'Create your account':'Welcome back!'}</div>
- ${su?`<b style="font-size:13px">Pick your background</b><div class="sw">${swatches(BGS,abg)}</div>`:''}
- <input class="inp" id="u" placeholder="Username" maxlength="16" autocomplete="username"><input class="inp" id="p" type="password" placeholder="Password" autocomplete="${su?'new-password':'current-password'}">
- <button class="btn" style="width:100%" onclick="doAuth()">${su?'Create account':'Log in'}</button>
- <div class="hint">${su?'Already have an account? <a onclick="mode=\'login\';authUI()">Log in</a>':'New here? <a onclick="mode=\'signup\';authUI()">Create a new account</a>'}</div>`;
- $('#u').value=u0;$('#p').value=p0;if(su)pickSw(a,c=>{abg=c;$('.av').style.background=c})}
-async function doAuth(){const r=await call(mode,{name:$('#u').value.trim(),pass:$('#p').value,bg:abg});if(r){S.tok=r.token;localStorage.setItem(TOKKEY,r.token);boot()}}
+/* ===== app ===== */
+let V='tree',cur={owner:null,idx:0};
+function paintTop(x){const u=me(),L=lvl(x);$('#lvTxt').textContent=`${u.name} · Lv ${L.l}`;$('#xpBar').style.width=L.p*100+'%';const c=$('#coinN');if(c.textContent!=u.coins){c.textContent=u.coins;c.parentNode.classList.add('bump');setTimeout(()=>c.parentNode.classList.remove('bump'),250)}}
+function boot(){
+ $('#auth').classList.add('hide');['#top','#views','#nav'].forEach(s=>$(s).classList.remove('hide'));
+ const u=me();cur={owner:DB.session,idx:0};
+ $('#top').innerHTML=`<div class="me"><img class="av" src="${IMG('ducks/duck'+u.duck)}"><div class="lv"><b id="lvTxt"></b><div class="bar"><i id="xpBar"></i></div></div></div><div class="rt"><div class="coin-pill">🪙 <span id="coinN">0</span></div><div class="sq"><button onclick="spinUI()">🎡</button><button onclick="storeUI()">🛍</button><button onclick="settingsUI()">⚙️</button></div></div>`;
+ paintTop(u.xp);
+ let gain=0;
+ if(u.trees[0]&&Date.now()-(u.seen||0)>20000){const bots=Object.values(DB.users).filter(x=>x.bot);const n=1+Math.floor(Math.random()*3);
+  for(let i=0;i<n;i++){const tr=u.trees.find(t=>t.orn.length<MAXO);if(!tr)break;tr.orn.push({o:ORN[Math.floor(Math.random()*10)][0],by:bots[Math.floor(Math.random()*bots.length)].name,fresh:1});gain++}}
+ u.seen=Date.now();save();setView('tree');if(gain)setTimeout(()=>recap(gain),700)}
+function recap(n){const u=me(),old=u.xp;
+ modal(`<div class="recap"><div style="font-size:44px">🎁</div><h2>While you were away…</h2><p style="font-weight:700">${n} new ornament${n>1?'s':''} landed on your tree!</p><div class="big" id="xpc">+0 XP</div><button class="btn" style="margin-top:12px" onclick="this.closest('.mask').remove()">Awesome</button></div>`,()=>{
+  let k=0;const iv=setInterval(()=>{k++;const e=$('#xpc');if(!e)return clearInterval(iv);e.textContent='+'+k+' XP';e.style.transform='scale(1.3)';setTimeout(()=>e.style.transform='',140);u.xp=old+k;paintTop(u.xp);save();if(k>=n)clearInterval(iv)},650)})}
+document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>setView(b.dataset.v));
+function setView(v){V=v;stop3d();document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));document.querySelectorAll('.view').forEach(e=>e.classList.toggle('on',e.id==='v-'+v));({tree:treeUI,coll:collUI,others:othersUI})[v]()}
 
 /* ===== tree ===== */
-function bulbs(kind){const C=kind==='l-rgb'?['#ff5c8a','#ffd23f','#5ad1ff','#7bff8a']:['#ffd76a'];let h='',k=0;
- [[33,34,6],[53,56,8],[77,80,10]].forEach(([y,w,n])=>{for(let i=0;i<n;i++){const t=i/(n-1),c=C[k%C.length];h+=`<b class="bulb" style="left:${50-w/2+w*t}%;top:${y+5*Math.sin(Math.PI*t)}%;--bc:${c};animation-delay:-${(k++*.37)%2.4}s"></b>`}});return`<div class="lights">${h}</div>`}
-async function treeUI(){const el=$('#v-tree'),{owner,pw}=S.cur,mine=owner===S.me.name;
- if(mine&&!S.me.tree){el.classList.remove('night');el.innerHTML=`<div class="mid"><div>${IM('icons/tree.png','🌲',96)}<h3>No tree yet</h3><p>Grow your own and let friends decorate it.</p><button class="btn" style="font-size:17px;padding:16px 26px" onclick="communityUI()">＋ Make your own tree</button></div></div>`;return}
- const t=await call('tree',{owner,pw});if(!t||!t.orn)return setView('others');S.t=t;
- const col=K.COLS[t.col],o=S.me.owned,lt=o.includes('l-rgb')?'l-rgb':o.includes('l-warm')?'l-warm':'',sn=o.includes('w-snow');el.classList.toggle('night',!!(lt||sn));
- const sl=POS.map((p,i)=>{const x=t.orn[i],st=`left:${p[0]}%;top:${p[1]}%`;if(!x)return `<div class="slot empty" style="${st}"></div>`;
-  return `<div class="slot" style="${st};--sd:-${(i*.45).toFixed(2)}s" onclick="orn(${i})">${x.img?`<img class="circ" src="${x.img}">`:x.pend||!x.o?'<span class="em">⏳</span>':IM('ornaments/'+x.o+'.png',EMO[x.o]||'🎁',0)}${x.hasMsg?'<i class="cm">💬</i>':''}</div>`}).join('');
- const gifts=['#e53935','#3b82f6','#a855f7','#f5b301'].slice(0,o.includes('g-pack')?4:2).map((c,i)=>`<div class="pres" style="background:${c};${i%2?'right':'left'}:${4+i*8}%;transform:rotate(${i%2?6:-5}deg);animation-delay:${i*.15}s"></div>`).join('');
- const snow=sn?Array.from({length:30},()=>{const s=4+Math.random()*7;return`<i class="fl" style="left:${Math.random()*100}%;--s:${s}px;--dx:${10+Math.random()*24}px;--dur:${7+Math.random()*7}s;animation-delay:-${Math.random()*12}s;opacity:${.45+s/16}"></i>`}).join(''):'';
- const rv=t.reveal>Date.now()?` · 💬 opens ${new Date(t.reveal).toLocaleDateString(undefined,{month:'short',day:'numeric'})}`:'';
- el.innerHTML=`<div class="tname">${esc(t.name)}<small>${mine?'Your tree':'by '+esc(t.owner)}${t.locked?' 🔒':''}${rv}</small>${t.tg?`<a class="tgp" href="${esc(t.tg)}" target="_blank" rel="noopener">${IM('icons/telegram.png','✈️',26)}<span>View on Telegram</span></a>`:''}</div><div class="weather">${snow}</div>
- <div class="stage"><div class="tree" style="--c1:${col[0]};--c2:${col[1]}"><img class="tpic hide"><div class="tier t1"></div><div class="tier t2"></div><div class="tier t3"></div><div class="trunk"></div><span class="topstar">${IM('ornaments/star.png','⭐',0)}</span>${lt?bulbs(lt):''}${sl}${gifts}</div></div>
- <div class="dock">${mine?'<button class="btn big ghost" disabled style="opacity:1">🎄 This is your tree</button>':`<button class="nv" onclick="setView('others')">‹</button><button class="btn big" onclick="addUI()">＋ Add ornament</button>`}</div>`;
- const tp=[`images/trees/${t.col}.png`,'images/tree.png']; // optional tree image (falls back to the CSS tree)
- (function nx(i){if(i>=tp.length)return;const m=new Image();m.onload=()=>{const e=$('.tree');if(!e)return;e.classList.add('pic');const p=e.querySelector('.tpic');p.src=tp[i];p.classList.remove('hide')};m.onerror=()=>nx(i+1);m.src=tp[i]})(0)}
-function orn(i){const x=S.t.orn[i],th=x.img?`<img class="thumb" src="${x.img}">`:x.pend||!x.o?'<div class="ph">⏳</div>':IM('ornaments/'+x.o+'.png',EMO[x.o]||'🎁',120);
- const m=modal(`<div style="text-align:center"><div style="display:grid;place-items:center">${th}</div><h2 style="margin-top:12px">from ${esc(x.by)}</h2>${x.msg!==undefined?`<p style="font-weight:700;color:var(--t2)">${esc(x.msg)}</p>`:`<p class="note">🔒 Message unlocks in</p><div class="cdn" id="cd"></div>`}${x.pend?'<p class="note" style="margin-top:8px">⏳ Waiting for moderator approval</p>':''}</div>`);
- const c=m.querySelector('#cd');if(c){const t=()=>{if(!m.isConnected)return clearInterval(iv);const l=S.t.reveal-Date.now();if(l<=0){clearInterval(iv);m.remove();return treeUI()}c.textContent=dhms(l)},iv=setInterval(t,1e3);t()}}
-function addUI(){let sel=null,img=null;const t=S.t,reg=t.reg,c2=K.COLS[t.col][1];
- modal(`<h2>Hang something 🎄</h2><div class="grid5">${K.ORN.map((x,i)=>`<button data-i="${i}">${IM('ornaments/'+x+'.png',EMO[x],0)}</button>`).join('')}<button data-i="up"><span class="up">＋</span></button></div><div class="nm2" id="nm">Choose one</div>
- <div id="upz" class="hide"><div class="warn">⚠ Your image is reviewed by a moderator before others see it. NSFW content = permanent ban.<label class="agree"><input type="checkbox" id="ag"><span>I agree to the review &amp; the rules</span></label></div><div id="cr" class="off"></div></div>
- <input class="inp" id="msg" maxlength="140" placeholder="Write a message (required)" style="margin-top:10px">${reg?`<div class="task">🎁 Your first message here unlocks the <b style="color:${c2}">${esc(reg)}</b> collectible</div>`:''}
- <p class="note" style="margin-bottom:8px">${t.reveal>Date.now()?'💬 Messages open on '+new Date(t.reveal).toLocaleDateString(undefined,{month:'long',day:'numeric'}):''}</p>
- <button class="btn" style="width:100%" id="go">Hang it (+5 XP)</button>`,m=>{
-  cropper(m.querySelector('#cr'),4/3,160,d=>img=d);m.querySelector('#ag').onchange=e=>m.querySelector('#cr').classList.toggle('off',!e.target.checked);
-  m.querySelectorAll('.grid5 button').forEach(b=>b.onclick=()=>{m.querySelectorAll('.grid5 button').forEach(x=>x.classList.toggle('on',x===b));sel=b.dataset.i;m.querySelector('#upz').classList.toggle('hide',sel!=='up');m.querySelector('#nm').textContent=sel==='up'?'Upload your own':K.ORN[sel]});
-  m.querySelector('#go').onclick=async()=>{if(sel===null)return toast('Pick an ornament');const msg=m.querySelector('#msg').value.trim();if(!msg)return toast('Write a message first (even one letter)');
-   const d={owner:t.owner,pw:S.cur.pw,msg};if(sel==='up'){if(!m.querySelector('#ag').checked||!img)return toast('Accept the rules and add a picture');d.img=img}else d.o=K.ORN[sel];
-   const r=await call('addOrn',d);if(!r)return;m.remove();toast(r.got?'🎁 '+r.got+' collectible unlocked!':'+5 XP · +10 coins');treeUI()}})}
-
-/* ===== my community (Trees tab): image, name, colour, Telegram, lock, hide, message reveal date ===== */
-async function communityUI(){const t=S.me.tree?await call('tree',{owner:S.me.name}):{};if(!t)return;let col=t.col||'Green',img,rk=S.me.tree?rvKey(t.reveal):'dec25',chg=!S.me.tree,crop;
- modal(`<h2>🌲 My community</h2><div class="cprev"><div class="rav" id="pv"></div><div><button class="btn ghost sm" id="pi">Change image</button><button class="btn ghost sm" id="pr">Remove image</button></div></div><div id="cr" class="hide"></div>
- <input class="inp" id="tn" maxlength="24" placeholder="Community / tree name" value="${esc(t.name||'')}"><b style="font-size:13px">Colour</b><div class="sw">${swatches(Object.keys(K.COLS),col)}</div>
- <b style="font-size:13px">💬 Ornament messages open on</b><div class="chips">${[['now','Right away'],['dec25','Dec 25'],['jan1','Jan 1']].map(([k,l])=>`<button data-k="${k}" class="${k===rk?'on':''}">${l}</button>`).join('')}</div>
- <input class="inp" id="tt" placeholder="Telegram link  https://t.me/yourchannel" value="${esc(t.tg||'')}"><input class="inp" id="tp" type="password" placeholder="${t.locked?'New password (empty = keep)':'Lock with a password (8+ chars, optional)'}">
- ${t.locked?'<label class="chk"><input type="checkbox" id="ul"> Remove the password lock</label>':''}<label class="chk"><input type="checkbox" id="hd" ${t.hide?'checked':''}> Hide my tree from the Trees list</label>
- <p class="note" style="margin-bottom:10px">🔒 Locked trees never show the Telegram link. Registered channels unlock a collectible.</p><button class="btn" id="sv" style="width:100%">${S.me.tree?'Save':'Plant it'}</button>`,m=>{
-  const draw=()=>{const [c1,c2]=K.COLS[col],v=img===undefined?t.img:img,pv=m.querySelector('#pv');pv.style.setProperty('--c1',c1);pv.style.setProperty('--c2',c2);pv.innerHTML=v?`<img src="${v}">`:IM('icons/tree.png','🎄',0)};draw();
-  pickSw(m,c=>{col=c;draw()});
-  m.querySelectorAll('.chips button').forEach(b=>b.onclick=()=>{rk=b.dataset.k;chg=true;m.querySelectorAll('.chips button').forEach(x=>x.classList.toggle('on',x===b))});
-  m.querySelector('#pi').onclick=()=>{const c=m.querySelector('#cr');c.classList.remove('hide');if(!crop)crop=cropper(c,1,160,d=>{img=d;draw()})};m.querySelector('#pr').onclick=()=>{img='';draw()};
-  m.querySelector('#sv').onclick=async()=>{const r=await call('saveTree',{name:m.querySelector('#tn').value,col,tg:m.querySelector('#tt').value.trim(),img,pw:m.querySelector('#tp').value,unlock:m.querySelector('#ul')?.checked,hide:m.querySelector('#hd').checked,reveal:chg?RV[rk]():undefined});
-   if(!r)return;m.remove();if(r.reg)toast('🎁 '+r.reg+' collectible unlocked!');refresh()}})}
+const owner=()=>DB.users[cur.owner],mine=()=>cur.owner===DB.session,filled=t=>t&&t.orn.length>=MAXO;
+const autoForward=()=>{const o=owner();let i=0;while(o.trees[i]&&filled(o.trees[i]))i++;return i};
+function treeUI(){
+ const el=$('#v-tree'),o=owner(),t=o.trees[cur.idx],col=COLS[t?t.col:'Green'];
+ if(mine()&&!o.trees.length){el.innerHTML=`<div class="mid-ico"><div><div style="font-size:76px;animation:bob 2s infinite">🌲</div><h3 style="font-size:22px;font-weight:900;margin-top:8px">No tree yet</h3><p style="color:var(--text2);font-weight:700;margin-bottom:16px">Grow your own and let friends decorate it.</p><button class="btn" style="font-size:17px;padding:16px 26px" onclick="makeTreeUI()">＋ Make your own tree</button></div></div>`;return}
+ const owned=me().owned,lights=owned.find(x=>x.startsWith('l-')),wx=owned.find(x=>x.startsWith('w-'));
+ const sl=POS.map((p,i)=>{const x=t&&t.orn[i],st=`left:${p[0]}%;top:${p[1]}%`;
+  if(!x)return `<div class="slot empty" style="${st}"></div>`;
+  const vis=!x.img||x.ok||x.by===DB.session;
+  return `<div class="slot ${x.fresh?'new':''}" style="${st}"><img src="${vis?(x.img||IMG('ornaments/'+x.o)):IMG('icons/lock')}">${x.img&&!x.ok?'<span class="pend">⏳</span>':''}</div>`}).join('');
+ const gifts=['#e53935','#3b82f6','#a855f7','#f5b301'].slice(0,owned.includes('g-pack')?4:2).map((c,i)=>`<div class="pres" style="background:${c};${i%2?'right':'left'}:${4+i*8}%;transform:rotate(${i%2?6:-5}deg)"></div>`).join('');
+ const snow=wx?Array.from({length:22},()=>`<i style="left:${Math.random()*100}%;animation-duration:${5+Math.random()*6}s;animation-delay:-${Math.random()*8}s;font-size:${10+Math.random()*12}px">${SHOP.find(s=>s[0]===wx)[4]}</i>`).join(''):'';
+ el.innerHTML=`<div class="tname">${esc(t?t.name:'Your tree')}<small>${mine()?'Your tree':'by '+esc(o.name)} · #${cur.idx+1}${t&&t.pw?' 🔒':''}</small></div><div class="weather">${snow}</div>
+ <div class="stage"><div class="tree ${lights?'lights':''}" style="--c1:${col[0]};--c2:${col[1]};${lights?'--lg:'+SHOP.find(s=>s[0]===lights)[4]:''}"><div class="tier t1"></div><div class="tier t2"></div><div class="tier t3"></div><div class="trunk"></div><img class="topstar" src="${IMG('ornaments/star')}">${sl}${gifts}</div></div>
+ <div class="dock"><button class="nv ${cur.idx>0?'show':''}" onclick="go(-1)">‹</button>
+ ${mine()?'<button class="btn big ghost" disabled style="opacity:1">🌲 This is your tree</button>':`<button class="btn big" onclick="addUI()" ${filled(t)?'disabled':''}>${filled(t)?'Tree is full':'＋ Add ornament'}</button>`}
+ <button class="nv ${filled(t)?'show':''}" onclick="go(1)">›</button></div>`;
+ if(t)t.orn.forEach(x=>delete x.fresh)}
+function go(d){if(d>0&&!filled(owner().trees[cur.idx]))return;cur.idx+=d;treeUI()}
+function makeTreeUI(){let c='Green';
+ modal(`<h2>Make your tree 🌲</h2><input class="inp" id="tn" maxlength="24" placeholder="Tree / community name"><b style="font-size:13px">Colour</b><div class="sw">${Object.entries(COLS).map(([k,v])=>`<button data-c="${k}" class="${k==='Green'?'on':''}" style="background:linear-gradient(${v[0]},${v[1]})"></button>`).join('')}</div>
+ <input class="inp" id="tt" placeholder="Telegram channel link (optional)"><input class="inp" id="tp" placeholder="Private password, 8+ chars (optional)"><button class="btn" style="width:100%" id="mk">Plant it</button>`,m=>{
+ m.querySelectorAll('.sw button').forEach(b=>b.onclick=()=>{c=b.dataset.c;m.querySelectorAll('.sw button').forEach(x=>x.classList.toggle('on',x===b))});
+ m.querySelector('#mk').onclick=()=>{const pw=m.querySelector('#tp').value,tg=m.querySelector('#tt').value.trim();
+  if(pw&&pw.length<8)return toast('Password must be 8+ characters');if(tg&&!/^https:\/\/t\.me\//.test(tg))return toast('Use a https://t.me/ link');
+  me().trees.push({id:'t'+Date.now(),name:m.querySelector('#tn').value.trim()||me().name+'’s tree',col:c,tg,pw,orn:[],ts:Date.now()});save();m.remove();treeUI()}})}
+function addUI(){let sel=null,img=null;const t=owner().trees[cur.idx];
+ modal(`<h2>Hang something 🎄</h2><div class="grid5">${ORN.map((x,i)=>`<button data-i="${i}"><img src="${IMG('ornaments/'+x[0])}" style="width:100%"></button>`).join('')}<button data-i="up"><span class="up">＋</span></button></div><div id="nm" style="font-weight:800;text-align:center;min-height:22px">Choose one</div>
+ <div id="upz" class="hide"><div class="warn">⚠ Your image will be reviewed by a moderator before it shows. Explicit or NSFW content leads to a <b>permanent ban</b>.</div><input type="file" accept="image/*" id="f" class="inp"><label style="font-size:13px;font-weight:700"><input type="checkbox" id="ag"> I agree to the review &amp; the rules</label></div>
+ <button class="btn" style="width:100%;margin-top:12px" id="go">Hang it (+5 XP)</button>`,m=>{
+ m.querySelectorAll('.grid5 button').forEach(b=>b.onclick=()=>{m.querySelectorAll('.grid5 button').forEach(x=>x.classList.toggle('on',x===b));sel=b.dataset.i;m.querySelector('#upz').classList.toggle('hide',sel!=='up');m.querySelector('#nm').textContent=sel==='up'?'Upload your own':ORN[sel][1]});
+ m.querySelector('#f').onchange=e=>{const f=e.target.files[0];if(!f)return;const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=c.height=128;const g=c.getContext('2d');g.beginPath();g.arc(64,64,64,0,7);g.clip();const s=Math.max(128/im.width,128/im.height);g.drawImage(im,64-im.width*s/2,64-im.height*s/2,im.width*s,im.height*s);img=c.toDataURL('image/webp',.7)};im.src=URL.createObjectURL(f)};
+ m.querySelector('#go').onclick=()=>{if(sel===null)return toast('Pick an ornament');
+  const x={by:DB.session};if(sel==='up'){if(!m.querySelector('#ag').checked||!img)return toast('Choose an image and accept the rules');x.img=img;x.ok=0}else x.o=ORN[sel][0];
+  t.orn.push(x);const u=me();u.xp+=5;u.coins+=10;u.given=(u.given||0)+1;const o=owner();if(!o.bot&&o!==u)o.xp+=1;save();m.remove();paintTop(u.xp);treeUI();toast('+5 XP · +10 coins');
+  if(filled(t))setTimeout(()=>{cur.idx=autoForward();treeUI()},1200)}})}
 
 /* ===== trees tab ===== */
-async function othersUI(){const r=await call('list');if(!r)return;const p=P[Math.random()*P.length|0];
- $('#v-others').innerHTML=`<div class="spons" onclick="open44()"><div class="pic">🎁<img src="images/44store/${p[2]}" onerror="this.remove()"><span class="tag">SPONSORED</span></div><div class="inf"><span class="adtag">44 STORE · AD</span><div class="nm">${esc(p[0])}</div><div><span class="old">${fmt(p[1])}</span> <span class="pct">-20%</span></div><div><span class="sale">${fmt(p[1]*.8)}</span></div></div></div>
- <div class="h2" style="margin-bottom:10px">Community trees</div>${r.trees.map(x=>{const[c1,c2]=K.COLS[x.col];return `<div class="row" style="--c1:${c1};--c2:${c2}" onclick="openTree('${x.owner}',${x.locked})"><div class="rav">${x.img?`<img src="${x.img}">`:IM('icons/tree.png','🎄',0)}</div>
-  <div class="nm"><div>${esc(x.name)}</div><small>${AV(x.bg,20)}${esc(x.owner)}${x.hidden?' · 🙈 hidden':''}</small></div>${x.tg?`<a class="tg" href="${esc(x.tg)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${IM('icons/telegram.png','✈️',22)}<span>Telegram</span></a>`:''}${x.locked?'<span>🔒</span>':''}</div>`}).join('')||'<p class="note">No trees yet. Be the first!</p>'}`}
-function openTree(o,locked){if(!locked||o===S.me.name)return setView('tree',{owner:o});
- modal(`<h2>🔒 Private tree</h2><input class="inp" id="pp" type="password" placeholder="Password"><button class="btn" style="width:100%" id="ok">Unlock</button>`,m=>m.querySelector('#ok').onclick=()=>{const pw=m.querySelector('#pp').value;m.remove();setView('tree',{owner:o,pw})})}
-function open44(){const d=document.createElement('div');d.id='store44';d.innerHTML='<iframe src="44.html" title="44 Store"></iframe><button class="x" onclick="this.parentNode.remove()">✕</button>';$('#app').appendChild(d)}
+const fmt=n=>Math.round(n).toLocaleString('en-US')+' IQD';
+function othersUI(){
+ const p=PRODS[Math.floor(Math.random()*PRODS.length)],now=p.p*.8;
+ const all=[];Object.entries(DB.users).forEach(([k,u])=>u.trees.forEach((t,i)=>all.push({k,u,t,i})));all.sort((a,b)=>a.t.ts-b.t.ts);
+ $('#v-others').innerHTML=`<div class="spons" onclick="open44()"><div class="pic"><div class="ph">🎁</div><img src="images/44store/${p.i}" onerror="this.remove()" style="position:absolute;inset:0"><span class="tag">SPONSORED</span></div>
+ <div class="inf"><span class="adtag">44 STORE · AD</span><div class="nm">${esc(p.n)}</div><div class="line"><span class="old">${fmt(p.p)}</span><span class="pct">-20%</span></div><div><span class="sale">${fmt(now)}</span></div><div class="for">This product is for you</div></div></div>
+ <div class="h2" style="margin-bottom:10px">Community trees</div>${all.map((x,n)=>`<div class="row" style="--d:${n};--c1:${COLS[x.t.col][0]};--c2:${COLS[x.t.col][1]}" onclick="openTree('${x.k}',${x.i})"><div class="av"><span>🎄</span></div><div class="nm"><div>${esc(x.t.name)}</div><small><img src="${IMG('ducks/duck'+x.u.duck)}">${esc(x.u.name)}</small></div>${x.t.tg?`<a class="tg" href="${esc(x.t.tg)}" target="_blank" rel="noopener" onclick="event.stopPropagation()"><img src="${IMG('icons/telegram')}">View on Telegram</a>`:''}${x.t.pw?'<span class="lk">🔒</span>':''}</div>`).join('')}`}
+function openTree(k,i){const t=DB.users[k].trees[i],go=()=>{cur={owner:k,idx:i};setView('tree')};
+ if(!t.pw||k===DB.session)return go();
+ modal(`<h2>🔒 Private tree</h2><input class="inp" id="pp" placeholder="Password"><button class="btn" style="width:100%" id="ok">Unlock</button>`,m=>m.querySelector('#ok').onclick=()=>{if(m.querySelector('#pp').value===t.pw){m.remove();go()}else toast('Wrong password')})}
+function open44(){const d=document.createElement('div');d.id='store44';d.innerHTML='<iframe src="44.html" title="44 Store"></iframe><button class="x" onclick="this.parentNode.remove()">✕</button>';document.body.appendChild(d)}
 
-/* ===== collectibles: 2D images; frame has 4 edges, each spin win turns one edge gold ===== */
-const card=(slug,name,c1,g,lock)=>`<div class="cf ${g>3?'full':''}" style="${[0,1,2,3].map(i=>`--e${i}:${lock?'var(--bd)':g>i?GOLD:c1}`).join(';')}"><div class="ci"><div class="cw">${IM('collectibles/'+slug+'.jpg','🎁',0)}${lock?'<span class="q">?</span>':''}</div><b>${esc(name)}</b></div></div>`;
-async function collUI(){const r=await call('colls');if(!r)return;S.colls=r.colls;const got=r.colls.filter(c=>c.got).length;
- $('#v-coll').innerHTML=`<div class="ctop"><div><div class="h2">Collectibles</div><div class="note">Leave a message on a community's tree to unlock it</div></div><div class="cbig">${got}<span>/${r.colls.length}</span></div></div>
- <div class="cgrid">${r.colls.map((c,i)=>`<div class="cc ${c.got?'':'lock'}" onclick="collView(${i})">${card(c.slug,c.name,K.COLS[c.col][0],c.gold,!c.got)}${c.gold?`<span class="badge">✦ ${c.gold}/4</span>`:''}</div>`).join('')}</div>
- ${r.colls.length?'':'<p class="note">No registered communities have a tree yet.</p>'}<p class="note" style="margin-top:14px;text-align:center">Spin the wheel to turn collectible edges gold 🎡</p>`}
-function collView(i){const c=S.colls[i],c2=K.COLS[c.col][1];
- modal(`<div style="text-align:center"><h2>${esc(c.name)}</h2><div style="width:190px;margin:10px auto">${card(c.slug,c.name,K.COLS[c.col][0],c.gold,!c.got)}</div>
- ${c.got?`<div class="task">✅ Unlocked${c.mine?' · your own community':''}${c.gold?` · ✦ ${c.gold}/4 gold edges`:''}</div>`:`<div class="task">Comment on <b style="color:${c2}">${esc(c.name)}</b>'s tree</div><button class="btn" style="width:100%" onclick="this.closest('.mask').remove();openTree('${c.owner}',${c.locked})">Go to tree</button>`}</div>`)}
+/* ===== collectibles (3D) ===== */
+let raf,R3;
+function stop3d(){cancelAnimationFrame(raf)}
+function geo(g){return {oct:()=>new THREE.OctahedronGeometry(1.3),box:()=>new THREE.BoxGeometry(1.7,1.7,1.7),sph:()=>new THREE.SphereGeometry(1.2,32,24),knot:()=>new THREE.TorusKnotGeometry(.9,.32,100,16),ico:()=>new THREE.IcosahedronGeometry(1.3),tor:()=>new THREE.TorusGeometry(1.1,.38,20,50)}[g]()}
+function mesh(c,gold,dark){return new THREE.Mesh(geo(c.g),new THREE.MeshStandardMaterial({color:dark?0x111111:gold?0xffc400:c.c,metalness:gold?1:.55,roughness:gold?.18:.3}))}
+function scene3(c,gold,dark,w,h){const s=new THREE.Scene(),cam=new THREE.PerspectiveCamera(45,w/h,.1,50);cam.position.z=4.4;s.add(new THREE.AmbientLight(0xffffff,.75));const l=new THREE.DirectionalLight(0xffffff,1.1);l.position.set(3,4,5);s.add(l);const m=mesh(c,gold,dark);m.rotation.set(.4,.6,0);s.add(m);return{s,cam,m}}
+function thumb(c,gold,dark){if(!window.THREE)return'';try{R3=R3||new THREE.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});R3.setSize(180,180);const{s,cam}=scene3(c,gold,dark,180,180);R3.render(s,cam);return R3.domElement.toDataURL()}catch(e){return''}}
+const has=(u,c)=>(u.given||0)>=c.need;
+function collUI(){const u=me(),got=COLL.filter(c=>has(u,c)).length;
+ $('#v-coll').innerHTML=`<div class="coll-top"><div><div class="h2">Collectibles</div><div class="note">Decorate other trees to unlock more</div></div><div class="coll-big">${got}<span style="font-size:18px;color:var(--text3)">/${COLL.length}</span></div></div>
+ <div class="cgrid">${COLL.map((c,i)=>{const o=has(u,c),g=u.gold.includes(c.id);return `<div class="cc r-${c.r} ${o?'':'lock'}" style="--d:${i}" onclick="${o?`view3d('${c.id}')`:'taskGo()'}"><div class="cf"><div class="ci"><img src="${thumb(c,g,!o)}"><b>${o?c.n:c.need+' trees to go'}</b></div></div>${o?'':'<div class="q">?</div>'}${g?'<span class="badge g">✦ GOLD</span>':''}</div>`}).join('')}</div>
+ <p class="note" style="margin-top:14px;text-align:center">Win golden versions on the spin wheel 🎡</p>`}
+function taskGo(){setView('others');toast('Decorate other trees to unlock')}
+function view3d(id){const c=COLL.find(x=>x.id===id),g=me().gold.includes(id);
+ modal(`<div class="rar r-${c.r}" style="color:var(--rc2)">${c.r}${g?' · gold':''}</div><h2>${c.n}</h2><div id="cv3"></div><p class="note" style="text-align:center;margin-top:8px">Drag to rotate</p>`,m=>{
+  const el=m.querySelector('#cv3'),W=el.clientWidth,H=260;if(!window.THREE)return;const r=new THREE.WebGLRenderer({antialias:true,alpha:true});r.setSize(W,H);el.appendChild(r.domElement);
+  const{s,cam,m:o}=scene3(c,g,false,W,H);let dn=0,lx=0,ly=0,vx=.012,vy=0;
+  r.domElement.onpointerdown=e=>{dn=1;lx=e.clientX;ly=e.clientY};addEventListener('pointerup',()=>dn=0);
+  r.domElement.onpointermove=e=>{if(dn){vx=(e.clientX-lx)*.01;vy=(e.clientY-ly)*.01;lx=e.clientX;ly=e.clientY}};
+  (function a(){o.rotation.y+=vx;o.rotation.x+=vy;if(!dn){vx+=(.012-vx)*.03;vy*=.95}r.render(s,cam);m.isConnected&&requestAnimationFrame(a)})()})}
 
-/* ===== store / free spin / settings (tree tab, top-right stack) ===== */
-function storeUI(){modal(`<h2>🛍 Store</h2>${SH.map(s=>`<div class="item">${IM('shop/'+s[0]+'.jpg',s[3],56,'sq')}<b>${s[1]}<small>${s[2]}</small></b><button class="btn" data-id="${s[0]}">${S.me.owned.includes(s[0])?'Owned':K.SHOP[s[0]]+' 🪙'}</button></div>`).join('')}`,m=>m.querySelectorAll('[data-id]').forEach(b=>b.onclick=async()=>{
- if(S.me.owned.includes(b.dataset.id))return;const r=await call('buy',{id:b.dataset.id});if(r){b.textContent='Owned';toast('Added to your scene!');if(S.v==='tree')treeUI()}}))}
+/* ===== store / spin / settings ===== */
+function storeUI(){const u=me();
+ modal(`<h2>🛍 Store</h2>${SHOP.map(s=>`<div class="item"><b>${s[1]}<small>${s[2]==='bg'?'Needs moderator approval':s[2]==='light'?'Lights for all your trees':s[2]==='weather'?'Weather on all your trees':'Extra presents under the tree'}</small></b><button class="btn" data-id="${s[0]}">${u.owned.includes(s[0])?'Owned':s[3]+' 🪙'}</button></div>`).join('')}`,m=>m.querySelectorAll('[data-id]').forEach(b=>b.onclick=()=>{
+ const s=SHOP.find(x=>x.id===b.dataset.id||x[0]===b.dataset.id);if(u.owned.includes(s[0]))return;if(u.coins<s[3])return toast('Not enough coins');
+ u.coins-=s[3];if(s[2]==='bg')toast('Background upload comes in phase 2 (moderated)');else{u.owned.push(s[0]);toast(s[1]+' unlocked!');b.textContent='Owned'}save();paintTop(u.xp);if(V==='tree')treeUI()}))}
+function wheelSVG(){const n=WHEEL.length,cols=['#f5b301','#22c55e','#e53935','#a855f7','#3b82f6','#ff8f00','#14b8a6','#64748b'];let p='';
+ WHEEL.forEach((w,i)=>{const a0=(i/n)*6.2832-1.5708,a1=((i+1)/n)*6.2832-1.5708,x=a=>50+46*Math.cos(a),y=a=>50+46*Math.sin(a),m=(a0+a1)/2;
+  p+=`<path d="M50 50L${x(a0)} ${y(a0)}A46 46 0 0 1 ${x(a1)} ${y(a1)}Z" fill="${w[1]==='g'?'#ffc400':cols[i]}" stroke="#fff" stroke-width=".8"/><text class="wl" text-anchor="middle" transform="translate(${50+30*Math.cos(m)} ${50+30*Math.sin(m)}) rotate(${m*57.3+90})">${w[0]==='GOLD'?'✦ GOLD':w[0]==='0'?'TRY':'🪙'+w[0]}</text>`});
+ for(let i=0;i<16;i++){const a=i/16*6.2832;p+=`<circle class="bulb b${i%2}" cx="${50+48.2*Math.cos(a)}" cy="${50+48.2*Math.sin(a)}" r="1.4" fill="#fff6b0"/>`}
+ return `<svg viewBox="0 0 100 100">${p}<circle cx="50" cy="50" r="7" fill="#fff" stroke="#ddd"/><text x="50" y="53" text-anchor="middle" font-size="8">🎄</text></svg>`}
 let rot=0;
-function spinUI(){modal(`<h2 style="text-align:center">🎡 Free spin every 6 hours</h2><div class="ww"><div class="ptr">▼</div><div class="wheel" id="wh" style="background:conic-gradient(${WC.map((c,i)=>`${c} ${i*45}deg ${i*45+45}deg`).join(',')})">${K.WHEEL.map((w,i)=>`<span style="transform:translate(-50%,-50%) rotate(${i*45+22.5}deg) translateY(calc(var(--R)*-1))">${w==='G'?'✦ GOLD':'🪙'+w}</span>`).join('')}</div></div>
- <p style="text-align:center;font-weight:700;margin-bottom:10px">Win coins or a golden edge on one of your collectibles</p><button class="btn" style="width:100%" id="sp">Spin</button>`,m=>{
-  const b=m.querySelector('#sp');let busy=0;const tk=()=>{if(!m.isConnected)return clearInterval(iv);if(busy)return;const l=S.me.spunAt+K.SPIN_MS-Date.now();b.disabled=l>0;b.textContent=l>0?'Next spin in '+hms(l):'Spin — FREE'},iv=setInterval(tk,1e3);tk();
-  b.onclick=async()=>{const r=await call('spin',{},1);if(!r)return;busy=1;b.disabled=true;rot+=360*6+(360-(r.seg+.5)*45)-(rot%360);$('#wh').style.transform=`rotate(${rot}deg)`;
-   setTimeout(()=>{S.me=r.me;paintTop();busy=0;tk();r.slug?(m.remove(),goldUI(r)):toast(r.msg)},5200)}})}
-async function goldUI(r){const cl=await call('colls'),c=cl&&cl.colls.find(x=>x.slug===r.slug),c1=c?K.COLS[c.col][0]:'#2e9d4a';
- const m=modal(`<div style="text-align:center"><h2>✨ Golden edge!</h2><div class="gw" style="width:170px;margin:14px auto">${card(r.slug,r.name,c1,r.n-1,0)}</div><div class="task">${esc(r.name)} · ${r.n}/4 edges</div></div>`);
- setTimeout(()=>{const f=m.querySelector('.cf');if(!f)return;f.style.setProperty('--e'+(r.n-1),GOLD);if(r.n>3)f.classList.add('full')},800)}
-function settingsUI(){modal(`<h2>⚙️ Settings</h2><p style="font-weight:700;margin-bottom:12px">Signed in as <b>${esc(S.me.name)}</b></p><b style="font-size:13px">Avatar background</b><div class="sw">${swatches(BGS,S.me.bg)}</div>
- <p class="note" style="margin-bottom:12px">Community image, Telegram link and privacy live in the Trees tab → “My community”.</p><button class="btn" style="width:100%" onclick="this.closest('.mask').remove();logout()">Log out</button>`,m=>pickSw(m,c=>call('profile',{bg:c})))}
-Promise.resolve(typeof READY!=='undefined'?READY:0).then(init);
+function spinUI(){const u=me();
+ modal(`<h2 style="text-align:center">🎡 Spin the wheel</h2><div class="wheel-wrap"><div class="ptr">▼</div><div class="wheel" id="wh">${wheelSVG()}</div></div><p style="text-align:center;font-weight:700;margin-bottom:10px">50 🪙 per spin · coins or a golden collectible</p><button class="btn" style="width:100%" id="sp">Spin</button>`,m=>{
+ m.querySelector('#sp').onclick=function(){if(u.coins<50)return toast('Need 50 coins');u.coins-=50;paintTop(u.xp);this.disabled=true;
+  const n=WHEEL.length,seg=Math.floor(Math.random()*n);rot+=360*6+(360-(seg+.5)*360/n)-(rot%360);$('#wh').style.transform=`rotate(${rot}deg)`;
+  setTimeout(()=>{const w=WHEEL[seg][1];if(w==='g'){const pool=COLL.filter(c=>has(u,c)&&!u.gold.includes(c.id));if(pool.length){const c=pool[Math.floor(Math.random()*pool.length)];u.gold.push(c.id);toast('✨ Golden '+c.n+'!')}else{u.coins+=100;toast('+100 coins (unlock a collectible for gold!)')}}else if(w){u.coins+=w;toast(`+${w} coins!`)}else toast('So close! Try again');
+   save();paintTop(u.xp);this.disabled=false},5200)}})}
+function settingsUI(){modal(`<h2>⚙️ Settings</h2><p style="font-weight:700;margin-bottom:12px">Signed in as <b>${esc(me().name)}</b></p><button class="btn ghost" style="width:100%;margin-bottom:8px" onclick="if(confirm('Reset all demo data?')){localStorage.removeItem('${KEY}');location.reload()}">Reset demo data</button><button class="btn" style="width:100%" onclick="logout()">Log out</button>`)}
 
+if(DB.session&&me())boot();else authUI();
 </script></body></html>
