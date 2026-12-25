@@ -132,16 +132,44 @@ header b{min-width:0;overflow:hidden;white-space:nowrap}
 .got{gap:12px;padding:12px}.got .sc{width:68px;flex:none}.got .s-bar{display:none}.got .s-art{font-size:30px}.got .sface{border-radius:14px;padding:3px}.got .aura{inset:-2px;filter:blur(5px)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
+:root{--hdr:66px;--nav:90px}
+
 .row img.av{width:46px;height:46px;border-radius:50%;flex:none}.tiles img{width:100%;height:100%;object-fit:cover;border-radius:10px}
 .tiles.a5,.tiles.c5{grid-template-columns:repeat(5,1fr)}.tiles span{padding:3px}
 .chk{display:flex;gap:10px;align-items:center;text-align:left;font-size:13.5px;margin:8px 0}.chk input{width:20px;height:20px;accent-color:var(--blue)}
 .s-art img{width:100%;height:100%;object-fit:cover;display:block}.s-art:has(img){font-size:0}
 .ico img{width:100%;height:100%;border-radius:14px;display:block}.play{position:absolute;right:3px;bottom:2px;font-size:11px;font-style:normal;color:#fff;text-shadow:0 0 3px #000}
 .scene .o.m{overflow:visible}.row small{color:#8f9a92;font-weight:700}
+
+#app.tm{padding:10px 10px 0;max-width:none;overflow:hidden}
+.scene.full{width:100%;max-width:520px;height:calc(100dvh - var(--hdr) - var(--nav) - 18px);aspect-ratio:auto;margin:0 auto;border-radius:26px}
+.scene.night{background:#070d2b}.scene.day{background:#6fc1ff}
+.stitle{position:absolute;top:14px;left:56px;right:56px;text-align:center;z-index:3;pointer-events:none;font-size:21px;line-height:1.2;color:#fff;text-shadow:0 2px 10px #000a}
+.stitle small{display:block;font-size:12px;font-weight:800;opacity:.9;margin-top:2px}
+.scene.day .stitle{color:#14231a;text-shadow:0 1px 8px #fffc}
+.copyb{position:absolute;top:10px;right:10px;z-index:4;width:44px;height:44px;border-radius:14px;border:2px solid #fff;background:#ffffffe0;padding:0;font-size:19px;color:#14231a;box-shadow:0 3px 12px #0003}
+.sbar{position:absolute;left:12px;right:12px;bottom:40px;z-index:4;display:flex;gap:10px;align-items:center}
+.sbar .btn{flex:1;margin:0;padding:12px;box-shadow:0 6px 18px #0005}
+.sbar .nv{width:54px;height:54px;flex:none;border-radius:16px;font-size:28px;padding:0;background:var(--blue);color:#fff;border:3px solid #fff;box-shadow:0 4px 14px #00a51f88}.sbar .nv:disabled{opacity:.35}
+.scene .o.g{width:48px;height:48px;background:none;box-shadow:none}.scene .o.g img{border:0;border-radius:0;object-fit:contain;filter:drop-shadow(0 3px 6px #0008)}
+.nm{flex:1;min-width:0;text-align:left;display:flex;align-items:center;gap:6px;overflow:hidden}.nm b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nm small{flex:none;background:#e3f4e6;color:#087a1a;border-radius:8px;padding:1px 7px;font-size:11px;font-weight:900}
+.tg{gap:6px;padding:8px 12px 8px 10px;font-size:12px;flex:none;border-radius:14px}.tg svg{width:20px;height:20px;flex:none}
+.sep{display:flex;align-items:center;gap:12px;margin:22px 4px 8px;color:#8f9a92;font-weight:900;font-size:12px;text-transform:uppercase;letter-spacing:.1em}.sep:before,.sep:after{content:'';flex:1;height:2px;background:var(--line);border-radius:2px}
+.cdesc{font-size:12.5px;font-weight:700;color:#6b7a70;line-height:1.3}
+.cd{display:flex;gap:8px;justify-content:center;margin:10px 0}.cdb{min-width:62px;border-radius:14px;padding:9px 4px;background:linear-gradient(160deg,#0b1535,#20337a);color:#fff}.cdb b{display:block;font-size:24px;font-variant-numeric:tabular-nums;line-height:1.1}.cdb small{font-size:11px;opacity:.8}
+dialog.cv{background:transparent;border:0;box-shadow:none;width:min(92vw,400px);padding:0;overflow:visible}dialog.cv::backdrop{background:#050a08e6}
+.flipwrap{perspective:1000px;margin:10px 0 14px;touch-action:none}.flipper{position:relative;aspect-ratio:1;transform-style:preserve-3d;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.ff{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}.ff .sc{width:100%;height:100%}
+.ff.front:after{content:'';position:absolute;inset:0;border-radius:20px;pointer-events:none;background:radial-gradient(circle at var(--mx,50%) var(--my,25%),#ffffff66,transparent 55%);mix-blend-mode:screen}
+.ff.back{transform:rotateY(180deg);border-radius:20px;background:linear-gradient(150deg,var(--rg),var(--rc) 42%,var(--rc2));padding:10px;box-shadow:0 0 40px var(--rc)}
+.bk{height:100%;border-radius:14px;background:#0b1018;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:18px;text-align:center}
+.bk h3{margin:0;font-size:24px}.bk p{margin:0;color:#dfe6e1;font-size:15px}.bk small{color:#8f9a92;font-weight:800}.rar{text-transform:uppercase;letter-spacing:.12em;font-size:11px;font-weight:900;color:var(--rg);border:2px solid var(--rc);border-radius:10px;padding:2px 10px}
+#ed{margin:8px 0}#ed canvas{width:100%;max-width:300px;aspect-ratio:1;border-radius:16px;border:3px solid var(--line);touch-action:none;display:block;margin:auto;background:#0b1018}#ed input[type=range]{width:100%;max-width:300px;padding:0;border:0;accent-color:var(--blue)}
 </style></head><body>
 <div id="defs"></div><header><b>🎄 My Tree</b><span id="coins"></span><div class="hb"><button onclick="menu()" aria-label="Settings">⚙️</button><button id="hw" onclick="wheelSheet()" aria-label="Spinner" style="display:none">🎡</button><button id="hs" onclick="storeSheet()" aria-label="Store" style="display:none">🛒</button></div></header>
 <div id="toast" popover="manual"></div><main id="app"></main>
-<nav><button data-t="collect"><span>🎁</span>Collect</button><button class="mid" data-t="tree"><span>🎄</span>Tree</button><button data-t="people"><span>👥</span>People</button></nav>
+<nav><button data-t="collect"><span>🎁</span>Collect</button><button class="mid" data-t="tree"><span>🎄</span>Tree</button><button data-t="people"><span>🌲</span>Trees</button></nav>
 <dialog id="dlg"></dialog>
 <script>
 const COIN='<svg class="coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#f59e0b"/><circle cx="12" cy="12" r="8.6" fill="#ffd54a"/><text x="12" y="16.4" text-anchor="middle" font-size="12" font-weight="900" fill="#a16207">$</text></svg>';
@@ -234,9 +262,9 @@ function wheelSvg(){
 
 const COL=['#2e7d4f','#14532d','#4a9d5b','#2a9d8f','#3a6ea5','#7b4f9d','#d46a9e','#c8323c','#d9a520','#dfe8ee'];
 const UPN={snow:['Snowfall','Heavy snow drifts over your tree'],gifts:['Gift boxes','Presents pile up next to you'],star:['Gold star','A shiny star for the top'],lights:['Twinkle lights','Warm lights that glow and blink'],man:['Snowman','A friend to stand beside your tree']};
-const PRIZE=[5,10,15,100,5,20,10,25];
+const TG='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg>';
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-let CFG={emoji:['🔴','⭐','🔔','🍬','❄️','🧦','🎀'],upgrades:{snow:30,gifts:40,star:50,lights:60,man:80},unlockAt:''},ME=null,tab='tree',turn=0,busy=false,spinReadyAt=0,wt,tt,lastKey='';
+let CFG={emoji:['🔴','⭐','🔔','🍬','❄️','🧦','🎀'],upgrades:{snow:30,gifts:40,star:50,lights:60,man:80},unlockAt:'2027-01-01T00:00:00+03:00'},ME=null,tab='tree',turn=0,busy=false,spinReadyAt=0,wt,tt,lastKey='',srvOff=0,T=null,COLL=[];
 const unl=()=>{try{return JSON.parse(localStorage.getItem('unl')||'{}')}catch{return{}}};
 async function api(path,body){
   const o={headers:{'x-unlocks':Object.values(unl()).join(',')}};
@@ -250,49 +278,70 @@ function toast(m){const t=$('#toast');t.textContent=m;if(t.matches(':popover-ope
 const tiles=(name,items,sel,cls='')=>`<div class="tiles ${cls}">${items.map(([v,h,c])=>`<label><input type="radio" name="${name}" value="${v}" ${v==sel?'checked':''}><span style="${c?'background:'+c:''}">${h}</span></label>`).join('')}</div>`;
 const picked=n=>$(`input[name=${n}]:checked`)?.value;
 const val=id=>$('#'+id).value.trim();
+const dlg=$('#dlg');dlg.addEventListener('close',()=>{dlg.className=''});dlg.addEventListener('click',e=>{if(e.target===dlg&&dlg.className==='cv')dlg.close()});
 function ask(html,ok,label='OK'){
-  const d=$('#dlg');d.innerHTML=html+`<div class="two"><button class="btn sec" id="no">Cancel</button><button class="btn" id="ok">${label}</button></div>`;
+  const d=$('#dlg');d.className='';d.innerHTML=html+`<div class="two"><button class="btn sec" id="no">Cancel</button><button class="btn" id="ok">${label}</button></div>`;
   $('#no').onclick=()=>d.close();
   $('#ok').onclick=async()=>{const b=$('#ok');b.disabled=true;let err;try{err=await ok()}catch(e){err=e.message}b.disabled=false;if(err)toast(err);else d.close()};
   if(!d.open)d.showModal();
 }
-function sheet(html){const d=$('#dlg');d.innerHTML=html+'<button class="btn sec" id="no">Close</button>';$('#no').onclick=()=>d.close();if(!d.open)d.showModal()}
+function sheet(html){const d=$('#dlg');d.className='';d.innerHTML=html+'<button class="btn sec" id="no">Close</button>';$('#no').onclick=()=>d.close();if(!d.open)d.showModal()}
 const setCoins=()=>{$('#coins').innerHTML=COIN+(ME?.coins||0);['hw','hs'].forEach(i=>$('#'+i).style.display=ME?'':'none')};
 function theme(d){document.documentElement.dataset.theme=d?'dark':'';try{localStorage.setItem('treeTheme',d?'1':'')}catch{}}
 try{theme(localStorage.getItem('treeTheme')==='1')}catch{}
-const unlockLabel=()=>new Date(CFG.unlockAt).toLocaleDateString(undefined,{day:'numeric',month:'long'});
+const nowS=()=>Date.now()+srvOff;
+const msLeft=()=>Math.max(0,new Date(CFG.unlockAt).getTime()-nowS());
+const unlockLabel=()=>new Date(CFG.unlockAt).toLocaleDateString(undefined,{day:'numeric',month:'long',year:'numeric'});
+function cdHTML(){const t=msLeft(),b=(n,l,id)=>`<div class="cdb"><b id="${id}">${String(n).padStart(2,'0')}</b><small>${l}</small></div>`;
+  return`<div class="cd">${b(Math.floor(t/864e5),'days','cd-d')}${b(Math.floor(t%864e5/36e5),'hours','cd-h')}${b(Math.floor(t%36e5/6e4),'min','cd-m')}${b(Math.floor(t%6e4/1e3),'sec','cd-s')}</div>`}
+let cdt;function startCd(){clearInterval(cdt);cdt=setInterval(()=>{
+  const t=msLeft();if(!$('#cd-s')||!$('#dlg').open)return clearInterval(cdt);
+  if(t<=0){clearInterval(cdt);$('#dlg').close();render();return}
+  const p=n=>String(n).padStart(2,'0');$('#cd-d').textContent=p(Math.floor(t/864e5));$('#cd-h').textContent=p(Math.floor(t%864e5/36e5));$('#cd-m').textContent=p(Math.floor(t%36e5/6e4));$('#cd-s').textContent=p(Math.floor(t%6e4/1e3))},1000)}
+function setVars(){const r=document.documentElement.style;r.setProperty('--hdr',$('header').offsetHeight+'px');r.setProperty('--nav',$('nav').offsetHeight+'px')}
 
 // ---------- routing ----------
 function parse(){const h=location.hash.slice(1),m=h.match(/^t\/(\d+)(?:\/(\d+))?$/);
   if(m)return{tab:'tree',no:+m[1],page:+(m[2]||1)};if(h==='collect')return{tab:'collect'};if(h==='people')return{tab:'people'};
-  return{tab:'tree',no:ME?ME.no:0,page:1}}
+  return{tab:'tree',no:ME?.no||0,page:1}}
 function go(h){if(location.hash==='#'+h)render();else location.hash=h}
-function show(html,key){const a=$('#app');a.innerHTML=html;if(key!==lastKey){lastKey=key;a.classList.remove('in');void a.offsetWidth;a.classList.add('in')}}
+function show(html,key,cls=''){const a=$('#app');a.className=cls;a.innerHTML=html;if(key!==lastKey){lastKey=key;a.classList.remove('in');void a.offsetWidth;a.classList.add('in')}}
 async function render(){
-  const r=parse();tab=r.tab;snowTok++;
+  const r=parse();tab=r.tab;snowTok++;setVars();
   document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===tab));
   try{
     if(tab==='collect')await collectView();else if(tab==='people')await peopleView();else await treeView(r.no,r.page);
   }catch(e){show(`<h2>Oops</h2><p>${esc(e.message)}</p><button class="btn" onclick="render()">Try again</button>`,'err')}
 }
-async function loadMe(){const d=await api('/api/auth');ME=d.me;Object.assign(CFG,d.config);if(ME)spinReadyAt=performance.now()+ME.spinLeftMs;setCoins()}
+async function loadMe(){const d=await api('/api/auth');ME=d.me;Object.assign(CFG,d.config);srvOff=(d.serverTime||Date.now())-Date.now();if(ME)spinReadyAt=performance.now()+ME.spinLeftMs;setCoins()}
 
-// ---------- accounts ----------
+// ---------- accounts & trees ----------
 const avTiles=sel=>tiles('av',[1,2,3,4,5].map(i=>[i,`<img src="/img/avatars/${i}.png" alt="">`]),sel,'a5');
+const colTiles=sel=>tiles('c',COL.map((c,i)=>[i,`<img src="/img/colors/${i+1}.png" alt="">`]),sel,'c5');
 function authDialog(mode='login',why=''){
   const reg=mode==='register';
-  ask(`<h3>${reg?'Create your tree':'Log in'}</h3>${why?`<p class="note">${esc(why)}</p>`:''}<input id="u" placeholder="Username" maxlength="20" autocomplete="username"><input id="p" type="password" placeholder="Password" autocomplete="${reg?'new-password':'current-password'}">
+  ask(`<h3>${reg?'Create your account':'Log in'}</h3>${why?`<p class="note">${esc(why)}</p>`:''}<input id="u" placeholder="Username" maxlength="20" autocomplete="username"><input id="p" type="password" placeholder="Password" autocomplete="${reg?'new-password':'current-password'}">
   ${reg?`<p>Pick a picture</p>${avTiles(1)}`:''}<p><button class="btn sec" id="sw">${reg?'I already have an account':'Create a new account'}</button></p>`,async()=>{
     const u=val('u'),p=$('#p').value;if(!u||!p)return'Enter a username and a password.';
     const d=await api('/api/auth',reg?{action:'register',username:u,password:p,avatar:+picked('av')}:{action:'login',username:u,password:p});
-    ME=d.me;spinReadyAt=performance.now()+ME.spinLeftMs;setCoins();go(`t/${ME.no}/1`);toast(reg?'Welcome! Your tree is ready.':'Welcome back!');
-  },reg?'Create':'Log in');
+    ME=d.me;spinReadyAt=performance.now()+ME.spinLeftMs;setCoins();
+    if(ME.no)go(`t/${ME.no}/1`);else{go('');if(tab!=='tree'||parse().no===0)render()}
+    toast(reg?'Welcome! Now create your tree.':'Welcome back!');
+  },reg?'Create account':'Log in');
   $('#sw').onclick=()=>authDialog(reg?'login':'register',why);
+}
+function createTreeDialog(){
+  if(!ME)return authDialog('register','Create an account first.');
+  ask(`<h3>Create your tree</h3><input id="n" value="${esc(ME.username)}" maxlength="30" placeholder="Tree name"><p>Tree color</p>${colTiles(0)}`,async()=>{
+    const d=await api('/api/me',{action:'createTree',treeName:val('n'),color:+picked('c')});
+    ME=d.me;setCoins();go(`t/${ME.no}/1`);toast('Your tree is ready!');
+  },'Create tree');
 }
 function settings(){
   if(!ME)return authDialog('register');
+  if(!ME.no)return createTreeDialog();
   ask(`<h3>Edit your tree</h3><input id="n" value="${esc(ME.treeName)}" maxlength="30" placeholder="Tree name"><p>Picture</p>${avTiles(ME.avatar)}
-  <p>Tree color</p>${tiles('c',COL.map((c,i)=>[i,`<img src="/img/colors/${i+1}.png" alt="">`]),ME.color,'c5')}
+  <p>Tree color</p>${colTiles(ME.color)}
   <input id="tg" placeholder="https://t.me/yourname" value="${esc(ME.tg)}">
   <input id="l" type="password" placeholder="${ME.locked?'New lock password (empty = keep)':'Lock password (empty = open)'}">
   <label class="chk"><input type="checkbox" id="h" ${ME.hide?'checked':''}> Hide my name and picture while locked</label>
@@ -303,34 +352,47 @@ function settings(){
 }
 function menu(){
   const dark=document.documentElement.dataset.theme==='dark';
-  sheet(`<h3>Settings</h3><button class="btn sec" onclick="$('#dlg').close();settings()">${ME?'Edit my tree':'Create or log in'}</button>
+  sheet(`<h3>Settings</h3><button class="btn sec" onclick="$('#dlg').close();settings()">${!ME?'Create account or log in':ME.no?'Edit my tree':'Create my tree'}</button>
   <button class="btn sec" onclick="theme(${!dark});menu()">${dark?'☀️ Light mode':'🌙 Dark mode'}</button>
   ${ME?`<button class="btn sec" onclick="logout()">Log out</button>`:''}`);
 }
-async function logout(){await api('/api/auth',{action:'logout'});ME=null;$('#dlg').close();setCoins();go('');toast('Logged out')}
+async function logout(){await api('/api/auth',{action:'logout'});ME=null;$('#dlg').close();setCoins();go('');render();toast('Logged out')}
 
-// ---------- tree ----------
+// ---------- tree (one full screen, nothing to scroll) ----------
 const spots=[[180,118],[155,152],[208,150],[135,214],[182,196],[228,216],[112,290],[160,268],[206,272],[254,292]];
-let T=null;
 async function treeView(no,page){
-  if(!no){show(`<h2>How about you create a tree?</h2><button class="btn" onclick="authDialog('register')">Create my tree</button><p><button class="btn sec" onclick="authDialog('login')">I already have one</button></p>`,'none');return}
+  if(!no){
+    if(!ME)show(`<h2>Welcome!</h2><p>Create an account to decorate trees and collect gifts.</p><button class="btn" onclick="authDialog('register')">Create an account</button><p><button class="btn sec" onclick="authDialog('login')">I already have one</button></p>`,'welcome');
+    else show(`<h2>How about you create a tree?</h2><p>Your account is ready. Give your tree a name and a color.</p><button class="btn" onclick="createTreeDialog()">Create my tree</button>`,'notree');
+    return;
+  }
   show('<p class="note">Loading…</p>','load');
   let d;try{d=await api(`/api/trees?no=${no}&page=${page}`)}catch(e){if(e.status===404)return show(`<h2>This tree does not exist.</h2>`,'nf');throw e}
   T=d;const t=d.tree;
   if(d.locked)return show(`<h2>🔒 ${t.hidden?'Tree #'+t.no:esc(t.name)}</h2><p>This tree is locked.</p><button class="btn" onclick="unlockDialog(${t.no})">Enter password</button>`,'lock'+no);
   const mine=t.mine,name=t.hidden?'Tree #'+t.no:t.name,day=isDay();
   const orn=d.ornaments.map((o,i)=>{
-    const m=o.media;let inner;
-    if(m)inner=(m.thumb?`<img src="${esc(m.thumb)}" alt="">`:'<img src="/img/pending.png" alt="">')+(m.type==='video'&&m.thumb?'<i class="play">▶</i>':'');else inner=esc(o.emoji);
-    return`<button class="o${m?' m':''}" style="left:${spots[i][0]/3.6}%;top:${spots[i][1]/4.8}%;animation-delay:-${(i*.45).toFixed(2)}s" onclick="openOrn(${i})">${inner}</button>`}).join('');
+    const m=o.media;let inner,cls='o';
+    if(m){cls+=' m';if(m.gift){cls+=' g';inner='<img src="/img/gift.png" alt="">'}else inner=`<img src="${esc(m.thumb)}" alt="">`+(m.type==='video'?'<i class="play">▶</i>':'')}else inner=esc(o.emoji);
+    return`<button class="${cls}" data-x="${spots[i][0]}" data-y="${spots[i][1]}" style="animation-delay:-${(i*.45).toFixed(2)}s" onclick="openOrn(${i})">${inner}</button>`}).join('');
   const bg=`<image href="/img/bg-${day?'day':'night'}.png" width="360" height="480" preserveAspectRatio="xMidYMid slice"/>`;
-  const arrows=d.pages>1?`<div class="arrows sar"><button ${d.page<2?'disabled':''} onclick="go('t/${t.no}/${d.page-1}')" aria-label="Previous side">‹</button><button ${d.page>=d.pages?'disabled':''} onclick="go('t/${t.no}/${d.page+1}')" aria-label="Next side">›</button></div>`:'';
-  show(`<h2>${mine?'This is your tree':esc(name)+"'s tree"}</h2>
-  <div class="scene"><svg viewBox="0 0 360 480" aria-hidden="true">${sceneSvg({color:COL[t.color],up:t.up},day,bg)}</svg>${t.up.includes('snow')?'<canvas id="snowc"></canvas>':''}${orn}${arrows}</div>
-  <p>${d.pages>1?`Side ${d.page} of ${d.pages}`:'&nbsp;'}</p>
-  <div class="two"><button class="btn" onclick="hang()">Hang something</button><button class="btn sec" onclick="copyLink()">Copy link</button></div>`,'t'+no+'-'+d.page);
-  startSnow();
+  const prev=d.pages>1?`<button class="nv" ${d.page<2?'disabled':''} onclick="go('t/${t.no}/${d.page-1}')" aria-label="Previous side">‹</button>`:'';
+  const next=d.pages>1?`<button class="nv" ${d.page>=d.pages?'disabled':''} onclick="go('t/${t.no}/${d.page+1}')" aria-label="Next side">›</button>`:'';
+  show(`<div class="scene full ${day?'day':'night'}" id="sc"><svg viewBox="0 0 360 480" preserveAspectRatio="xMidYMax meet" aria-hidden="true">${sceneSvg({color:COL[t.color],up:t.up},day,bg)}</svg>
+  ${t.up.includes('snow')?'<canvas id="snowc"></canvas>':''}${orn}
+  <div class="stitle"><b>${mine?'This is your tree':esc(name)+"'s tree"}</b>${d.pages>1?`<small>Side ${d.page} of ${d.pages}</small>`:''}</div>
+  <button class="copyb" onclick="copyLink()" aria-label="Copy link">🔗</button>
+  <div class="sbar">${prev}<button class="btn" onclick="hang()">Hang something</button>${next}</div></div>`,'t'+no+'-'+d.page,'tm');
+  layoutTree();startSnow();
 }
+function layoutTree(){
+  const sc=$('#sc');if(!sc)return;
+  const avail=Math.min($('#app').clientWidth-20,520),H=sc.clientHeight;
+  sc.style.width=(H<avail*4/3?Math.round(H*.75):avail)+'px';
+  const W=sc.clientWidth,s=Math.min(W/360,H/480),ox=(W-360*s)/2,oy=H-480*s;
+  sc.querySelectorAll('.o').forEach(b=>{b.style.left=(ox+b.dataset.x*s)+'px';b.style.top=(oy+b.dataset.y*s)+'px'});
+}
+let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{setVars();if($('#sc')){layoutTree();startSnow()}},150)});
 function copyLink(){navigator.clipboard.writeText(location.href).then(()=>toast('Link copied'),()=>toast('Copy the link from the address bar.'))}
 function unlockDialog(no){
   ask(`<h3>🔒 Locked tree</h3><input id="p" type="password" placeholder="Tree password">`,async()=>{
@@ -341,53 +403,95 @@ function unlockDialog(no){
 function openOrn(i){
   const o=T.ornaments[i],m=o.media;let media='',note='';
   if(m){
-    if(m.url)media=m.type==='video'?`<video class="bigm" src="${esc(m.url)}" poster="${esc(m.thumb||'')}" controls playsinline preload="metadata"></video>`:`<img class="bigm" src="${esc(m.url)}" alt="">`;
-    else media='<img class="bigm" style="max-width:120px;margin:auto" src="/img/pending.png" alt="">';
-    if(m.pending)note=`<p class="note">${o.mine?'Waiting for moderator approval. Only you can see it for now.':'This picture is waiting for moderator approval.'}</p>`;
+    if(m.gift)media='<img class="bigm" style="max-width:150px;margin:6px auto" src="/img/gift.png" alt="">';
+    else media=m.type==='video'?`<video class="bigm" src="${esc(m.url)}" poster="${esc(m.thumb||'')}" controls playsinline preload="metadata"></video>`:`<img class="bigm" src="${esc(m.url)}" alt="">`;
+    if(o.mine&&m.pending)note='<p class="note">Waiting for moderator approval. Only you can see it for now.</p>';
+    else if(m.gift&&msLeft()<=0)note='<p class="note">A moderator is still checking this picture.</p>';
   }
-  sheet(`<h3>From ${esc(o.by)}</h3>${media}${note}<p>${o.sealed?'🎁 This message unlocks on '+esc(unlockLabel())+'.':esc(o.msg)}</p>`);
+  const sealed=o.sealed||(m&&m.gift&&msLeft()>0);
+  const own=o.mine&&msLeft()>0?`<p class="note">Everyone else can open this gift on ${esc(unlockLabel())}.</p>`:'';
+  const text=o.sealed?`<p>🎁 This gift opens on <b>${esc(unlockLabel())}</b></p>${cdHTML()}`:`<p>${esc(o.msg)}</p>`;
+  sheet(`<h3>From ${esc(o.by)}</h3>${media}${note}${text}${own}`);
+  if(o.sealed)startCd();
 }
+
+// ---------- hanging things (with the square crop editor) ----------
 const ext={'image/jpeg':'jpg','image/png':'png','image/webp':'webp','image/gif':'gif','video/mp4':'mp4','video/webm':'webm','video/quicktime':'mov'};
-let blobLib;
+let blobLib,ED=null;
 async function putBlob(file,name,onp){
   blobLib=blobLib||await import('https://esm.sh/@vercel/blob@3.0.1/client');
   return blobLib.upload(`ornaments/${name}`,file,{access:'public',handleUploadUrl:'/api/upload',headers:{'x-app':'1'},onUploadProgress:p=>onp&&onp(p.percentage)});
 }
-function thumbBlob(file,isV){return new Promise((res,rej)=>{
-  const url=URL.createObjectURL(file),el=document.createElement(isV?'video':'img');
-  const done=()=>{const w=isV?el.videoWidth:el.width,h=isV?el.videoHeight:el.height,m=Math.min(w,h),c=document.createElement('canvas');c.width=c.height=256;
+function videoThumb(file){return new Promise((res,rej)=>{
+  const url=URL.createObjectURL(file),el=document.createElement('video');
+  const done=()=>{const w=el.videoWidth,h=el.videoHeight,m=Math.min(w,h),c=document.createElement('canvas');c.width=c.height=256;
     c.getContext('2d').drawImage(el,(w-m)/2,(h-m)/2,m,m,0,0,256,256);URL.revokeObjectURL(url);c.toBlob(b=>b?res(b):rej(),'image/jpeg',.82)};
-  el.onerror=()=>rej();
-  if(isV){el.muted=true;el.preload='auto';el.onloadeddata=()=>{if(el.duration>.3){el.onseeked=done;el.currentTime=.1}else done()}}else el.onload=done;
-  el.src=url})}
+  el.onerror=()=>rej();el.muted=true;el.preload='auto';el.onloadeddata=()=>{if(el.duration>.3){el.onseeked=done;el.currentTime=.1}else done()};el.src=url})}
+function edGeom(){const S=300,im=ED.im,iw=im.naturalWidth,ih=im.naturalHeight,k=Math.max(S/iw,S/ih)*ED.zoom;
+  let dx=S/2-ED.cx*iw*k,dy=S/2-ED.cy*ih*k;dx=Math.min(0,Math.max(S-iw*k,dx));dy=Math.min(0,Math.max(S-ih*k,dy));
+  ED.cx=(S/2-dx)/(iw*k);ED.cy=(S/2-dy)/(ih*k);return{S,iw,ih,k,dx,dy}}
+function edDraw(){
+  const c=$('#cv');if(!c||!ED)return;const g=c.getContext('2d'),S=300,im=ED.im,iw=im.naturalWidth,ih=im.naturalHeight;
+  g.fillStyle='#0b1018';g.fillRect(0,0,S,S);
+  if(!ED.crop){const k=Math.min(S/iw,S/ih);g.drawImage(im,(S-iw*k)/2,(S-ih*k)/2,iw*k,ih*k);return}
+  const e=edGeom();g.drawImage(im,e.dx,e.dy,iw*e.k,ih*e.k);
+  g.strokeStyle='#ffffffaa';g.lineWidth=1;g.beginPath();for(const t of [100,200]){g.moveTo(t,0);g.lineTo(t,S);g.moveTo(0,t);g.lineTo(S,t)}g.stroke();
+}
+function edBind(){
+  const c=$('#cv'),pts=new Map();let last=0;
+  const dist=()=>{if(pts.size<2)return 0;const[a,b]=[...pts.values()];return Math.hypot(a[0]-b[0],a[1]-b[1])};
+  c.onpointerdown=e=>{c.setPointerCapture(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);last=dist()};
+  c.onpointermove=e=>{if(!pts.has(e.pointerId)||!ED.crop)return;const p=pts.get(e.pointerId),dx=e.clientX-p[0],dy=e.clientY-p[1];pts.set(e.pointerId,[e.clientX,e.clientY]);
+    if(pts.size===1){const g=edGeom(),f=300/c.getBoundingClientRect().width;ED.cx-=dx*f/(g.iw*g.k);ED.cy-=dy*f/(g.ih*g.k)}
+    else if(pts.size===2){const d=dist();if(last)ED.zoom=Math.min(4,Math.max(1,ED.zoom*d/last));last=d;$('#zm').value=ED.zoom}
+    edDraw()};
+  c.onpointerup=c.onpointercancel=e=>{pts.delete(e.pointerId);last=0};
+  c.onwheel=e=>{if(!ED.crop)return;e.preventDefault();ED.zoom=Math.min(4,Math.max(1,ED.zoom*(e.deltaY<0?1.08:.92)));$('#zm').value=ED.zoom;edDraw()};
+  $('#zm').oninput=e=>{ED.zoom=+e.target.value;edDraw()};
+  $('#cropck').onchange=e=>{ED.crop=e.target.checked;$('#zm').disabled=!ED.crop;edDraw()};
+}
+async function edOutput(file){
+  const im=ED.im,iw=im.naturalWidth,ih=im.naturalHeight,toB=(c,q)=>new Promise(r=>c.toBlob(r,'image/jpeg',q));
+  const sq=(size,sx,sy,sw,sh)=>{const c=document.createElement('canvas');c.width=c.height=size;const g=c.getContext('2d');g.fillStyle='#0b1018';g.fillRect(0,0,size,size);g.drawImage(im,sx,sy,sw,sh,0,0,size,size);return c};
+  if(ED.crop){const e=edGeom(),sx=-e.dx/e.k,sy=-e.dy/e.k,sw=e.S/e.k;
+    const main=await toB(sq(Math.max(64,Math.min(1280,Math.round(sw))),sx,sy,sw,sw),.9);
+    return{main,thumb:await toB(sq(256,sx,sy,sw,sw),.82),type:'image/jpeg',ext:'jpg',size:main.size}}
+  const c=document.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d');g.fillStyle='#0b1018';g.fillRect(0,0,256,256);
+  const k=Math.min(256/iw,256/ih);g.drawImage(im,(256-iw*k)/2,(256-ih*k)/2,iw*k,ih*k);
+  return{main:file,thumb:await toB(c,.85),type:file.type,ext:ext[file.type],size:file.size};
+}
 function hang(){
   if(!ME)return authDialog('register','Create an account to hang something. It only takes a moment.');
-  const no=T.tree.no;let thumb=null,file=null;const hint='Tap + to add a picture or a video (up to 100 MB).';
+  const no=T.tree.no;let file=null,vthumb=null,isImg=false;const hint='Tap + to add a picture or a video (up to 100 MB).';ED=null;
   ask(`<h3>Hang an ornament</h3><div class="tiles o4">${CFG.emoji.map((e,i)=>`<label><input type="radio" name="e" value="${e}" ${i?'':'checked'}><span>${e}</span></label>`).join('')}<label class="plus"><input type="file" id="f" accept="image/*,video/*"><span id="pl">+</span></label></div>
+  <div id="ed" hidden><canvas id="cv" width="300" height="300"></canvas><input id="zm" type="range" min="1" max="4" step="0.01" value="1" aria-label="Zoom"><p class="note">Drag to move. Pinch or use the slider to zoom.</p>
+  <label class="chk"><input type="checkbox" id="cropck" checked> Crop image</label></div>
   <p class="note" id="fn">${hint}</p><input id="m" placeholder="Your message" maxlength="300">
   <label class="warn" id="wn" hidden><input type="checkbox" id="nsfw"><span>Uploading NSFW content will lead to a permanent ban.</span></label>`,async()=>{
     const msg=val('m');if(!msg)return'Write a message first. Every ornament needs one.';
     let media;
     if(file){
-      if(!thumb)return'Still reading your file. Try again in a second.';
+      if(isImg?!ED:!vthumb)return'Still reading your file. Try again in a second.';
       if(!$('#nsfw').checked)return'Tick the box to confirm you are not uploading NSFW content.';
-      const id=Date.now().toString(36)+Math.random().toString(36).slice(2,7),fn=$('#fn');
-      fn.textContent='Uploading… 0%';
-      const main=await putBlob(file,`${id}.${ext[file.type]||'bin'}`,p=>fn.textContent='Uploading… '+Math.round(p*.9)+'%');
-      const th=await putBlob(new File([thumb],'t.jpg',{type:'image/jpeg'}),`${id}-t.jpg`);
-      media={url:main.url,thumb:th.url,type:file.type,size:file.size};
+      const out=isImg?await edOutput(file):{main:file,thumb:vthumb,type:file.type,ext:ext[file.type],size:file.size};
+      const id=Date.now().toString(36)+Math.random().toString(36).slice(2,7),fn=$('#fn');fn.textContent='Uploading… 0%';
+      const main=await putBlob(new File([out.main],`m.${out.ext}`,{type:out.type}),`${id}.${out.ext}`,p=>fn.textContent='Uploading… '+Math.round(p*.9)+'%');
+      const th=await putBlob(new File([out.thumb],'t.jpg',{type:'image/jpeg'}),`${id}-t.jpg`);
+      media={url:main.url,thumb:th.url,type:out.type,size:out.size};
     }
     const r=await api('/api/ornaments',{treeNo:no,msg,...(media?{media}:{emoji:picked('e')})});
-    toast(r.pending?'Hung! A moderator will check your picture.':`Hung! ${r.left} left today.`);go(`t/${no}/${r.page}`);
+    toast(r.pending?'Hung! It stays a surprise until the gifts open.':`Hung! ${r.left} left today.`);go(`t/${no}/${r.page}`);
   },'Hang it');
   const f=$('#f');
-  document.querySelectorAll('input[name=e]').forEach(r=>r.onchange=()=>{f.value='';file=thumb=null;$('#pl').textContent='+';$('#wn').hidden=true;$('#fn').textContent=hint});
+  document.querySelectorAll('input[name=e]').forEach(r=>r.onchange=()=>{f.value='';file=vthumb=null;ED=null;$('#pl').textContent='+';$('#wn').hidden=true;$('#ed').hidden=true;$('#fn').textContent=hint});
   f.onchange=()=>{const x=f.files[0];if(!x)return;const isV=x.type.startsWith('video/');
     if(!ext[x.type]){f.value='';return toast('Choose a picture or a video.')}
     if(x.size>100*1048576){f.value='';return toast('That file is over 100 MB.')}
-    document.querySelectorAll('input[name=e]').forEach(r=>r.checked=false);file=x;thumb=null;
-    thumbBlob(x,isV).then(b=>{thumb=b;$('#pl').innerHTML=`<img src="${URL.createObjectURL(b)}" alt="">`;$('#wn').hidden=false;$('#fn').textContent=`${isV?'Video':'Picture'}, ${(x.size/1048576).toFixed(1)} MB. A moderator approves it first.`})
-      .catch(()=>{f.value='';file=null;toast('Could not read that file.')})};
+    document.querySelectorAll('input[name=e]').forEach(r=>r.checked=false);file=x;vthumb=null;ED=null;isImg=!isV;
+    $('#wn').hidden=false;$('#pl').textContent='✓';$('#fn').textContent=`${isV?'Video':'Picture'}, ${(x.size/1048576).toFixed(1)} MB. A moderator checks it before anyone sees it.`;
+    if(isV){$('#ed').hidden=true;videoThumb(x).then(b=>vthumb=b).catch(()=>{f.value='';file=null;toast('Could not read that video.')})}
+    else{const im=new Image();im.onload=()=>{ED={im,zoom:1,cx:.5,cy:.5,crop:true};$('#ed').hidden=false;$('#cropck').checked=true;$('#zm').disabled=false;$('#zm').value=1;edBind();edDraw()};
+      im.onerror=()=>{f.value='';file=null;toast('Could not read that picture.')};im.src=URL.createObjectURL(x)}};
 }
 
 // ---------- spinner & store ----------
@@ -414,37 +518,51 @@ function storeSheet(){
 }
 async function buy(k){try{const d=await api('/api/me',{action:'buy',key:k});ME=d.me;setCoins();storeSheet();if(tab==='tree'&&T?.tree?.mine)render()}catch(e){toast(e.message)}}
 
-// ---------- people ----------
+// ---------- trees list ----------
 let pAfter=0,pObs;
 async function peopleView(){
-  show(`<div style="height:8px"></div><div id="plist"></div><div id="more" class="note">Loading…</div><button class="fab" onclick="settings()" aria-label="Edit my tree">✏️</button>`,'people');
+  show(`<div style="height:8px"></div><div id="plist"></div><div id="more" class="note">Loading…</div><button class="fab" onclick="settings()" aria-label="${ME?.no?'Edit my tree':'Create my tree'}">${ME?.no?'✏️':'🌲'}</button>`,'people');
   pAfter=0;await loadPeople();
 }
 async function loadPeople(){
   const d=await api(`/api/trees?list=1&after=${pAfter}`);
   $('#plist').insertAdjacentHTML('beforeend',d.trees.map(t=>{
     const name=t.hidden?'Tree #'+t.no:esc(t.name),av=t.hidden?'/img/tree-hidden.png':`/img/avatars/${t.avatar}.png`;
-    const right=(t.locked&&!t.open)?'<span class="pic">🔒</span>':t.tg?`<a class="tg" href="${esc(t.tg)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${TGI}View on Telegram</a>`:'';
-    return`<div class="row" onclick="go('t/${t.no}/1')"><img class="av" src="${av}" alt=""><b>${name}${t.mine?' <small>(you)</small>':''}</b>${right}</div>`}).join('')||'');
+    const right=(t.locked&&!t.open)?'<span class="pic">🔒</span>':t.tg?`<a class="tg" href="${esc(t.tg)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${TG}<span>View on Telegram</span></a>`:'';
+    return`<div class="row" onclick="go('t/${t.no}/1')"><img class="av" src="${av}" alt=""><span class="nm"><b>${name}</b>${t.mine?'<small>you</small>':''}</span>${right}</div>`}).join(''));
   pAfter=d.next;const m=$('#more');
-  if(!d.next){m.textContent=$('#plist').children.length?'':'No trees yet.';return}
+  if(!d.next){m.textContent=$('#plist').children.length?'':'No trees yet. Be the first!';return}
   m.textContent='';pObs?.disconnect();pObs=new IntersectionObserver(es=>{if(es[0].isIntersecting){pObs.disconnect();loadPeople().catch(()=>{})}},{rootMargin:'300px'});pObs.observe(m);
 }
 
-// ---------- collectibles ----------
+// ---------- collection ----------
 function cardHTML(c){
   const r=c.rarity,n=String(c.no).padStart(2,'0');
   if(!c.got)return`<div class="sc unk r-${r}"><div class="sface"><div class="sin"><div class="q">?</div><div class="num">No. ${n}</div></div></div></div>`;
   return`<div class="sc r-${r}"><div class="aura"></div><div class="sface"><div class="sin"><div class="s-art"><img src="${esc(c.image)}" alt=""></div><div class="s-bar"><span>${esc(c.name)}</span><i class="s-gem"></i></div></div><div class="holo"></div></div></div>`;
 }
+const treeLabel=c=>c.hiddenTree?'Tree #'+c.treeNo:esc(c.treeName)+"'s tree";
 async function collectView(){
-  const d=await api('/api/collect'),got=d.items.filter(c=>c.got);
-  show(`<h2>Your collection</h2><div class="got">${got.map(cardHTML).join('')||'<p>Nothing yet. Finish a task below.</p>'}</div>
-  <div class="cgrid">${d.items.map(c=>`<div class="ci" onclick="go('t/${c.treeNo}/1')">${cardHTML(c)}<div class="cap">Leave a message on ${c.hiddenTree?'Tree #'+c.treeNo:esc(c.treeName)+"'s tree"} <em>${c.got?1:0}/1</em></div></div>`).join('')||'<p class="note">No collectibles yet.</p>'}</div>`,'collect');
+  const d=await api('/api/collect');COLL=d.items;const got=d.items.filter(c=>c.got),lock=d.items.filter(c=>!c.got);
+  show(`<h2>Your collection</h2><p class="note">${got.length} of ${d.items.length} unlocked</p>
+  ${got.length?`<div class="cgrid">${got.map(c=>`<div class="ci" onclick="openCard(${c.id})">${cardHTML(c)}<div class="cdesc">${esc(c.descr)||'From '+treeLabel(c)}</div></div>`).join('')}</div>`:(d.items.length?'<p class="note">Nothing unlocked yet. Finish a task below.</p>':'<p class="note">No collectibles yet.</p>')}
+  ${lock.length?`<div class="sep"><span>Still locked</span></div><div class="cgrid">${lock.map(c=>`<div class="ci" onclick="go('t/${c.treeNo}/1')">${cardHTML(c)}<div class="cap">Leave a message on ${treeLabel(c)} <em>0/1</em></div></div>`).join('')}</div>`:''}`,'collect');
+}
+function openCard(id){
+  const c=COLL.find(x=>x.id===id),d=$('#dlg');if(!c)return;d.className='cv';
+  d.innerHTML=`<div class="flipwrap" id="fw"><div class="flipper" id="fl"><div class="ff front">${cardHTML(c)}</div>
+  <div class="ff back r-${c.rarity}"><div class="bk"><span class="rar">${esc(c.rarity)}</span><h3>${esc(c.name)}</h3><p>${esc(c.descr)||'A gift from a tree you decorated.'}</p><small>No. ${String(c.no).padStart(2,'0')} · From ${treeLabel(c)}</small></div></div></div></div>
+  <p class="note" style="color:#fff">Tap the card to flip it. Slide over it to tilt.</p><button class="btn sec" id="no">Close</button>`;
+  $('#no').onclick=()=>d.close();if(!d.open)d.showModal();
+  const fw=$('#fw'),fl=$('#fl');let flip=0;
+  const set=(rx,ry)=>fl.style.transform=`rotateX(${rx}deg) rotateY(${ry+flip}deg)`;
+  fw.onclick=()=>{flip=flip?0:180;set(0,0)};
+  fw.onpointermove=e=>{const r=fw.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;set(-y*24,x*24);fw.style.setProperty('--mx',(x+.5)*100+'%');fw.style.setProperty('--my',(y+.5)*100+'%')};
+  fw.onpointerleave=()=>set(0,0);
 }
 
-document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>go(b.dataset.t==='tree'?(ME?`t/${ME.no}/1`:''):b.dataset.t));
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>go(b.dataset.t==='tree'?(ME?.no?`t/${ME.no}/1`:''):b.dataset.t));
 window.onhashchange=render;
-(async()=>{document.getElementById('defs').innerHTML=DEFS;try{await loadMe()}catch(e){toast(e.message)}render()})();
+(async()=>{document.getElementById('defs').innerHTML=DEFS;setVars();try{await loadMe()}catch(e){toast(e.message)}render()})();
 
 </script></body></html>

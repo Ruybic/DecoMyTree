@@ -32,7 +32,7 @@ async function api(action,b={}){
 }
 let tt;function toast(m){const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(tt);tt=setTimeout(()=>t.style.display='none',2600)}
 const act=f=>async(...a)=>{try{await f(...a)}catch(e){toast(e.message);if(e.status===401)location.reload()}};
-const TABS=[['pending','Pictures to approve'],['letters','Letters'],['users','Users & trees'],['coll','Collectibles']];
+const TABS=[['pending','Pictures to approve'],['letters','Letters'],['trees','Trees'],['users','Accounts'],['coll','Collectibles']];
 let tab='pending';
 async function boot(){
   try{await api('check')}catch{return}
@@ -42,7 +42,7 @@ async function boot(){
 }
 async function open(k){tab=k;document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.k===k));
   const s=await api('stats');$('#stats').textContent=`· ${s.users} users · ${s.ornaments} ornaments · ${s.pending} pending · ${s.banned} banned`;
-  $('#view').innerHTML='';({pending,letters,users,coll})[k]()}
+  $('#view').innerHTML='';({pending,letters,trees,users,coll})[k]()}
 $('#go').onclick=async()=>{try{await api('login',{p1:$('#p1').value,p2:$('#p2').value,p3:$('#p3').value});boot()}catch(e){$('#err').textContent=e.message}};
 $('#out').onclick=async()=>{await api('logout');location.reload()};
 document.querySelectorAll('#login input').forEach(i=>i.onkeydown=e=>e.key==='Enter'&&$('#go').click());
@@ -52,7 +52,7 @@ const mediaTag=o=>!o.media_url?'':/^video/.test(o.media_type)?`<video src="${esc
 async function pending(){
   const d=await api('pending');
   $('#view').innerHTML=`<h3>${d.items.length} waiting</h3>`+(d.items.map(o=>`<div class="card" id="p${o.id}">${mediaTag(o)}<div class="body">
-    <div><span class="tag y">#${o.id}</span> from <b>@${esc(o.username)}</b> (tree #${o.aid}) onto <b>tree #${o.tree_id}</b> ${esc(o.tree_name)}</div>
+    <div><span class="tag y">#${o.id}</span> from <b>@${esc(o.username)}</b> (tree #${o.aid}) onto <b>tree #${o.tree_no}</b> ${esc(o.tree_name)}</div>
     <div class="meta">${esc(o.media_type)} · ${(o.media_size/1048576).toFixed(1)} MB</div><div>“${esc(o.msg)}”</div>
     <div class="row"><button onclick="decide(${o.id},'approve')">Approve</button><button class="s" onclick="decide(${o.id},'reject')">Reject</button><button class="d" onclick="decide(${o.id},'reject',true)">Reject + ban user</button></div></div></div>`).join('')||'<p>Nothing to review. 🎉</p>');
 }
@@ -64,7 +64,7 @@ async function letters(more){
   if(!more)$('#view').innerHTML=`<div class="row"><input id="q" placeholder="Search text, @username, or #tree number" value="${esc(lq)}" style="flex:1"><button onclick="lq=$('#q').value;letters()">Search</button></div><div id="list"></div><div id="more"></div>`;
   const d=await api('letters',{q:lq,after:more||0});
   $('#list').insertAdjacentHTML('beforeend',d.items.map(o=>`<div class="card" id="l${o.id}">${mediaTag(o)}<div class="body">
-    <div><span class="tag">#${o.id}</span>${o.status==='pending'?'<span class="tag y">pending</span>':''}${o.redacted?'<span class="tag r">redacted</span>':''} <b>@${esc(o.username)}</b> → tree #${o.tree_id} ${esc(o.tree_name)} ${o.emoji?esc(o.emoji):''}</div>
+    <div><span class="tag">#${o.id}</span>${o.status==='pending'?'<span class="tag y">pending</span>':''}${o.redacted?'<span class="tag r">redacted</span>':''} <b>@${esc(o.username)}</b> → tree #${o.tree_no} ${esc(o.tree_name)} ${o.emoji?esc(o.emoji):''}</div>
     <textarea id="t${o.id}">${esc(o.msg)}</textarea>${o.msg_orig?`<div class="meta">Original: ${esc(o.msg_orig)}</div>`:''}
     <div class="row"><button class="s" onclick="blackout(${o.id})">Redact selection</button><button onclick="saveLetter(${o.id})">Save</button><button class="s" onclick="clearLetter(${o.id})">Clear letter</button><button class="d" onclick="delOrn(${o.id})">Delete ornament</button></div></div></div>`).join('')||(more?'':'<p>No letters found.</p>'));
   $('#more').innerHTML=d.next?`<button class="s" onclick="letters(${d.next})">Load more</button>`:'';
@@ -80,10 +80,10 @@ async function users(after){
   if(!after)$('#view').innerHTML=`<div class="row"><input id="q" placeholder="Username, tree name or tree number" value="${esc(uq)}" style="flex:1"><button onclick="uq=$('#q').value;users()">Search</button></div><div id="list"></div><div id="more"></div>`;
   const d=await api('users',{q:uq,after:after||0});
   $('#list').insertAdjacentHTML('beforeend',d.items.map(u=>`<div class="card" id="u${u.id}"><div class="body">
-    <div><span class="tag">tree #${u.id}</span><b>@${esc(u.username)}</b> · ${esc(u.tree_name)} ${u.banned?`<span class="tag r">BANNED ${esc(u.ban_reason)}</span>`:''}${u.locked?'<span class="tag y">locked</span>':''}${u.hide?'<span class="tag y">hidden</span>':''}</div>
+    <div><span class="tag">${u.tree_pos?'tree #'+u.tree_pos:'no tree'}</span><b>@${esc(u.username)}</b> · ${esc(u.tree_name)} ${u.banned?`<span class="tag r">BANNED ${esc(u.ban_reason)}</span>`:''}${u.locked?'<span class="tag y">locked</span>':''}${u.hide?'<span class="tag y">hidden</span>':''}</div>
     <div class="meta">hung ${u.hung} · received ${u.received} · ${u.coins} coins · joined ${new Date(u.created_at).toLocaleDateString()}${u.tg?' · '+esc(u.tg):''}</div>
     <div class="row">${u.banned?`<button onclick="unban(${u.id})">Unban</button>`:`<button class="d" onclick="ban(${u.id})">Ban</button>`}
-    <button class="s" onclick="rename(${u.id})">Rename tree</button>${u.tg?`<button class="s" onclick="edit(${u.id},{clearTg:true})">Clear Telegram</button>`:''}${u.locked?`<button class="s" onclick="edit(${u.id},{removeLock:true})">Remove lock</button>`:''}<button class="s" onclick="coins(${u.id})">± Coins</button></div></div></div>`).join('')||(after?'':'<p>No users found.</p>'));
+    <button class="s" onclick="rename(${u.id})">Rename tree</button>${u.tg?`<button class="s" onclick="edit(${u.id},{clearTg:true})">Clear Telegram</button>`:''}${u.locked?`<button class="s" onclick="edit(${u.id},{removeLock:true})">Remove lock</button>`:''}<button class="s" onclick="coins(${u.id})">± Coins</button>${u.tree_pos?`<button class="d" onclick="rmTree(${u.id})">Remove tree</button>`:''}<button class="d" onclick="rmUser(${u.id})">Remove account</button></div></div></div>`).join('')||(after?'':'<p>No users found.</p>'));
   $('#more').innerHTML=d.next?`<button class="s" onclick="users(${d.next})">Load more</button>`:'';
 }
 const ban=act(async id=>{const reason=prompt('Reason for the ban?','NSFW content');if(reason===null)return;const wipe=confirm('Also delete everything this user hung on trees? (OK = yes)');await api('ban',{id,reason,wipe});toast('Banned');users()});
@@ -92,6 +92,18 @@ const rename=act(async id=>{const n=prompt('New tree name?');if(n)await edit(id,
 const edit=act(async(id,x)=>{await api('editTree',{id,...x});toast('Done');users()});
 const coins=act(async id=>{const n=+prompt('Add or remove how many coins? (negative removes)','100');if(n)await api('coins',{id,amount:n});toast('Done');users()});
 
+// ---- trees: order and removal ----
+async function trees(){
+  const d=await api('trees');
+  $('#view').innerHTML=`<p class="meta">Tree numbers are what everyone sees (Tree #1, #2...). Move a tree to another number and the tree that had it swaps places. Collectibles follow the tree, not the number.</p>`+
+  (d.items.map(t=>`<div class="card"><div class="body"><div><span class="tag">#${t.tree_pos}</span><b>${esc(t.tree_name)}</b> <span class="meta">@${esc(t.username)} · ${t.received} ornaments</span> ${t.banned?'<span class="tag r">BANNED</span>':''}${t.locked?'<span class="tag y">locked</span>':''}${t.hide?'<span class="tag y">hidden</span>':''}</div>
+  <div class="row"><button class="s" onclick="mv(${t.id},${t.tree_pos-1})" ${t.tree_pos<=1?'disabled':''}>▲ Up</button><button class="s" onclick="mv(${t.id},${t.tree_pos+1})">▼ Down</button><button class="s" onclick="mvTo(${t.id})">Move to #…</button><button class="d" onclick="rmTree(${t.id})">Remove tree</button></div></div></div>`).join('')||'<p>No trees yet.</p>');
+}
+const mv=act(async(id,pos)=>{await api('moveTree',{id,pos});trees()});
+const mvTo=act(async id=>{const n=+prompt('Move this tree to which number?');if(n)await mv(id,n)});
+const rmTree=act(async id=>{if(!confirm('Remove this tree and everything hung on it? The account stays and can make a new tree.'))return;await api('removeTree',{id});toast('Tree removed');open(tab)});
+const rmUser=act(async id=>{if(!confirm('Delete this ACCOUNT, its tree, and everything they hung on other trees? This cannot be undone.'))return;await api('removeUser',{id});toast('Account removed');open(tab)});
+
 // ---- collectibles ----
 let blobLib;
 async function coll(){
@@ -99,8 +111,8 @@ async function coll(){
   $('#view').innerHTML=`<div class="form"><input type="hidden" id="cid"><input id="cn" placeholder="Name (e.g. Lana's Fox)"><select id="cr"><option>uncommon</option><option selected>rare</option><option>epic</option><option>legendary</option></select>
   <input id="ct" type="number" placeholder="Tree number" min="1"><input id="cd" placeholder="Short description (optional)"><input id="cf" type="file" accept="image/*"><button onclick="saveColl()" id="cs">Add collectible</button></div>
   <p class="meta">Task: the user must leave a message on that tree number to earn the card. The image is shown only after they earn it.</p>`+
-  d.items.map(c=>`<div class="card"><img src="${esc(c.image)}" alt=""><div class="body"><div><span class="tag">${esc(c.rarity)}</span><b>${esc(c.name)}</b></div><div class="meta">Task: message tree #${c.target_tree} ${esc(c.tree_name||'')} · ${esc(c.descr)}</div>
-  <div class="row"><button class="s" onclick='editColl(${JSON.stringify({id:c.id,name:c.name,rarity:c.rarity,t:c.target_tree,d:c.descr}).replace(/'/g,"&#39;")})'>Edit</button><button class="d" onclick="delColl(${c.id})">Delete</button></div></div></div>`).join('');
+  d.items.map(c=>`<div class="card"><img src="${esc(c.image)}" alt=""><div class="body"><div><span class="tag">${esc(c.rarity)}</span><b>${esc(c.name)}</b></div><div class="meta">Task: message tree #${c.tree_no??'?'} ${esc(c.tree_name||'')} · ${esc(c.descr)}</div>
+  <div class="row"><button class="s" onclick='editColl(${JSON.stringify({id:c.id,name:c.name,rarity:c.rarity,t:c.tree_no,d:c.descr}).replace(/'/g,"&#39;")})'>Edit</button><button class="d" onclick="delColl(${c.id})">Delete</button></div></div></div>`).join('');
 }
 function editColl(c){$('#cid').value=c.id;$('#cn').value=c.name;$('#cr').value=c.rarity;$('#ct').value=c.t;$('#cd').value=c.d;$('#cs').textContent='Save changes';scrollTo(0,0)}
 const saveColl=act(async()=>{
