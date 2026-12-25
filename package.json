@@ -1,0 +1,10 @@
+{
+  "name": "decorate-my-tree",
+  "version": "1.0.0",
+  "private": true,
+  "engines": { "node": ">=20" },
+  "dependencies": {
+    "@neondatabase/serverless": "^1.2.2",
+    "@vercel/blob": "^3.0.1"
+  }
+}
