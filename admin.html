@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Tree admin</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--g:#00a51f;--bg:#f3f2ee;--card:#fff;--line:#dcdad2;--ink:#14231a;--red:#c8323c}
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:var(--bg);color:var(--ink);font:600 14px/1.45 Nunito,sans-serif}
+header{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:2px solid var(--line);padding:10px 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+header h1{margin:0;font-size:18px;color:var(--g);font-weight:900;flex:1}
+main{max-width:900px;margin:auto;padding:16px}
+button,input,select,textarea{font:800 13px Nunito,sans-serif;border-radius:10px;border:2px solid var(--line);padding:8px 12px;background:#fff;color:var(--ink)}
+button{background:var(--g);border-color:var(--g);color:#fff;cursor:pointer}button.s{background:#fff;color:var(--g);border-color:var(--line)}button.d{background:var(--red);border-color:var(--red)}button:disabled{opacity:.5}
+nav{display:flex;gap:6px;flex-wrap:wrap}nav button{background:#fff;color:var(--ink);border-color:var(--line)}nav .on{background:var(--g);color:#fff;border-color:var(--g)}
+.card{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:12px;margin:10px 0;display:flex;gap:12px;align-items:flex-start}
+.card .body{flex:1;min-width:0}.card img,.card video{width:120px;height:120px;object-fit:cover;border-radius:12px;background:#ddd;flex:none}
+.row{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}textarea{width:100%;min-height:70px}.meta{color:#6b7a70;font-size:12px}
+.tag{display:inline-block;border-radius:8px;padding:1px 8px;font-size:11px;font-weight:900;background:#e3f4e6;color:#087a1a;margin-right:4px}.tag.r{background:#fde4e6;color:#a01826}.tag.y{background:#fff3c4;color:#7a5a00}
+#login{max-width:340px;margin:80px auto;background:#fff;border:2px solid var(--line);border-radius:20px;padding:22px;display:grid;gap:10px}
+#login h2{margin:0 0 4px;text-align:center}.err{color:var(--red);min-height:18px;text-align:center}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;background:#fff;border:2px solid var(--line);border-radius:16px;padding:12px}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#14231a;color:#fff;padding:10px 16px;border-radius:12px;display:none;z-index:9}
+</style></head><body>
+<div id="login"><h2>🎄 Admin</h2><input id="p1" type="password" placeholder="Password 1" autocomplete="off"><input id="p2" type="password" placeholder="Password 2" autocomplete="off"><input id="p3" type="password" placeholder="Password 3" autocomplete="off"><button id="go">Enter</button><div class="err" id="err"></div></div>
+<div id="panel" hidden>
+<header><h1>🎄 Tree admin <span class="meta" id="stats"></span></h1><nav id="tabs"></nav><button class="s" id="out">Log out</button></header>
+<main id="view"></main></div><div id="toast"></div>
+<script>
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+async function api(action,b={}){
+  const r=await fetch('/api/admin',{method:'POST',headers:{'content-type':'application/json','x-app':'1'},body:JSON.stringify({action,...b})});
+  const d=await r.json().catch(()=>({}));if(!r.ok){const e=new Error(d.error||'Error');e.status=r.status;throw e}return d;
+}
+let tt;function toast(m){const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(tt);tt=setTimeout(()=>t.style.display='none',2600)}
+const act=f=>async(...a)=>{try{await f(...a)}catch(e){toast(e.message);if(e.status===401)location.reload()}};
+const TABS=[['pending','Pictures to approve'],['letters','Letters'],['users','Users & trees'],['coll','Collectibles']];
+let tab='pending';
+async function boot(){
+  try{await api('check')}catch{return}
+  $('#login').hidden=true;$('#panel').hidden=false;
+  $('#tabs').innerHTML=TABS.map(([k,t])=>`<button data-k="${k}">${t}</button>`).join('');
+  $('#tabs').onclick=e=>{const k=e.target.dataset.k;if(k)open(k)};open(tab);
+}
+async function open(k){tab=k;document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.k===k));
+  const s=await api('stats');$('#stats').textContent=`· ${s.users} users · ${s.ornaments} ornaments · ${s.pending} pending · ${s.banned} banned`;
+  $('#view').innerHTML='';({pending,letters,users,coll})[k]()}
+$('#go').onclick=async()=>{try{await api('login',{p1:$('#p1').value,p2:$('#p2').value,p3:$('#p3').value});boot()}catch(e){$('#err').textContent=e.message}};
+$('#out').onclick=async()=>{await api('logout');location.reload()};
+document.querySelectorAll('#login input').forEach(i=>i.onkeydown=e=>e.key==='Enter'&&$('#go').click());
+
+// ---- pictures waiting for approval ----
+const mediaTag=o=>!o.media_url?'':/^video/.test(o.media_type)?`<video src="${esc(o.media_url)}" poster="${esc(o.thumb_url||'')}" controls playsinline preload="metadata"></video>`:`<a href="${esc(o.media_url)}" target="_blank"><img src="${esc(o.thumb_url||o.media_url)}" alt=""></a>`;
+async function pending(){
+  const d=await api('pending');
+  $('#view').innerHTML=`<h3>${d.items.length} waiting</h3>`+(d.items.map(o=>`<div class="card" id="p${o.id}">${mediaTag(o)}<div class="body">
+    <div><span class="tag y">#${o.id}</span> from <b>@${esc(o.username)}</b> (tree #${o.aid}) onto <b>tree #${o.tree_id}</b> ${esc(o.tree_name)}</div>
+    <div class="meta">${esc(o.media_type)} · ${(o.media_size/1048576).toFixed(1)} MB</div><div>“${esc(o.msg)}”</div>
+    <div class="row"><button onclick="decide(${o.id},'approve')">Approve</button><button class="s" onclick="decide(${o.id},'reject')">Reject</button><button class="d" onclick="decide(${o.id},'reject',true)">Reject + ban user</button></div></div></div>`).join('')||'<p>Nothing to review. 🎉</p>');
+}
+const decide=act(async(id,a,ban)=>{if(ban&&!confirm('Reject and permanently ban this user?'))return;await api(a,{id,ban});$('#p'+id).remove();toast(a==='approve'?'Approved':'Rejected')});
+
+// ---- letters ----
+let lq='';
+async function letters(more){
+  if(!more)$('#view').innerHTML=`<div class="row"><input id="q" placeholder="Search text, @username, or #tree number" value="${esc(lq)}" style="flex:1"><button onclick="lq=$('#q').value;letters()">Search</button></div><div id="list"></div><div id="more"></div>`;
+  const d=await api('letters',{q:lq,after:more||0});
+  $('#list').insertAdjacentHTML('beforeend',d.items.map(o=>`<div class="card" id="l${o.id}">${mediaTag(o)}<div class="body">
+    <div><span class="tag">#${o.id}</span>${o.status==='pending'?'<span class="tag y">pending</span>':''}${o.redacted?'<span class="tag r">redacted</span>':''} <b>@${esc(o.username)}</b> → tree #${o.tree_id} ${esc(o.tree_name)} ${o.emoji?esc(o.emoji):''}</div>
+    <textarea id="t${o.id}">${esc(o.msg)}</textarea>${o.msg_orig?`<div class="meta">Original: ${esc(o.msg_orig)}</div>`:''}
+    <div class="row"><button class="s" onclick="blackout(${o.id})">Redact selection</button><button onclick="saveLetter(${o.id})">Save</button><button class="s" onclick="clearLetter(${o.id})">Clear letter</button><button class="d" onclick="delOrn(${o.id})">Delete ornament</button></div></div></div>`).join('')||(more?'':'<p>No letters found.</p>'));
+  $('#more').innerHTML=d.next?`<button class="s" onclick="letters(${d.next})">Load more</button>`:'';
+}
+function blackout(id){const t=$('#t'+id),a=t.selectionStart,b=t.selectionEnd;if(a===b)return toast('Select the words to hide first.');t.value=t.value.slice(0,a)+'█'.repeat(Math.min(b-a,12))+t.value.slice(b);toast('Now press Save')}
+const saveLetter=act(async id=>{await api('redact',{id,msg:$('#t'+id).value});toast('Saved')});
+const clearLetter=act(async id=>{await api('redact',{id,msg:'[removed by moderator]'});$('#t'+id).value='[removed by moderator]';toast('Letter cleared')});
+const delOrn=act(async id=>{if(!confirm('Delete this ornament?'))return;await api('removeOrnament',{id});$('#l'+id).remove()});
+
+// ---- users & trees ----
+let uq='';
+async function users(after){
+  if(!after)$('#view').innerHTML=`<div class="row"><input id="q" placeholder="Username, tree name or tree number" value="${esc(uq)}" style="flex:1"><button onclick="uq=$('#q').value;users()">Search</button></div><div id="list"></div><div id="more"></div>`;
+  const d=await api('users',{q:uq,after:after||0});
+  $('#list').insertAdjacentHTML('beforeend',d.items.map(u=>`<div class="card" id="u${u.id}"><div class="body">
+    <div><span class="tag">tree #${u.id}</span><b>@${esc(u.username)}</b> · ${esc(u.tree_name)} ${u.banned?`<span class="tag r">BANNED ${esc(u.ban_reason)}</span>`:''}${u.locked?'<span class="tag y">locked</span>':''}${u.hide?'<span class="tag y">hidden</span>':''}</div>
+    <div class="meta">hung ${u.hung} · received ${u.received} · ${u.coins} coins · joined ${new Date(u.created_at).toLocaleDateString()}${u.tg?' · '+esc(u.tg):''}</div>
+    <div class="row">${u.banned?`<button onclick="unban(${u.id})">Unban</button>`:`<button class="d" onclick="ban(${u.id})">Ban</button>`}
+    <button class="s" onclick="rename(${u.id})">Rename tree</button>${u.tg?`<button class="s" onclick="edit(${u.id},{clearTg:true})">Clear Telegram</button>`:''}${u.locked?`<button class="s" onclick="edit(${u.id},{removeLock:true})">Remove lock</button>`:''}<button class="s" onclick="coins(${u.id})">± Coins</button></div></div></div>`).join('')||(after?'':'<p>No users found.</p>'));
+  $('#more').innerHTML=d.next?`<button class="s" onclick="users(${d.next})">Load more</button>`:'';
+}
+const ban=act(async id=>{const reason=prompt('Reason for the ban?','NSFW content');if(reason===null)return;const wipe=confirm('Also delete everything this user hung on trees? (OK = yes)');await api('ban',{id,reason,wipe});toast('Banned');users()});
+const unban=act(async id=>{await api('unban',{id});toast('Unbanned');users()});
+const rename=act(async id=>{const n=prompt('New tree name?');if(n)await edit(id,{treeName:n})});
+const edit=act(async(id,x)=>{await api('editTree',{id,...x});toast('Done');users()});
+const coins=act(async id=>{const n=+prompt('Add or remove how many coins? (negative removes)','100');if(n)await api('coins',{id,amount:n});toast('Done');users()});
+
+// ---- collectibles ----
+let blobLib;
+async function coll(){
+  const d=await api('collectibles');
+  $('#view').innerHTML=`<div class="form"><input type="hidden" id="cid"><input id="cn" placeholder="Name (e.g. Lana's Fox)"><select id="cr"><option>uncommon</option><option selected>rare</option><option>epic</option><option>legendary</option></select>
+  <input id="ct" type="number" placeholder="Tree number" min="1"><input id="cd" placeholder="Short description (optional)"><input id="cf" type="file" accept="image/*"><button onclick="saveColl()" id="cs">Add collectible</button></div>
+  <p class="meta">Task: the user must leave a message on that tree number to earn the card. The image is shown only after they earn it.</p>`+
+  d.items.map(c=>`<div class="card"><img src="${esc(c.image)}" alt=""><div class="body"><div><span class="tag">${esc(c.rarity)}</span><b>${esc(c.name)}</b></div><div class="meta">Task: message tree #${c.target_tree} ${esc(c.tree_name||'')} · ${esc(c.descr)}</div>
+  <div class="row"><button class="s" onclick='editColl(${JSON.stringify({id:c.id,name:c.name,rarity:c.rarity,t:c.target_tree,d:c.descr}).replace(/'/g,"&#39;")})'>Edit</button><button class="d" onclick="delColl(${c.id})">Delete</button></div></div></div>`).join('');
+}
+function editColl(c){$('#cid').value=c.id;$('#cn').value=c.name;$('#cr').value=c.rarity;$('#ct').value=c.t;$('#cd').value=c.d;$('#cs').textContent='Save changes';scrollTo(0,0)}
+const saveColl=act(async()=>{
+  const f=$('#cf').files[0],id=+$('#cid').value||0;let image;
+  if(f){toast('Uploading…');blobLib=blobLib||await import('https://esm.sh/@vercel/blob@3.0.1/client');
+    image=(await blobLib.upload('collectibles/'+Date.now()+'.'+(f.type.split('/')[1]||'png').replace('jpeg','jpg'),f,{access:'public',handleUploadUrl:'/api/upload',headers:{'x-app':'1'}})).url}
+  await api('collectibleSave',{id,name:$('#cn').value,rarity:$('#cr').value,targetNo:$('#ct').value,descr:$('#cd').value,image});toast('Saved');coll()});
+const delColl=act(async id=>{if(confirm('Delete this collectible?')){await api('collectibleDelete',{id});coll()}});
+boot();
+</script></body></html>
