@@ -148,7 +148,7 @@ header b{min-width:0;overflow:hidden;white-space:nowrap}
 .stitle small{display:block;font-size:12px;font-weight:800;opacity:.9;margin-top:2px}
 .scene.day .stitle{color:#14231a;text-shadow:0 1px 8px #fffc}
 .copyb{position:absolute;top:10px;right:10px;z-index:4;width:44px;height:44px;border-radius:14px;border:2px solid #fff;background:#ffffffe0;padding:0;font-size:19px;color:#14231a;box-shadow:0 3px 12px #0003}
-.sbar{position:absolute;left:12px;right:12px;bottom:40px;z-index:4;display:flex;gap:10px;align-items:center}
+.sbar{position:absolute;left:12px;right:12px;bottom:14px;z-index:4;display:flex;gap:10px;align-items:center}
 .sbar .btn{flex:1;margin:0;padding:12px;box-shadow:0 6px 18px #0005}
 .sbar .nv{width:54px;height:54px;flex:none;border-radius:16px;font-size:28px;padding:0;background:var(--blue);color:#fff;border:3px solid #fff;box-shadow:0 4px 14px #00a51f88}.sbar .nv:disabled{opacity:.35}
 .scene .o.g{width:48px;height:48px;background:none;box-shadow:none}.scene .o.g img{border:0;border-radius:0;object-fit:contain;filter:drop-shadow(0 3px 6px #0008)}
@@ -165,6 +165,12 @@ dialog.cv{background:transparent;border:0;box-shadow:none;width:min(92vw,400px);
 .ff.back{transform:rotateY(180deg);border-radius:20px;background:linear-gradient(150deg,var(--rg),var(--rc) 42%,var(--rc2));padding:10px;box-shadow:0 0 40px var(--rc)}
 .bk{height:100%;border-radius:14px;background:#0b1018;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:18px;text-align:center}
 .bk h3{margin:0;font-size:24px}.bk p{margin:0;color:#dfe6e1;font-size:15px}.bk small{color:#8f9a92;font-weight:800}.rar{text-transform:uppercase;letter-spacing:.12em;font-size:11px;font-weight:900;color:var(--rg);border:2px solid var(--rc);border-radius:10px;padding:2px 10px}
+
+.closeb{background:var(--blue);color:#fff;border-color:var(--blue)}
+:root[data-theme=dark] .closeb{background:#fff;color:var(--blue);border-color:#fff}
+.tiles.v2{grid-template-columns:1fr 1fr}.tiles.v2 span{aspect-ratio:auto;padding:12px 6px;font-size:14px;font-weight:900;text-align:center}
+.picrow{display:flex;gap:8px;align-items:center}.picrow img.av{width:56px;height:56px;border-radius:50%;object-fit:cover;flex:none}
+.picrow .btn,.picrow label.btn{margin:0;flex:1;width:auto;padding:10px;font-size:13px;text-align:center;display:block;cursor:pointer}.picrow input{display:none}
 #ed{margin:8px 0}#ed canvas{width:100%;max-width:300px;aspect-ratio:1;border-radius:16px;border:3px solid var(--line);touch-action:none;display:block;margin:auto;background:#0b1018}#ed input[type=range]{width:100%;max-width:300px;padding:0;border:0;accent-color:var(--blue)}
 </style></head><body>
 <div id="defs"></div><header><b>🎄 My Tree</b><span id="coins"></span><div class="hb"><button onclick="menu()" aria-label="Settings">⚙️</button><button id="hw" onclick="wheelSheet()" aria-label="Spinner" style="display:none">🎡</button><button id="hs" onclick="storeSheet()" aria-label="Store" style="display:none">🛒</button></div></header>
@@ -219,8 +225,8 @@ function sceneSvg(u,day,bg){
   <path d="M0 330Q70 286 150 318T300 302T360 322V480H0Z" fill="${far}"/>${pine(24,324,1,pf)}${pine(52,314,.8,pf)}${pine(318,304,1,pf)}${pine(344,312,.75,pf)}${pine(292,308,.6,pf)}
   <path d="M0 372Q100 336 200 368T360 354V480H0Z" fill="${mid}"/><path d="M0 398Q90 372 180 394T360 384V480H0Z" fill="url(#${gr})"/>`;
   if(!u)return bgp;
-  const tier=(d,i)=>`<path d="${d}" fill="url(#tg)"/><path d="${d}" fill="url(#gShine)"/>`;
-  return`<defs><linearGradient id="tg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${shade(c,.28)}"/><stop offset=".55" stop-color="${c}"/><stop offset="1" stop-color="${shade(c,-.35)}"/></linearGradient></defs>${bg||bgp}
+  const tier=(d,i)=>`<path d="${d}" fill="url(#tgrad)"/><path d="${d}" fill="url(#gShine)"/>`;
+  return`<defs><linearGradient id="tgrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${shade(c,.28)}"/><stop offset=".55" stop-color="${c}"/><stop offset="1" stop-color="${shade(c,-.35)}"/></linearGradient></defs>${bg||bgp}
   ${has('lights')?'<ellipse cx="180" cy="250" rx="175" ry="205" fill="url(#gTreeGlow)"/>':''}
   <ellipse cx="180" cy="396" rx="118" ry="11" fill="#000" opacity=".16"/><rect x="164" y="340" width="32" height="58" rx="4" fill="url(#gTrunk)"/>
   ${tier('M180 190C215 250 270 290 305 344Q180 372 55 344C90 290 145 250 180 190Z')}${tier('M180 120C205 168 245 200 270 252Q180 272 90 252C115 200 155 168 180 120Z')}${tier('M180 62C196 100 224 130 240 168Q180 182 120 168C136 130 164 100 180 62Z')}
@@ -262,6 +268,7 @@ function wheelSvg(){
 
 const COL=['#2e7d4f','#14532d','#4a9d5b','#2a9d8f','#3a6ea5','#7b4f9d','#d46a9e','#c8323c','#d9a520','#dfe8ee'];
 const UPN={snow:['Snowfall','Heavy snow drifts over your tree'],gifts:['Gift boxes','Presents pile up next to you'],star:['Gold star','A shiny star for the top'],lights:['Twinkle lights','Warm lights that glow and blink'],man:['Snowman','A friend to stand beside your tree']};
+const PRIZE=[5,10,15,100,5,20,10,25];
 const TG='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg>';
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 let CFG={emoji:['🔴','⭐','🔔','🍬','❄️','🧦','🎀'],upgrades:{snow:30,gifts:40,star:50,lights:60,man:80},unlockAt:'2027-01-01T00:00:00+03:00'},ME=null,tab='tree',turn=0,busy=false,spinReadyAt=0,wt,tt,lastKey='',srvOff=0,T=null,COLL=[];
@@ -285,7 +292,7 @@ function ask(html,ok,label='OK'){
   $('#ok').onclick=async()=>{const b=$('#ok');b.disabled=true;let err;try{err=await ok()}catch(e){err=e.message}b.disabled=false;if(err)toast(err);else d.close()};
   if(!d.open)d.showModal();
 }
-function sheet(html){const d=$('#dlg');d.className='';d.innerHTML=html+'<button class="btn sec" id="no">Close</button>';$('#no').onclick=()=>d.close();if(!d.open)d.showModal()}
+function sheet(html){const d=$('#dlg');d.className='';d.innerHTML=html+'<button class="btn closeb" id="no">Close</button>';$('#no').onclick=()=>d.close();if(!d.open)d.showModal()}
 const setCoins=()=>{$('#coins').innerHTML=COIN+(ME?.coins||0);['hw','hs'].forEach(i=>$('#'+i).style.display=ME?'':'none')};
 function theme(d){document.documentElement.dataset.theme=d?'dark':'';try{localStorage.setItem('treeTheme',d?'1':'')}catch{}}
 try{theme(localStorage.getItem('treeTheme')==='1')}catch{}
@@ -330,25 +337,53 @@ function authDialog(mode='login',why=''){
   },reg?'Create account':'Log in');
   $('#sw').onclick=()=>authDialog(reg?'login':'register',why);
 }
+const visBlock=(vis,list)=>`<p>Who can open the messages and pictures on my tree?</p>${tiles('vis',[['all','🌍 Everyone'],['owner','🔒 Only me']],vis,'v2')}
+  <p class="note" id="vln"></p><input id="vl" placeholder="usernames, separated by commas" value="${esc((list||[]).join(', '))}" autocomplete="off" autocapitalize="off">`;
+function visBind(){const f=()=>{$('#vln').textContent=picked('vis')==='owner'?'Also let these usernames open them. Type the usernames: for privacy there is no list to pick from.':'Hide them from these usernames. Type the usernames: for privacy there is no list to pick from.'};document.querySelectorAll('input[name=vis]').forEach(r=>r.onchange=f);f()}
+let PF=null,PRM=false;
+const picBlock=()=>{const cur=ME.pic||`/img/avatars/${ME.avatar}.png`,st=ME.pic?(ME.picStatus==='approved'?'Everyone can see this picture.':'Waiting for a moderator. Only you can see it for now.'):'Use your Telegram channel picture. Others see it after a moderator approves it.';
+  return`<p>Tree picture</p><div class="picrow"><img id="pimg" class="av" src="${esc(cur)}" alt=""><label class="btn sec">Choose picture<input type="file" id="pf" accept="image/jpeg,image/png,image/webp"></label>${ME.pic?'<button class="btn sec" id="prm" type="button">Remove</button>':''}</div><p class="note" id="pnote">${st}</p>
+  <div id="ed" hidden><canvas id="cv" width="300" height="300"></canvas><input id="zm" type="range" min="1" max="4" step="0.01" value="1" aria-label="Zoom"><p class="note">Drag to move. Pinch or use the slider to zoom.</p><label class="chk"><input type="checkbox" id="cropck" checked> Crop image</label></div>
+  <label class="warn" id="wn" hidden><input type="checkbox" id="nsfw"><span>Uploading NSFW content will lead to a permanent ban.</span></label>`};
+function picBind(){
+  PF=null;PRM=false;ED=null;
+  $('#pf').onchange=e=>{const x=e.target.files[0];if(!x)return;
+    if(!['image/jpeg','image/png','image/webp'].includes(x.type)){e.target.value='';return toast('Choose a JPG, PNG or WebP picture.')}
+    if(x.size>20*1048576){e.target.value='';return toast('That picture is over 20 MB.')}
+    PF=x;PRM=false;const im=new Image();
+    im.onload=()=>{ED={im,zoom:1,cx:.5,cy:.5,crop:true};$('#ed').hidden=false;$('#cropck').checked=true;$('#zm').disabled=false;$('#zm').value=1;$('#wn').hidden=false;$('#pnote').textContent='Pick the square you want. Others see it after a moderator approves it.';edBind();edDraw()};
+    im.onerror=()=>{PF=null;toast('Could not read that picture.')};im.src=URL.createObjectURL(x)};
+  const r=$('#prm');if(r)r.onclick=()=>{PRM=true;PF=null;ED=null;$('#ed').hidden=true;$('#wn').hidden=true;$('#pimg').src=`/img/avatars/${ME.avatar}.png`;$('#pnote').textContent='The picture is removed when you save.'};
+}
 function createTreeDialog(){
   if(!ME)return authDialog('register','Create an account first.');
-  ask(`<h3>Create your tree</h3><input id="n" value="${esc(ME.username)}" maxlength="30" placeholder="Tree name"><p>Tree color</p>${colTiles(0)}`,async()=>{
-    const d=await api('/api/me',{action:'createTree',treeName:val('n'),color:+picked('c')});
+  ask(`<h3>Create your tree</h3><input id="n" value="${esc(ME.username)}" maxlength="30" placeholder="Tree name"><p>Tree color</p>${colTiles(0)}${visBlock('all',[])}`,async()=>{
+    const d=await api('/api/me',{action:'createTree',treeName:val('n'),color:+picked('c'),vis:picked('vis'),visList:val('vl')});
     ME=d.me;setCoins();go(`t/${ME.no}/1`);toast('Your tree is ready!');
   },'Create tree');
+  visBind();
 }
 function settings(){
   if(!ME)return authDialog('register');
   if(!ME.no)return createTreeDialog();
-  ask(`<h3>Edit your tree</h3><input id="n" value="${esc(ME.treeName)}" maxlength="30" placeholder="Tree name"><p>Picture</p>${avTiles(ME.avatar)}
-  <p>Tree color</p>${colTiles(ME.color)}
-  <input id="tg" placeholder="https://t.me/yourname" value="${esc(ME.tg)}">
-  <input id="l" type="password" placeholder="${ME.locked?'New lock password (empty = keep)':'Lock password (empty = open)'}">
-  <label class="chk"><input type="checkbox" id="h" ${ME.hide?'checked':''}> Hide my name and picture while locked</label>
+  ask(`<h3>Edit your tree</h3><input id="n" value="${esc(ME.treeName)}" maxlength="30" placeholder="Tree name">${picBlock()}<p>Account picture</p>${avTiles(ME.avatar)}
+  <p>Tree color</p>${colTiles(ME.color)}${visBlock(ME.vis,ME.visList)}
+  <input id="tgl" placeholder="https://t.me/yourname" value="${esc(ME.tg)}">
+  <input id="lpw" type="password" placeholder="${ME.locked?'New lock password (empty = keep)':'Lock password (empty = open)'}">
+  <label class="chk"><input type="checkbox" id="hid" ${ME.hide?'checked':''}> Hide my name and picture while locked</label>
   ${ME.locked?'<label class="chk"><input type="checkbox" id="rl"> Remove the lock</label>':''}`,async()=>{
-    const d=await api('/api/me',{action:'update',treeName:val('n'),avatar:+picked('av'),color:+picked('c'),tg:val('tg'),lockPassword:$('#l').value||undefined,removeLock:$('#rl')?.checked||undefined,hide:$('#h').checked});
-    ME=d.me;setCoins();render();toast('Saved');
+    let pic;
+    if(PF){
+      if(!ED)return'Still reading your picture. Try again in a second.';
+      if(!$('#nsfw').checked)return'Tick the box to confirm you are not uploading NSFW content.';
+      const out=await edOutput(PF),id=Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+      $('#pnote').textContent='Uploading…';
+      pic=(await putBlob(new File([out.thumb],'p.jpg',{type:'image/jpeg'}),`${id}.jpg`,null,'trees')).url;
+    }else if(PRM)pic=null;
+    const d=await api('/api/me',{action:'update',treeName:val('n'),avatar:+picked('av'),color:+picked('c'),tg:val('tgl'),lockPassword:$('#lpw').value||undefined,removeLock:$('#rl')?.checked||undefined,hide:$('#hid').checked,vis:picked('vis'),visList:val('vl'),...(pic!==undefined?{pic}:{})});
+    ME=d.me;setCoins();render();toast(typeof pic==='string'?'Saved. Others see your picture after a moderator approves it.':'Saved');
   },'Save');
+  visBind();picBind();
 }
 function menu(){
   const dark=document.documentElement.dataset.theme==='dark';
@@ -406,11 +441,11 @@ function openOrn(i){
     if(m.gift)media='<img class="bigm" style="max-width:150px;margin:6px auto" src="/img/gift.png" alt="">';
     else media=m.type==='video'?`<video class="bigm" src="${esc(m.url)}" poster="${esc(m.thumb||'')}" controls playsinline preload="metadata"></video>`:`<img class="bigm" src="${esc(m.url)}" alt="">`;
     if(o.mine&&m.pending)note='<p class="note">Waiting for moderator approval. Only you can see it for now.</p>';
-    else if(m.gift&&msLeft()<=0)note='<p class="note">A moderator is still checking this picture.</p>';
+    else if(m.gift&&msLeft()<=0&&!o.private)note='<p class="note">A moderator is still checking this picture.</p>';
   }
   const sealed=o.sealed||(m&&m.gift&&msLeft()>0);
   const own=o.mine&&msLeft()>0?`<p class="note">Everyone else can open this gift on ${esc(unlockLabel())}.</p>`:'';
-  const text=o.sealed?`<p>🎁 This gift opens on <b>${esc(unlockLabel())}</b></p>${cdHTML()}`:`<p>${esc(o.msg)}</p>`;
+  const text=o.private?`<p>🔒 <b>This gift is private.</b></p><p class="note">The owner of this tree chose who can open the gifts hung on it.</p>`:o.sealed?`<p>🎁 This gift opens on <b>${esc(unlockLabel())}</b></p>${cdHTML()}`:`<p>${esc(o.msg)}</p>`;
   sheet(`<h3>From ${esc(o.by)}</h3>${media}${note}${text}${own}`);
   if(o.sealed)startCd();
 }
@@ -418,9 +453,9 @@ function openOrn(i){
 // ---------- hanging things (with the square crop editor) ----------
 const ext={'image/jpeg':'jpg','image/png':'png','image/webp':'webp','image/gif':'gif','video/mp4':'mp4','video/webm':'webm','video/quicktime':'mov'};
 let blobLib,ED=null;
-async function putBlob(file,name,onp){
+async function putBlob(file,name,onp,prefix='ornaments'){
   blobLib=blobLib||await import('https://esm.sh/@vercel/blob@3.0.1/client');
-  return blobLib.upload(`ornaments/${name}`,file,{access:'public',handleUploadUrl:'/api/upload',headers:{'x-app':'1'},onUploadProgress:p=>onp&&onp(p.percentage)});
+  return blobLib.upload(`${prefix}/${name}`,file,{access:'public',handleUploadUrl:'/api/upload',headers:{'x-app':'1'},onUploadProgress:p=>onp&&onp(p.percentage)});
 }
 function videoThumb(file){return new Promise((res,rej)=>{
   const url=URL.createObjectURL(file),el=document.createElement('video');
@@ -527,7 +562,7 @@ async function peopleView(){
 async function loadPeople(){
   const d=await api(`/api/trees?list=1&after=${pAfter}`);
   $('#plist').insertAdjacentHTML('beforeend',d.trees.map(t=>{
-    const name=t.hidden?'Tree #'+t.no:esc(t.name),av=t.hidden?'/img/tree-hidden.png':`/img/avatars/${t.avatar}.png`;
+    const name=t.hidden?'Tree #'+t.no:esc(t.name),av=t.hidden?'/img/tree-hidden.png':(t.pic||`/img/avatars/${t.avatar}.png`);
     const right=(t.locked&&!t.open)?'<span class="pic">🔒</span>':t.tg?`<a class="tg" href="${esc(t.tg)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${TG}<span>View on Telegram</span></a>`:'';
     return`<div class="row" onclick="go('t/${t.no}/1')"><img class="av" src="${av}" alt=""><span class="nm"><b>${name}</b>${t.mine?'<small>you</small>':''}</span>${right}</div>`}).join(''));
   pAfter=d.next;const m=$('#more');

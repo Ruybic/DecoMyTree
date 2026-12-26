@@ -51,11 +51,15 @@ document.querySelectorAll('#login input').forEach(i=>i.onkeydown=e=>e.key==='Ent
 const mediaTag=o=>!o.media_url?'':/^video/.test(o.media_type)?`<video src="${esc(o.media_url)}" poster="${esc(o.thumb_url||'')}" controls playsinline preload="metadata"></video>`:`<a href="${esc(o.media_url)}" target="_blank"><img src="${esc(o.thumb_url||o.media_url)}" alt=""></a>`;
 async function pending(){
   const d=await api('pending');
-  $('#view').innerHTML=`<h3>${d.items.length} waiting</h3>`+(d.items.map(o=>`<div class="card" id="p${o.id}">${mediaTag(o)}<div class="body">
+  const pics=(d.pics||[]).map(u=>`<div class="card" id="tp${u.id}"><img src="${esc(u.pic_url)}" alt=""><div class="body">
+    <div><span class="tag y">tree picture</span> <b>@${esc(u.username)}</b> · tree #${u.tree_pos??'–'} ${esc(u.tree_name)}</div>
+    <div class="row"><button onclick="decidePic(${u.id},'approvePic')">Approve</button><button class="s" onclick="decidePic(${u.id},'rejectPic')">Reject</button><button class="d" onclick="decidePic(${u.id},'rejectPic',true)">Reject + ban user</button></div></div></div>`).join('');
+  $('#view').innerHTML=`<h3>${d.items.length+(d.pics||[]).length} waiting</h3>`+pics+(d.items.map(o=>`<div class="card" id="p${o.id}">${mediaTag(o)}<div class="body">
     <div><span class="tag y">#${o.id}</span> from <b>@${esc(o.username)}</b> (tree #${o.aid}) onto <b>tree #${o.tree_no}</b> ${esc(o.tree_name)}</div>
     <div class="meta">${esc(o.media_type)} · ${(o.media_size/1048576).toFixed(1)} MB</div><div>“${esc(o.msg)}”</div>
     <div class="row"><button onclick="decide(${o.id},'approve')">Approve</button><button class="s" onclick="decide(${o.id},'reject')">Reject</button><button class="d" onclick="decide(${o.id},'reject',true)">Reject + ban user</button></div></div></div>`).join('')||'<p>Nothing to review. 🎉</p>');
 }
+const decidePic=act(async(id,a,ban)=>{if(ban&&!confirm('Reject and permanently ban this user?'))return;await api(a,{id,ban});$('#tp'+id).remove();toast(a==='approvePic'?'Approved':'Rejected')});
 const decide=act(async(id,a,ban)=>{if(ban&&!confirm('Reject and permanently ban this user?'))return;await api(a,{id,ban});$('#p'+id).remove();toast(a==='approve'?'Approved':'Rejected')});
 
 // ---- letters ----
@@ -83,7 +87,7 @@ async function users(after){
     <div><span class="tag">${u.tree_pos?'tree #'+u.tree_pos:'no tree'}</span><b>@${esc(u.username)}</b> · ${esc(u.tree_name)} ${u.banned?`<span class="tag r">BANNED ${esc(u.ban_reason)}</span>`:''}${u.locked?'<span class="tag y">locked</span>':''}${u.hide?'<span class="tag y">hidden</span>':''}</div>
     <div class="meta">hung ${u.hung} · received ${u.received} · ${u.coins} coins · joined ${new Date(u.created_at).toLocaleDateString()}${u.tg?' · '+esc(u.tg):''}</div>
     <div class="row">${u.banned?`<button onclick="unban(${u.id})">Unban</button>`:`<button class="d" onclick="ban(${u.id})">Ban</button>`}
-    <button class="s" onclick="rename(${u.id})">Rename tree</button>${u.tg?`<button class="s" onclick="edit(${u.id},{clearTg:true})">Clear Telegram</button>`:''}${u.locked?`<button class="s" onclick="edit(${u.id},{removeLock:true})">Remove lock</button>`:''}<button class="s" onclick="coins(${u.id})">± Coins</button>${u.tree_pos?`<button class="d" onclick="rmTree(${u.id})">Remove tree</button>`:''}<button class="d" onclick="rmUser(${u.id})">Remove account</button></div></div></div>`).join('')||(after?'':'<p>No users found.</p>'));
+    <button class="s" onclick="rename(${u.id})">Rename tree</button>${u.tg?`<button class="s" onclick="edit(${u.id},{clearTg:true})">Clear Telegram</button>`:''}${u.has_pic?`<button class="s" onclick="edit(${u.id},{clearPic:true})">Remove picture</button>`:''}${u.locked?`<button class="s" onclick="edit(${u.id},{removeLock:true})">Remove lock</button>`:''}<button class="s" onclick="coins(${u.id})">± Coins</button>${u.tree_pos?`<button class="d" onclick="rmTree(${u.id})">Remove tree</button>`:''}<button class="d" onclick="rmUser(${u.id})">Remove account</button></div></div></div>`).join('')||(after?'':'<p>No users found.</p>'));
   $('#more').innerHTML=d.next?`<button class="s" onclick="users(${d.next})">Load more</button>`:'';
 }
 const ban=act(async id=>{const reason=prompt('Reason for the ban?','NSFW content');if(reason===null)return;const wipe=confirm('Also delete everything this user hung on trees? (OK = yes)');await api('ban',{id,reason,wipe});toast('Banned');users()});
